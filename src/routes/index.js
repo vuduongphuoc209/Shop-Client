@@ -1,8 +1,10 @@
-import HomePage from "@/pages/HomePage/HomePage";
-import NotFoundPage from "@/pages/NotFoundPage/NotFoundPage";
-import OrderPage from "@/pages/OrderPage/OrderPage";
-import ProductsPage from "@/pages/ProductsPage/ProductsPage";
-import TypeProductPage from "@/pages/TypeProductPage/TypeProductPage";
+import HomePage from "@/pages/Home/Home";
+import NotFoundPage from "@/pages/NotFound/NotFound";
+import OrderPage from "@/pages/Order/Order";
+import ProductsPage from "@/pages/Products/Products";
+import TypeProductPage from "@/pages/TypeProduct/TypeProduct";
+import SignInPage from "@/pages/SignIn/SignIn";
+import ProductDetailPage from "@/pages/ProductDetail/ProductDetail";
 
 export const routes = [
     {
@@ -21,8 +23,23 @@ export const routes = [
         isShowHeader: true
     },
     {
-        path: '/:type',
+        path: '/type',
         page: TypeProductPage,
+        isShowHeader: true
+    },
+    {
+        path: '/sign-in',
+        page: SignInPage,
+        isShowHeader: false
+    },
+    {
+        path: '/sign-up',
+        page: SignInPage,
+        isShowHeader: false
+    },
+    {
+        path: '/product-detail',
+        page: ProductDetailPage,
         isShowHeader: true
     },
     {

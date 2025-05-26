@@ -1,8 +1,8 @@
 import { SearchOutlined } from "@ant-design/icons";
 import classNames from "classnames/bind";
 import styles from "./ButtonInputSearch.module.scss";
-import InputComponent from "../InputComponent/InputComponent";
-import ButtonComponent from "../ButtonComponent/ButtonComponent";
+import InputComponent from "@/components/Input/Input";
+import ButtonComponent from "@/components/Button/Button";
 
 const cx = classNames.bind(styles);
 

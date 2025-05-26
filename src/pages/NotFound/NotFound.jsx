@@ -1,6 +1,6 @@
 import React from 'react';
 import classNames from 'classnames/bind';
-import styles from './NotFoundPage.module.scss';
+import styles from './NotFound.module.scss';
 
 const cx = classNames.bind(styles);
 

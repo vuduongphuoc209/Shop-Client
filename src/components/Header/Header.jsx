@@ -1,4 +1,4 @@
-import { Col, Row } from "antd";
+import { Badge, Col, Row } from "antd";
 import classNames from "classnames/bind";
 import styles from "./Header.module.scss";
 import { UserOutlined, CaretDownOutlined , ShoppingCartOutlined} from "@ant-design/icons";
@@ -32,7 +32,10 @@ const HeaderComponent = () => {
             </div>
           </div>
           <div>
+            <Badge count={4} size="'small">
+
             <ShoppingCartOutlined className={cx('wrapper-account--icon')}/>
+            </Badge>
             <span>Cart</span>
           </div>
         </Col>

@@ -1,14 +1,14 @@
 import classNames from "classnames/bind";
-import styles from "./HomePage.module.scss";
+import styles from "./Home.module.scss";
 import TypeProduct from "@/components/TypeProduct/TypeProduct";
 import Slider from "@/components/Slider/Sider";
-import CardComponent from "@/components/CardComponent/CardComponent";
+import CardComponent from "@/components/Card/Card";
 // Image Slider
 import SlideIphone from "@/assets/images/slider/iphone.jpg";
 import SlideAppWatch from "@/assets/images/slider/appwatch.jpg";
 import SlideMacBook from "@/assets/images/slider/macbook.jpg";
-import NavbarComponent from "../../components/NavbarComponent/NavbarComponent";
-import ButtonComponent from "@/components/ButtonComponent/ButtonComponent";
+import NavbarComponent from "@/components/Navbar/Navbar";
+import ButtonComponent from "@/components/Button/Button";
 
 const cx = classNames.bind(styles);
 
@@ -35,6 +35,10 @@ const HomePage = () => {
       <div className={cx("slider")}>
         <Slider arrImages={[SlideIphone, SlideAppWatch, SlideMacBook]} />
         <div className={cx("card")}>
+          <CardComponent />
+          <CardComponent />
+          <CardComponent />
+          <CardComponent />
           <CardComponent />
           <CardComponent />
           <CardComponent />

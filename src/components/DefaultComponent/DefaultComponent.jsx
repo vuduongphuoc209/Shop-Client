@@ -1,5 +1,5 @@
 import React from 'react'
-import HeaderComponent from '../HeaderComponent/HeaderComponent.jsx'
+import HeaderComponent from '@/components/Header/Header'
 
 const DefaultComponent = ({children}) => {
   return (
