@@ -1,37 +1,37 @@
 .wrapper {
-  padding: 10px 120px;
-  background-color: var(--color-second);
-  align-items: center;
-  gap: 16px;
-  flex-wrap: nowrap;
-
-  .wrapper-text {
-    font-size: 18px;
-    font-weight: bold;
-    color: var(--color-white);
-    text-align: left;
-  }
-
-  .wrapper-col--account {
-    display: flex;
-    gap: 20px;
+    padding: 10px 120px;
+    background-color: var(--color-black);
     align-items: center;
+    gap: 16px;
+    flex-wrap: nowrap;
 
-    span {
-      font-size: 12px;
-      color: var(--color-white);
+    .wrapper-text {
+        font-size: 18px;
+        font-weight: bold;
+        color: var(--color-white);
+        text-align: left;
     }
 
-    .wrapper-account--icon {
-      font-size: 30px;
-      color: var(--color-white);
-      white-space: nowrap;
+    .wrapper-col--account {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+
+        span {
+            font-size: 12px;
+            color: var(--color-white);
+        }
+
+        .wrapper-account--icon {
+            font-size: 30px;
+            color: var(--color-white);
+            white-space: nowrap;
+        }
+        .wrapper-account {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--color-white);
+        }
     }
-    .wrapper-account {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--color-white);
-    }
-  }
 }

@@ -13,12 +13,11 @@ body, html {
   --color-white: #ffffff;
   --color-black: #000000;
   --color-gray: #efefef;
+  --color-gray-2: #ababab;
   --color-red: #f62a2a;
+  --color-yellow: rgb(253, 216, 54);
+  --color-green: #09bd27;
+  --color-blue: #007bff;
 
   /* special */
-  --color-frist: #0F2A1D;
-  --color-second: #375534;
-  --color-third: #6B9071;
-  --color-fourth: #AEC3B0;
-  --color-fifth: #E3EED4;
 }
