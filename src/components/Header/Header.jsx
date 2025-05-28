@@ -6,7 +6,7 @@ import {
     CaretDownOutlined,
     ShoppingCartOutlined,
 } from "@ant-design/icons";
-import Logo from "@/assets/images/svg/index.jsx";
+import { Logo } from "@/assets/images/svg/index.jsx";
 import ButtonInputSearch from "@/components/ButtonInputSearch";
 
 const cx = classNames.bind(styles);

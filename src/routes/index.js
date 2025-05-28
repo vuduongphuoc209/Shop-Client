@@ -4,47 +4,48 @@ import OrderPage from "@/pages/Order/Order";
 import ProductsPage from "@/pages/Products/Products";
 import TypeProductPage from "@/pages/TypeProduct/TypeProduct";
 import SignInPage from "@/pages/SignIn/SignIn";
+import SignUpPage from "@/pages/SignUp/SignUp";
 import ProductDetailPage from "@/pages/ProductDetail/ProductDetail";
 
 export const routes = [
     {
-        path: '/',
+        path: "/",
         page: HomePage,
-        isShowHeader: true
+        isShowHeader: true,
     },
     {
-        path: '/order',
+        path: "/order",
         page: OrderPage,
-        isShowHeader: true
+        isShowHeader: true,
     },
     {
-        path: '/products',
+        path: "/products",
         page: ProductsPage,
-        isShowHeader: true
+        isShowHeader: true,
     },
     {
-        path: '/type',
+        path: "/type",
         page: TypeProductPage,
-        isShowHeader: true
+        isShowHeader: true,
     },
     {
-        path: '/sign-in',
+        path: "/sign-in",
         page: SignInPage,
-        isShowHeader: false
+        isShowHeader: false,
     },
     {
-        path: '/sign-up',
-        page: SignInPage,
-        isShowHeader: false
+        path: "/sign-up",
+        page: SignUpPage,
+        isShowHeader: false,
     },
     {
-        path: '/product-detail',
+        path: "/product-detail",
         page: ProductDetailPage,
-        isShowHeader: true
+        isShowHeader: true,
     },
     {
-        path: '*',
+        path: "*",
         page: NotFoundPage,
-        isShowHeader: false
-    }
-]
+        isShowHeader: false,
+    },
+];
