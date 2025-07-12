@@ -1,7 +1,13 @@
-import React from "react";
+// src/pages/signUp/SignUp.jsx
+import AuthForm from "../../components/AuthForm";
 
-const SignUpPage = () => {
-    return <div>SignUpPage</div>;
+const SignUp = () => {
+    const handleRegister = (data) => {
+        console.log("Register data:", data);
+        // TODO: Handle register logic
+    };
+
+    return <AuthForm mode="signUp" onSubmit={handleRegister} />;
 };
 
-export default SignUpPage;
+export default SignUp;

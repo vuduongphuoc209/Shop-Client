@@ -8,10 +8,16 @@ import {
 } from "@ant-design/icons";
 import { Logo } from "@/assets/images/svg/index.jsx";
 import ButtonInputSearch from "@/components/ButtonInputSearch";
+import { useNavigate } from "react-router-dom";
 
 const cx = classNames.bind(styles);
 
 const HeaderComponent = () => {
+    const navigate = useNavigate();
+    const handleLogin = () => {
+        navigate("/sign-in");
+    };
+
     return (
         <div>
             <Row className={cx("wrapper")} gutter={16}>
@@ -30,7 +36,10 @@ const HeaderComponent = () => {
                 <Col span={6} className={cx("wrapper-col--account")}>
                     <div className={cx("wrapper-account")}>
                         <UserOutlined className={cx("wrapper-account--icon")} />
-                        <div>
+                        <div
+                            onClick={handleLogin}
+                            style={{ cursor: "pointer" }}
+                        >
                             <span>Login / Register</span>
                             <div>
                                 <span>Account</span>
