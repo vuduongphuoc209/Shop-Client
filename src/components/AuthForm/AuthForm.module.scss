@@ -141,6 +141,7 @@
     font-weight: 500;
     cursor: pointer;
     transition: all 0.2s ease;
+    width: -webkit-fill-available;
 
     &:hover {
         background-color: #333;
@@ -148,7 +149,7 @@
 }
 
 .button-submit:disabled {
-    background-color: #ffffff;
+    background-color: #afafaf;
     cursor: not-allowed;
 }
 

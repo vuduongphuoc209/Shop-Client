@@ -4,10 +4,11 @@ import classNames from "classnames/bind";
 import { IconGoogle } from "@/assets/images/svg/index.jsx";
 import { useNavigate } from "react-router-dom";
 import { EyeOutlined, EyeInvisibleOutlined } from "@ant-design/icons";
+import Loading from "../../components/Loading/Loading";
 
 const cx = classNames.bind(styles);
 
-const AuthForm = ({ mode = "signIn", onSubmit }) => {
+const AuthForm = ({ mode = "signIn", onSubmit, mutation }) => {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
@@ -29,14 +30,17 @@ const AuthForm = ({ mode = "signIn", onSubmit }) => {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-
-        if (isSignUp && password !== confirmPassword) {
-            alert("Passwords do not match!");
-            return;
-        }
-
-        onSubmit({ email, password, rememberMe });
+        onSubmit({ email, password, confirmPassword });
     };
+
+    console.log("mutation.data", mutation.data);
+    console.log("mutation.error", mutation.error);
+
+    const { data, isPending } = mutation;
+    // console.log("isLoading", mutation.isLoading);
+    // console.log("mutation.isLoading", mutation?.isLoading);
+    // console.log("mutation inside AuthForm:", mutation);
+    // console.log("AuthForm props:", { mode, onSubmit, mutation });
 
     return (
         <div className={cx("container")}>
@@ -140,18 +144,23 @@ const AuthForm = ({ mode = "signIn", onSubmit }) => {
                 )}
 
                 {/* Nút Submit */}
-                <button
-                    type="submit"
-                    className={cx("button-submit")}
-                    disabled={!isFormValid}
-                >
-                    {isSignUp ? "Sign Up" : "Sign In"}
-                </button>
+                {/* Error message */}
+                {(data?.status === "ERR" || data?.status === "ERROR") && (
+                    <span style={{ color: "red" }}>{data?.message}</span>
+                )}
 
+                <Loading isLoading={isPending}>
+                    <button
+                        type="submit"
+                        className={cx("button-submit")}
+                        disabled={!isFormValid || isPending}
+                    >
+                        {isSignUp ? "Sign Up" : "Sign In"}
+                    </button>
+                </Loading>
                 <div className={cx("divider")}>
                     <span>or continue with</span>
                 </div>
-
                 {/* Google button */}
                 <div className={cx("social-buttons")}>
                     <button type="button" className={cx("btn", "google")}>
