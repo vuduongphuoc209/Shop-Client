@@ -26,3 +26,26 @@ export const signupUser = async (data) => {
         message: "Loi roi dcmm may",
     };
 };
+
+export const getDetailsUser = async (id, access_token) => {
+    try {
+        const res = await axios.get(
+            `${import.meta.env.VITE_API_URL_BACKEND}/user/get-details/${id}`,
+            {
+                headers: {
+                    Authorization: `Bearer ${access_token}`,
+                },
+            }
+        );
+        return res.data;
+    } catch (error) {
+        if (error.response && error.response.data) {
+            return error.response.data;
+        }
+    }
+
+    return {
+        status: "ERROR",
+        message: "Loi roi dcmm may",
+    };
+};

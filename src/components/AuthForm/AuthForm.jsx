@@ -5,6 +5,11 @@ import { IconGoogle } from "@/assets/images/svg/index.jsx";
 import { useNavigate } from "react-router-dom";
 import { EyeOutlined, EyeInvisibleOutlined } from "@ant-design/icons";
 import Loading from "../../components/Loading/Loading";
+import * as UserService from "../../services/UserService";
+import * as message from "../../components/Message/Message";
+import { jwtDecode } from "jwt-decode";
+import { useDispatch } from "react-redux";
+import { updateUser } from "../../redux/slides/userSlide";
 
 const cx = classNames.bind(styles);
 
@@ -15,6 +20,7 @@ const AuthForm = ({ mode = "signIn", onSubmit, mutation }) => {
     const [showPassword, setShowPassword] = useState(false);
     const [rememberMe, setRememberMe] = useState(false);
     const [isFormValid, setIsFormValid] = useState(false);
+    const dispatch = useDispatch();
 
     const navigate = useNavigate();
 
@@ -33,10 +39,46 @@ const AuthForm = ({ mode = "signIn", onSubmit, mutation }) => {
         onSubmit({ email, password, confirmPassword });
     };
 
-    console.log("mutation.data", mutation.data);
-    console.log("mutation.error", mutation.error);
+    // console.log("mutation.data", mutation.data);
+    // console.log("mutation.error", mutation.error);
 
-    const { data, isPending } = mutation;
+    const { data, isPending, isSuccess } = mutation;
+
+    useEffect(() => {
+        if (isSuccess && data?.access_token) {
+            const decoded = jwtDecode(data.access_token);
+            console.log("JWT decoded:", decoded);
+
+            if (decoded?.id) {
+                handGetDetailsUser(decoded.id, data.access_token);
+            }
+
+            localStorage.setItem("access_token", data.access_token);
+            message.success("Login successful");
+            navigate("/");
+        } else if (
+            isSuccess &&
+            (data?.status === "ERR" || data?.status === "ERROR")
+        ) {
+            message.error(data?.message || "Login failed");
+        }
+    }, [isSuccess, data, navigate]);
+
+    // ========= //
+    const handGetDetailsUser = async (id, token) => {
+        try {
+            const res = await UserService.getDetailsUser(id, token);
+            dispatch(updateUser({ ...res?.data, access_token: token }));
+            console.log("res", res);
+        } catch (error) {
+            console.error("Failed to get user details:", error);
+        }
+    };
+
+    const handNavigate = () => {
+        navigate(isSignUp ? "/sign-in" : "/sign-up");
+    };
+
     // console.log("isLoading", mutation.isLoading);
     // console.log("mutation.isLoading", mutation?.isLoading);
     // console.log("mutation inside AuthForm:", mutation);
@@ -173,12 +215,7 @@ const AuthForm = ({ mode = "signIn", onSubmit, mutation }) => {
                     {isSignUp
                         ? "Already have an account?"
                         : "Don't have an account?"}{" "}
-                    <span
-                        onClick={() =>
-                            navigate(isSignUp ? "/sign-in" : "/sign-up")
-                        }
-                        className={cx("signup-link")}
-                    >
+                    <span onClick={handNavigate} className={cx("signup-link")}>
                         {isSignUp ? "Sign In" : "Sign Up"}
                     </span>
                 </p>

@@ -9,14 +9,17 @@ import {
 import { Logo } from "@/assets/images/svg/index.jsx";
 import ButtonInputSearch from "@/components/ButtonInputSearch";
 import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 const cx = classNames.bind(styles);
 
 const HeaderComponent = () => {
     const navigate = useNavigate();
+    const user = useSelector((state) => state.user);
     const handleLogin = () => {
         navigate("/sign-in");
     };
+    console.log("user", user);
 
     return (
         <div>
@@ -36,16 +39,20 @@ const HeaderComponent = () => {
                 <Col span={6} className={cx("wrapper-col--account")}>
                     <div className={cx("wrapper-account")}>
                         <UserOutlined className={cx("wrapper-account--icon")} />
-                        <div
-                            onClick={handleLogin}
-                            style={{ cursor: "pointer" }}
-                        >
-                            <span>Login / Register</span>
-                            <div>
-                                <span>Account</span>
-                                <CaretDownOutlined />
+                        {user?.name ? (
+                            <div>{user.name}</div>
+                        ) : (
+                            <div
+                                onClick={handleLogin}
+                                style={{ cursor: "pointer" }}
+                            >
+                                <span>Login / Register</span>
+                                <div>
+                                    <span>Account</span>
+                                    <CaretDownOutlined />
+                                </div>
                             </div>
-                        </div>
+                        )}
                     </div>
                     <div>
                         <Badge count={4} size="'small">
