@@ -45,24 +45,31 @@ const AuthForm = ({ mode = "signIn", onSubmit, mutation }) => {
     const { data, isPending, isSuccess } = mutation;
 
     useEffect(() => {
-        if (isSuccess && data?.access_token) {
-            const decoded = jwtDecode(data.access_token);
-            console.log("JWT decoded:", decoded);
+        if (isSuccess) {
+            if (data?.status === "SUCCESS") {
+                if (isSignUp) {
+                    // ✅ Đăng ký thành công
+                    message.success(data?.message || "Đăng ký thành công");
+                    navigate("/sign-in"); // Điều hướng sang trang đăng nhập
+                } else {
+                    // ✅ Đăng nhập thành công
+                    const decoded = jwtDecode(data.access_token);
+                    console.log("JWT decoded:", decoded);
 
-            if (decoded?.id) {
-                handGetDetailsUser(decoded.id, data.access_token);
+                    if (decoded?.id) {
+                        handGetDetailsUser(decoded.id, data.access_token);
+                    }
+
+                    localStorage.setItem("access_token", data.access_token);
+                    message.success("Đăng nhập thành công");
+                    navigate("/"); // Điều hướng vào trang chính
+                }
+            } else if (data?.status === "ERR" || data?.status === "ERROR") {
+                // ❌ Đăng ký hoặc đăng nhập thất bại
+                message.error(data?.message || "Thao tác thất bại");
             }
-
-            localStorage.setItem("access_token", data.access_token);
-            message.success("Login successful");
-            navigate("/");
-        } else if (
-            isSuccess &&
-            (data?.status === "ERR" || data?.status === "ERROR")
-        ) {
-            message.error(data?.message || "Login failed");
         }
-    }, [isSuccess, data, navigate]);
+    }, [isSuccess, data, navigate, isSignUp]);
 
     // ========= //
     const handGetDetailsUser = async (id, token) => {
