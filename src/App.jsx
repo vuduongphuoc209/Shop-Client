@@ -1,49 +1,65 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import { routes } from ".//routes/index.js";
 import DefaultComponent from "./components/DefaultComponent/DefaultComponent.jsx";
-// import axios from "axios";
-// import { useQuery } from "@tanstack/react-query";
+import { jwtDecode } from "jwt-decode";
+import * as UserService from "./services/UserService.js";
+import { useDispatch } from "react-redux";
+import { updateUser } from "./redux/slides/userSlide.js";
 
 const App = () => {
-    // Queries
+    const dispatch = useDispatch();
 
-    // useEffect(() => {
-    //     fetchApi();
-    // }, []);
-    // console.log("API BACKEND:", import.meta.env.VITE_API_URL_BACKEND);
-    // const fetchApi = async () => {
-    //     const res = await axios.get(
-    //         `${import.meta.env.VITE_API_URL_BACKEND}/product/get-all`
-    //     );
-    //     return res.data;
-    // };
-    // const query = useQuery({ queryKey: ["todos"], queryFn: fetchApi });
-    // console.log("query", query);
+    useEffect(() => {
+        const token = localStorage.getItem("access_token");
+        let decoded = {};
+        if (token) {
+            try {
+                decoded = jwtDecode(token);
+            } catch (e) {
+                // token hỏng -> xoá để tránh lỗi lặp
+                console.log(e);
+                localStorage.removeItem("access_token");
+            }
+        }
+        if (decoded?.id && token) {
+            fetchMe(decoded.id, token);
+        }
+    }, []);
+
+    const fetchMe = async (id, token) => {
+        try {
+            const res = await UserService.getDetailsUser(id, token);
+            if (res?.status === "SUCCESS") {
+                dispatch(updateUser({ ...res.data, access_token: token }));
+            }
+        } catch (error) {
+            console.error("Failed to get user details:", error);
+        }
+    };
+
     return (
-        <div>
-            <Router>
-                <Routes>
-                    {routes.map((route, index) => {
-                        const Page = route.page;
-                        const Layout = route.isShowHeader
-                            ? DefaultComponent
-                            : React.Fragment;
-                        return (
-                            <Route
-                                key={index}
-                                path={route.path}
-                                element={
-                                    <Layout>
-                                        <Page />
-                                    </Layout>
-                                }
-                            />
-                        );
-                    })}
-                </Routes>
-            </Router>
-        </div>
+        <Router>
+            <Routes>
+                {routes.map((route, index) => {
+                    const Page = route.page;
+                    const Layout = route.isShowHeader
+                        ? DefaultComponent
+                        : React.Fragment;
+                    return (
+                        <Route
+                            key={index}
+                            path={route.path}
+                            element={
+                                <Layout>
+                                    <Page />
+                                </Layout>
+                            }
+                        />
+                    );
+                })}
+            </Routes>
+        </Router>
     );
 };
 

@@ -48,31 +48,32 @@ const AuthForm = ({ mode = "signIn", onSubmit, mutation }) => {
         if (isSuccess) {
             if (data?.status === "SUCCESS") {
                 if (isSignUp) {
-                    // ✅ Đăng ký thành công
+                    // Đăng ký thành công
                     message.success(data?.message || "Đăng ký thành công");
                     navigate("/sign-in"); // Điều hướng sang trang đăng nhập
                 } else {
-                    // ✅ Đăng nhập thành công
+                    // Đăng nhập thành công
                     const decoded = jwtDecode(data.access_token);
                     console.log("JWT decoded:", decoded);
 
                     if (decoded?.id) {
-                        handGetDetailsUser(decoded.id, data.access_token);
+                        handleGetDetailsUser(decoded.id, data.access_token);
                     }
 
                     localStorage.setItem("access_token", data.access_token);
+
                     message.success("Đăng nhập thành công");
                     navigate("/"); // Điều hướng vào trang chính
                 }
             } else if (data?.status === "ERR" || data?.status === "ERROR") {
-                // ❌ Đăng ký hoặc đăng nhập thất bại
+                // Đăng ký hoặc đăng nhập thất bại
                 message.error(data?.message || "Thao tác thất bại");
             }
         }
     }, [isSuccess, data, navigate, isSignUp]);
 
     // ========= //
-    const handGetDetailsUser = async (id, token) => {
+    const handleGetDetailsUser = async (id, token) => {
         try {
             const res = await UserService.getDetailsUser(id, token);
             dispatch(updateUser({ ...res?.data, access_token: token }));

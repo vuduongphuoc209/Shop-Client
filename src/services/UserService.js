@@ -1,51 +1,107 @@
 import axios from "axios";
 
+const API = import.meta.env.VITE_API_URL_BACKEND;
+
+export const axiosJWT = axios.create({
+    baseURL: API,
+});
+
+// Đăng nhập: PHẢI có withCredentials để nhận cookie từ server
 export const loginUser = async (data) => {
-    const res = await axios.post(
-        `${import.meta.env.VITE_API_URL_BACKEND}/user/sign-in`,
-        data
-    );
+    const res = await axios.post(`${API}/user/sign-in`, data, {
+        withCredentials: true,
+    });
     return res.data;
 };
 
+// Đăng ký (không bắt buộc cookie)
 export const signupUser = async (data) => {
-    try {
-        const res = await axios.post(
-            `${import.meta.env.VITE_API_URL_BACKEND}/user/sign-up`,
-            data
-        );
-        return res.data;
-    } catch (error) {
-        if (error.response && error.response.data) {
-            return error.response.data;
-        }
-    }
-
-    return {
-        status: "ERROR",
-        message: "Loi roi dcmm may",
-    };
+    const res = await axios.post(`${API}/user/sign-up`, data);
+    return res.data;
 };
 
+// Gọi API cần access token
 export const getDetailsUser = async (id, access_token) => {
-    try {
-        const res = await axios.get(
-            `${import.meta.env.VITE_API_URL_BACKEND}/user/get-details/${id}`,
-            {
-                headers: {
-                    Authorization: `Bearer ${access_token}`,
-                },
-            }
-        );
-        return res.data;
-    } catch (error) {
-        if (error.response && error.response.data) {
-            return error.response.data;
-        }
-    }
-
-    return {
-        status: "ERROR",
-        message: "Loi roi dcmm may",
-    };
+    const res = await axiosJWT.get(`/user/get-details/${id}`, {
+        headers: { Authorization: `Bearer ${access_token}` },
+    });
+    return res.data;
 };
+
+// REFRESH TOKEN: withCredentials đặt ở config (không phải body)
+export const refreshToken = async () => {
+    const res = await axios.post(`${API}/user/refresh-token`, null, {
+        withCredentials: true,
+    });
+    return res.data; // mong đợi { status, access_token }
+};
+
+// --- Interceptors ---
+// Gắn access token hiện tại cho mọi request
+axiosJWT.interceptors.request.use((config) => {
+    const token = localStorage.getItem("access_token");
+    if (token) config.headers.Authorization = `Bearer ${token}`;
+    return config;
+});
+
+// Tự refresh khi 401/403, tránh lặp vô hạn
+let isRefreshing = false;
+let pending = []; // hàng đợi request chờ token mới
+
+const resolveQueue = (error, token = null) => {
+    pending.forEach(({ resolve, reject }) => {
+        if (token) resolve(token);
+        else reject(error);
+    });
+    pending = [];
+};
+
+axiosJWT.interceptors.response.use(
+    (res) => res,
+    async (error) => {
+        const original = error.config;
+        const status = error?.response?.status;
+
+        if (
+            (status === 401 || status === 403) &&
+            !original._retry &&
+            !original.url?.endsWith("/user/refresh-token")
+        ) {
+            original._retry = true;
+
+            // Nếu đang refresh, chờ token mới rồi retry
+            if (isRefreshing) {
+                return new Promise((resolve, reject) => {
+                    pending.push({
+                        resolve: (token) => {
+                            original.headers.Authorization = `Bearer ${token}`;
+                            resolve(axiosJWT(original));
+                        },
+                        reject,
+                    });
+                });
+            }
+
+            isRefreshing = true;
+            try {
+                const data = await refreshToken();
+                const newToken = data?.access_token;
+                if (!newToken) throw new Error("No new access token");
+
+                localStorage.setItem("access_token", newToken);
+                resolveQueue(null, newToken);
+
+                original.headers.Authorization = `Bearer ${newToken}`;
+                return axiosJWT(original); // retry request cũ
+            } catch (e) {
+                resolveQueue(e, null);
+                // Không redirect về login theo yêu cầu
+                return Promise.reject(e);
+            } finally {
+                isRefreshing = false;
+            }
+        }
+
+        return Promise.reject(error);
+    }
+);
