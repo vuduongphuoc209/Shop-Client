@@ -22,16 +22,36 @@
             color: var(--color-white);
         }
 
-        .wrapper-account--icon {
-            font-size: 30px;
-            color: var(--color-white);
-            white-space: nowrap;
-        }
         .wrapper-account {
             display: flex;
             align-items: center;
             gap: 10px;
             color: var(--color-white);
+            cursor: pointer;
         }
+
+        .wrapper-account--icon {
+            font-size: 30px;
+            color: var(--color-white);
+            white-space: nowrap;
+            cursor: pointer;
+        }
+    }
+}
+
+.wrapper-content {
+    .wrapper-content-text {
+        cursor: pointer;
+        &:hover {
+            background-color: var(--color-black);
+            color: var(--color-white);
+        }
+    }
+}
+
+.user-popover {
+    .ant-popover-content {
+        position: relative;
+        top: 13px !important;
     }
 }

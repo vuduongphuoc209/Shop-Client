@@ -17,10 +17,15 @@ export const userSlide = createSlice({
             state.email = email;
             state.access_token = access_token;
         },
+        resetUser: (state) => {
+            state.name = "";
+            state.email = "";
+            state.access_token = "";
+        },
     },
 });
 
 // Action creators are generated for each case reducer function
-export const { updateUser, initialUser } = userSlide.actions;
+export const { updateUser, initialUser, resetUser } = userSlide.actions;
 
 export default userSlide.reducer;

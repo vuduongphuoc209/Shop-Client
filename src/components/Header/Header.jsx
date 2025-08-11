@@ -1,4 +1,5 @@
-import { Badge, Col, Row } from "antd";
+import React, { useState } from "react";
+import { Badge, Col, Popover, Row } from "antd";
 import classNames from "classnames/bind";
 import styles from "./Header.module.scss";
 import {
@@ -9,17 +10,51 @@ import {
 import { Logo } from "@/assets/images/svg/index.jsx";
 import ButtonInputSearch from "@/components/ButtonInputSearch";
 import { useNavigate } from "react-router-dom";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import * as UserService from "../../services/UserService";
+import { resetUser } from "../../redux/slides/userSlide";
+import Loading from "../Loading/Loading";
 
 const cx = classNames.bind(styles);
 
 const HeaderComponent = () => {
     const navigate = useNavigate();
     const user = useSelector((state) => state.user);
+    const dispatch = useDispatch();
+    const [isPending, setIsPending] = useState(false);
+
     const handleLogin = () => {
         navigate("/sign-in");
     };
     console.log("user", user);
+
+    const handleLogout = async () => {
+        if (isPending) return;
+        setIsPending(true);
+        try {
+            await UserService.logoutUser(); // gọi API xoá cookie (với credentials)
+        } catch (e) {
+            console.error(e);
+            // vẫn tiếp tục dọn local cho chắc
+        } finally {
+            // DỌN SẠCH CLIENT
+            localStorage.removeItem("access_token"); // QUAN TRỌNG: bạn đang lưu token tại đây
+            localStorage.removeItem("persist:root"); // nếu dùng redux-persist
+
+            dispatch(resetUser());
+
+            setIsPending(false);
+        }
+    };
+
+    const content = (
+        <div className={cx("wrapper-content")}>
+            <p className={cx("wrapper-content-text")} onClick={handleLogout}>
+                Đăng xuất
+            </p>
+            <p className={cx("wrapper-content-text")}>Thông tin người dùng</p>
+        </div>
+    );
 
     return (
         <div>
@@ -37,25 +72,37 @@ const HeaderComponent = () => {
                     />
                 </Col>
                 <Col span={6} className={cx("wrapper-col--account")}>
-                    <div className={cx("wrapper-account")}>
-                        <UserOutlined className={cx("wrapper-account--icon")} />
-                        {user?.name ? (
-                            <div>{user.name}</div>
-                        ) : (
-                            <div
-                                onClick={handleLogin}
-                                style={{ cursor: "pointer" }}
-                            >
-                                <span>Login / Register</span>
-                                <div>
-                                    <span>Account</span>
-                                    <CaretDownOutlined />
+                    <Loading isLoading={isPending}>
+                        <div className={cx("wrapper-account")}>
+                            <UserOutlined
+                                className={cx("wrapper-account--icon")}
+                            />
+                            {user?.name ? (
+                                <>
+                                    <Popover
+                                        align={{ offset: [0, -25] }}
+                                        content={content}
+                                        trigger="click"
+                                    >
+                                        <div>{user.name}</div>
+                                    </Popover>
+                                </>
+                            ) : (
+                                <div
+                                    onClick={handleLogin}
+                                    style={{ cursor: "pointer" }}
+                                >
+                                    <span>Login / Register</span>
+                                    <div>
+                                        <span>Account</span>
+                                        <CaretDownOutlined />
+                                    </div>
                                 </div>
-                            </div>
-                        )}
-                    </div>
+                            )}
+                        </div>
+                    </Loading>
                     <div>
-                        <Badge count={4} size="'small">
+                        <Badge count={4} size="small">
                             <ShoppingCartOutlined
                                 className={cx("wrapper-account--icon")}
                             />

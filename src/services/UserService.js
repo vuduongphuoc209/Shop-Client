@@ -36,7 +36,17 @@ export const refreshToken = async () => {
     return res.data; // mong đợi { status, access_token }
 };
 
-// --- Interceptors ---
+// Logout
+export const logoutUser = async () => {
+    const res = await axios.post(
+        `${API}/user/log-out`,
+        {},
+        { withCredentials: true }
+    );
+    return res.data;
+};
+
+// --- Interceptors --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 // Gắn access token hiện tại cho mọi request
 axiosJWT.interceptors.request.use((config) => {
     const token = localStorage.getItem("access_token");
