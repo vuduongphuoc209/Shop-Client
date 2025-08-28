@@ -1,11 +1,12 @@
-import HomePage from "@/pages/Home/Home";
-import NotFoundPage from "@/pages/NotFound/NotFound";
-import OrderPage from "@/pages/Order/Order";
-import ProductsPage from "@/pages/Products/Products";
-import TypeProductPage from "@/pages/TypeProduct/TypeProduct";
-import SignInPage from "@/pages/SignIn/SignIn";
-import SignUpPage from "@/pages/SignUp/SignUp";
-import ProductDetailPage from "@/pages/ProductDetail/ProductDetail";
+import HomePage from "../pages/Home/Home";
+import NotFoundPage from "../pages/NotFound/NotFound";
+import OrderPage from "../pages/Order/Order";
+import ProductsPage from "../pages/Products/Products";
+import TypeProductPage from "../pages/TypeProduct/TypeProduct";
+import SignInPage from "../pages/SignIn/SignIn";
+import SignUpPage from "../pages/SignUp/SignUp";
+import ProductDetailPage from "../pages/ProductDetail/ProductDetail";
+import Profile from "../pages/Profile/Profile";
 
 export const routes = [
     {
@@ -41,6 +42,11 @@ export const routes = [
     {
         path: "/product-detail",
         page: ProductDetailPage,
+        isShowHeader: true,
+    },
+    {
+        path: "/profile-user",
+        page: Profile,
         isShowHeader: true,
     },
     {

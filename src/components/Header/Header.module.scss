@@ -40,11 +40,15 @@
 }
 
 .wrapper-content {
-    .wrapper-content-text {
-        cursor: pointer;
+    cursor: pointer;
+    .wrapper-content-logout {
         &:hover {
-            background-color: var(--color-black);
-            color: var(--color-white);
+            color: var(--color-red);
+        }
+    }
+    .wrapper-content-text {
+        &:hover {
+            color: var(--color-blue);
         }
     }
 }

@@ -49,13 +49,18 @@ const HeaderComponent = () => {
 
     const content = (
         <div className={cx("wrapper-content")}>
-            <p className={cx("wrapper-content-text")} onClick={handleLogout}>
+            <p className={cx("wrapper-content-logout")} onClick={handleLogout}>
                 Đăng xuất
             </p>
-            <p className={cx("wrapper-content-text")}>Thông tin người dùng</p>
+            <p
+                className={cx("wrapper-content-text")}
+                onClick={() => navigate("/profile-user")}
+            >
+                Thông tin người dùng
+            </p>
         </div>
     );
-
+    console.log("user", user?.name?.length ? user?.name : user?.email);
     return (
         <div>
             <Row className={cx("wrapper")} gutter={16}>
@@ -77,14 +82,18 @@ const HeaderComponent = () => {
                             <UserOutlined
                                 className={cx("wrapper-account--icon")}
                             />
-                            {user?.name ? (
+                            {user?.access_token ? (
                                 <>
                                     <Popover
                                         align={{ offset: [0, -25] }}
                                         content={content}
                                         trigger="click"
                                     >
-                                        <div>{user.name}</div>
+                                        <div>
+                                            {user?.name?.length
+                                                ? user?.name
+                                                : user?.email}
+                                        </div>
                                     </Popover>
                                 </>
                             ) : (

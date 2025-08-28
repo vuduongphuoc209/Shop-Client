@@ -1,0 +1,42 @@
+.wrapper {
+    width: 1270px;
+    margin: 0 auto;
+    height: 500px;
+}
+
+.wrapper_header {
+    color: var(--color-black);
+    font-size: 18px;
+    margin: 4px 0;
+}
+
+.wrapper_content-profile {
+    display: flex;
+    flex-direction: column;
+    width: 600px;
+    border: 1px solid var(--color-gray-2);
+    margin: 0 auto;
+    padding: 20px;
+    border-radius: 10px;
+    gap: 30px;
+}
+
+.wrapper_input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.wrapper_label {
+    color: var(--color-black);
+    font-size: 12px;
+    line-height: 30px;
+    font-weight: 600;
+    width: 80px;
+}
+
+.inputW300 {
+    // width: 300px;
+    border: none;
+    border-bottom: 1px solid #ccc;
+}

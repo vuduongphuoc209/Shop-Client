@@ -46,6 +46,17 @@ export const logoutUser = async () => {
     return res.data;
 };
 
+// UPdate
+export const updateUser = async (id, data) => {
+    const res = await axios.put(
+        `${API}/user/update-user/${id}`,
+        data,
+        {},
+        { withCredentials: true }
+    );
+    return res.data;
+};
+
 // --- Interceptors --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 // Gắn access token hiện tại cho mọi request
 axiosJWT.interceptors.request.use((config) => {

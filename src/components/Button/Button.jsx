@@ -9,7 +9,7 @@ const ButtonComponent = ({
 }) => {
     return (
         <Button size={size} style={styleButton} {...rests}>
-            <span style={{ styleButton }}>{textButton}</span>
+            <span style={{ styleTextButton }}>{textButton}</span>
         </Button>
     );
 };
