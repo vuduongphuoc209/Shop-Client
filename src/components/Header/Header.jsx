@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Badge, Col, Popover, Row } from "antd";
 import classNames from "classnames/bind";
 import styles from "./Header.module.scss";
@@ -22,6 +22,7 @@ const HeaderComponent = () => {
     const user = useSelector((state) => state.user);
     const dispatch = useDispatch();
     const [isPending, setIsPending] = useState(false);
+    const [userName, setUserName] = useState("");
 
     const handleLogin = () => {
         navigate("/sign-in");
@@ -47,6 +48,12 @@ const HeaderComponent = () => {
         }
     };
 
+    useEffect(() => {
+        setIsPending(true);
+        setUserName(user?.name);
+        setIsPending(false);
+    }, [user?.name]);
+
     const content = (
         <div className={cx("wrapper-content")}>
             <p className={cx("wrapper-content-logout")} onClick={handleLogout}>
@@ -60,7 +67,7 @@ const HeaderComponent = () => {
             </p>
         </div>
     );
-    console.log("user", user?.name?.length ? user?.name : user?.email);
+    console.log("user", userName?.length ? userName : user?.email);
     return (
         <div>
             <Row className={cx("wrapper")} gutter={16}>

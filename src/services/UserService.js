@@ -47,10 +47,13 @@ export const logoutUser = async () => {
 };
 
 // UPdate
-export const updateUser = async (id, data) => {
-    const res = await axios.put(
+export const updateUser = async (id, data, access_token) => {
+    const res = await axiosJWT.put(
         `${API}/user/update-user/${id}`,
         data,
+        {
+            headers: { Authorization: `Bearer ${access_token}` },
+        },
         {},
         { withCredentials: true }
     );

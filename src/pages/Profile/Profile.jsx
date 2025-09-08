@@ -20,9 +20,10 @@ const Profile = () => {
     const [address, setAddress] = useState("");
     const [avatar, setAvatar] = useState("");
 
-    const mutation = useMutationHooks((id, data) =>
-        UserService.updateUser(id, data)
-    );
+    const mutation = useMutationHooks((data) => {
+        const { id, access_token, ...rests } = data;
+        UserService.updateUser(id, rests, access_token);
+    });
     const dispatch = useDispatch();
     const { data, isPending, isSuccess, isError } = mutation;
     console.log("data", data);
@@ -61,7 +62,15 @@ const Profile = () => {
     const handleOnchangeAvatar = (e) => setAvatar(e.target.value);
 
     const handleUpdate = () => {
-        mutation.mutate(user?.id, { email, name, phone, address, avatar });
+        mutation.mutate({
+            id: user?.id,
+            email,
+            name,
+            phone,
+            address,
+            avatar,
+            access_token: user?.access_token,
+        });
     };
 
     return (
