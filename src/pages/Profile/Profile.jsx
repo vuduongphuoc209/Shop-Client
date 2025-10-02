@@ -9,6 +9,9 @@ import * as UserService from "../../services/UserService";
 import { useMutationHooks } from "../../hooks/userMutationHook";
 import Loading from "../../components/Loading/Loading";
 import * as message from "../../components/Message/Message";
+import { Button, Upload } from "antd";
+import { UploadOutlined } from "@ant-design/icons";
+import { getBase64 } from "../../utils";
 
 const cx = classNames.bind(styles);
 
@@ -59,7 +62,14 @@ const Profile = () => {
     const handleOnchangeName = (e) => setName(e.target.value);
     const handleOnchangePhone = (e) => setPhone(e.target.value);
     const handleOnchangeAddress = (e) => setAddress(e.target.value);
-    const handleOnchangeAvatar = (e) => setAvatar(e.target.value);
+
+    const handleOnchangeAvatar = async ({ fileList }) => {
+        const file = fileList[0];
+        if (!file.url && !file.preview) {
+            file.preview = await getBase64(file.originFileObj);
+        }
+        setAvatar(file.preview);
+    };
 
     const handleUpdate = () => {
         mutation.mutate({
@@ -195,12 +205,33 @@ const Profile = () => {
                         <div htmlFor="avatar" className={cx("wrapper_label")}>
                             Avatar
                         </div>
-                        <InputComponent
+                        <Upload
+                            className={cx("upload_file")}
+                            onChange={handleOnchangeAvatar}
+                            maxCount={1}
+                        >
+                            <Button icon={<UploadOutlined />}>
+                                Select File
+                            </Button>
+                        </Upload>
+                        {avatar && (
+                            <img
+                                src={avatar}
+                                style={{
+                                    height: "60px",
+                                    width: "60px",
+                                    borderRadius: "50%",
+                                    objectFit: "cover",
+                                }}
+                                alt="avatar"
+                            />
+                        )}
+                        {/* <InputComponent
                             className={cx("inputW300")}
                             id="avatar"
                             value={avatar}
                             onChange={handleOnchangeAvatar}
-                        ></InputComponent>
+                        ></InputComponent> */}
                         <ButtonComponent
                             onClick={handleUpdate}
                             size={40}

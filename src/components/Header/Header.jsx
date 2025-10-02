@@ -23,6 +23,7 @@ const HeaderComponent = () => {
     const dispatch = useDispatch();
     const [isPending, setIsPending] = useState(false);
     const [userName, setUserName] = useState("");
+    const [userAvatar, setUserAvatar] = useState("");
 
     const handleLogin = () => {
         navigate("/sign-in");
@@ -51,8 +52,9 @@ const HeaderComponent = () => {
     useEffect(() => {
         setIsPending(true);
         setUserName(user?.name);
+        setUserAvatar(user?.avatar);
         setIsPending(false);
-    }, [user?.name]);
+    }, [user?.name, user?.avatar]);
 
     const content = (
         <div className={cx("wrapper-content")}>
@@ -86,9 +88,22 @@ const HeaderComponent = () => {
                 <Col span={6} className={cx("wrapper-col--account")}>
                     <Loading isLoading={isPending}>
                         <div className={cx("wrapper-account")}>
-                            <UserOutlined
-                                className={cx("wrapper-account--icon")}
-                            />
+                            {userAvatar ? (
+                                <img
+                                    src={userAvatar}
+                                    alt="user-avatar"
+                                    style={{
+                                        height: "30px",
+                                        width: "30px",
+                                        borderRadius: "50%",
+                                        objectFit: "cover",
+                                    }}
+                                ></img>
+                            ) : (
+                                <UserOutlined
+                                    className={cx("wrapper-account--icon")}
+                                />
+                            )}
                             {user?.access_token ? (
                                 <>
                                     <Popover
