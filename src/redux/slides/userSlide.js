@@ -8,6 +8,7 @@ const initialState = {
     avatar: "",
     access_token: "",
     id: "",
+    isAdmin: false, // enable admin by default for testing
 };
 
 export const userSlide = createSlice({
@@ -23,8 +24,9 @@ export const userSlide = createSlice({
                 address = "",
                 avatar = "",
                 _id = "",
+                isAdmin
             } = action.payload;
-            console.log("action", action);
+            // console.log("action", action);
             state.name = name;
             state.email = email;
             state.phone = phone;
@@ -32,6 +34,10 @@ export const userSlide = createSlice({
             state.avatar = avatar;
             state.id = _id;
             state.access_token = access_token;
+            state.isAdmin = true; // thay true se vao duoc system/admin
+        },
+        setAdmin: (state, action) => {
+            state.isAdmin = Boolean(action.payload);
         },
         resetUser: (state) => {
             state.name = "";
@@ -41,11 +47,12 @@ export const userSlide = createSlice({
             state.avatar = "";
             state.id = "";
             state.access_token = "";
+            state.access_token = false;
         },
     },
 });
 
 // Action creators are generated for each case reducer function
-export const { updateUser, initialUser, resetUser } = userSlide.actions;
+export const { updateUser, initialUser, resetUser, setAdmin } = userSlide.actions;
 
 export default userSlide.reducer;

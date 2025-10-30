@@ -9,6 +9,8 @@ import SlideAppWatch from "@/assets/images/slider/appwatch.jpg";
 import SlideMacBook from "@/assets/images/slider/macbook.jpg";
 import NavbarComponent from "@/components/Navbar";
 import ButtonComponent from "@/components/Button";
+import { useQuery } from "@tanstack/react-query";
+import * as ProductService from "../../services/ProductService";
 
 const cx = classNames.bind(styles);
 
@@ -23,6 +25,18 @@ const HomePage = () => {
         "Apple TV 4K",
         "Phụ Kiện",
     ];
+
+    const fetchProductAll = async () => {
+        const res = await ProductService.getAllProduct();
+        console.log('res', res);
+        return res;
+    };
+    const { data: products, isLoading } = useQuery(
+        { queryKey: ["products"], queryFn: fetchProductAll, retry: 3, retryDelay: 1000 }
+    );
+    console.log("data", products);
+    console.log("isLoading", isLoading);
+
     return (
         <>
             <div style={{ padding: "0 120px" }}>
@@ -37,17 +51,19 @@ const HomePage = () => {
                     arrImages={[SlideIphone, SlideAppWatch, SlideMacBook]}
                 />
                 <div className={cx("card")}>
-                    <CardComponent />
-                    <CardComponent />
-                    <CardComponent />
-                    <CardComponent />
-                    <CardComponent />
-                    <CardComponent />
-                    <CardComponent />
-                    <CardComponent />
-                    <CardComponent />
-                    <CardComponent />
-                    <CardComponent />
+                    {products?.data?.map((product) => {
+                        return <CardComponent key={product._id} 
+                        countInStock={product.countInStock}
+                        description={product.description}
+                        images={product.images}
+                        name={product.name}
+                        price={product.price}
+                        rating={product.rating}
+                        type={product.type}
+                        discount={product.discount}
+                        sellCount={product.sellCount}
+                        />;
+                    })}
                 </div>
                 <div
                     style={{

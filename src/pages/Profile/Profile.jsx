@@ -12,6 +12,7 @@ import * as message from "../../components/Message/Message";
 import { Button, Upload } from "antd";
 import { UploadOutlined } from "@ant-design/icons";
 import { getBase64 } from "../../utils";
+import { useNavigate } from "react-router-dom";
 
 const cx = classNames.bind(styles);
 
@@ -28,6 +29,7 @@ const Profile = () => {
         UserService.updateUser(id, rests, access_token);
     });
     const dispatch = useDispatch();
+    const navigate = useNavigate();
     const { data, isPending, isSuccess, isError } = mutation;
     console.log("data", data);
 
@@ -43,6 +45,7 @@ const Profile = () => {
         if (isSuccess) {
             message.success();
             handleGetDetailsUser(user?.id, user.access_token);
+            navigate("/");
         } else if (isError) {
             message.error();
         }

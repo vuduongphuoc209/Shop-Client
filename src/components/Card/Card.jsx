@@ -5,7 +5,8 @@ import styles from "./Card.module.scss";
 
 const cx = classNames.bind(styles);
 
-const CardComponent = () => {
+const CardComponent = (props) => {
+  const { name, price, rating, discount, sellCount } = props;
   return (
     <Card
       hoverable
@@ -23,19 +24,19 @@ const CardComponent = () => {
         </div>
       }
     >
-      <div className={cx("product-name")}>iPhone 15 Pro Max</div>
+      <div className={cx("product-name")}>{name}</div>
 
       <div className={cx("rating-row")}>
         <span className={cx("rating-text")}>
-          4.8 <StarFilled style={{ fontSize: "12px", color: "#fadb14" }} />
+          {rating}<StarFilled style={{ fontSize: "12px", color: "#fadb14" }} />
         </span>
         <span className={cx("divider")}>|</span>
-        <span className={cx("sold-text")}>Sold 2.3k+</span>
+        <span className={cx("sold-text")}>Buy {sellCount || 1000} +</span>
       </div>
 
       <div className={cx("price-row")}>
-        <span className={cx("current-price")}>28.990.000₫</span>
-        <span className={cx("discount")}>-12%</span>
+        <span className={cx("current-price")}>{price}</span>
+        <span className={cx("discount")}>{discount || 5} %</span>
       </div>
     </Card>
   );

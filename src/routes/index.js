@@ -7,6 +7,7 @@ import SignInPage from "../pages/SignIn/SignIn";
 import SignUpPage from "../pages/SignUp/SignUp";
 import ProductDetailPage from "../pages/ProductDetail/ProductDetail";
 import Profile from "../pages/Profile/Profile";
+import AdminPage from "../pages/AdminPage/Admin";
 
 export const routes = [
     {
@@ -54,4 +55,11 @@ export const routes = [
         page: NotFoundPage,
         isShowHeader: false,
     },
+    // admin
+    {
+        path: "/system/admin",
+        page: AdminPage,
+        isShowHeader: false,
+        isPrivate: true,
+    }
 ];
