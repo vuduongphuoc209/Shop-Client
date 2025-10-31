@@ -34,7 +34,7 @@ export const userSlide = createSlice({
             state.avatar = avatar;
             state.id = _id;
             state.access_token = access_token;
-            state.isAdmin = true; // thay true se vao duoc system/admin
+            state.isAdmin = isAdmin; // thay true se vao duoc system/admin
         },
         setAdmin: (state, action) => {
             state.isAdmin = Boolean(action.payload);
