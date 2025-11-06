@@ -44,8 +44,8 @@ function AdminPage() {
           onClick={onClick}
           style={{
             width: "256px",
-            height: "100vh",
             boxShadow: "1px 1px 2px #ccc",
+            borderBottom: "1px solid #ccc",
           }}
           selectedKeys={[keySelected]}
           mode="inline"

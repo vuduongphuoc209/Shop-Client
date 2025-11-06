@@ -1,8 +1,8 @@
-import { Button, Modal, Form, Input, Checkbox, Upload } from "antd";
+import { Button, Modal, Form, Upload } from "antd";
 import React, { useEffect, useState } from "react";
 import styles from "./AdminProduct.module.scss";
 import classNames from "classnames/bind";
-import { PlusOutlined } from "@ant-design/icons";
+import { PlusOutlined, DeleteOutlined, EditOutlined } from "@ant-design/icons";
 import TableComponent from "../Table/Table";
 import InputComponent from "../Input";
 import { getBase64 } from "../../utils";
@@ -10,6 +10,7 @@ import * as ProductService from "../../services/ProductService";
 import { useMutationHooks } from "../../hooks/userMutationHook";
 import Loading from "../Loading/Loading";
 import * as message from "../../components/Message/Message";
+import { useQuery } from "@tanstack/react-query";
 
 const cx = classNames.bind(styles);
 
@@ -32,7 +33,19 @@ function AdminProduct() {
     return ProductService.createProduct(body); // body là object đầy đủ
   });
 
+  const getAllProduct = async () => {
+    const res = await ProductService.getAllProduct();
+    return res;
+  };
+
   const { isPending, isSuccess, isError } = mutation;
+
+  const { isLoading: isLoadingProducts, data: products } = useQuery({
+    queryKey: ["products"],
+    queryFn: getAllProduct,
+  });
+
+  console.log("products", products);
 
   useEffect(() => {
     // Chỉ cần `isSuccess` là true,  thành công
@@ -99,6 +112,55 @@ function AdminProduct() {
       image: file.preview,
     });
   };
+
+  const renderAction = () => {
+    return (
+      <div
+        style={{
+          display: "flex",
+          gap: "10px",
+          cursor: "pointer",
+          fontSize: "18px",
+        }}
+      >
+        <DeleteOutlined style={{ color: "red" }} />
+        <EditOutlined style={{ color: "blue" }} />
+      </div>
+    );
+  };
+
+  const columns = [
+    {
+      title: "Name",
+      dataIndex: "name",
+      render: (text) => <a>{text}</a>,
+    },
+    {
+      title: "Price",
+      dataIndex: "price",
+    },
+    {
+      title: "Rating",
+      dataIndex: "rating",
+    },
+
+    {
+      title: "Type",
+      dataIndex: "type",
+    },
+
+    {
+      title: "Action",
+      dataIndex: "action",
+      render: renderAction,
+    },
+  ];
+  const dataTable =
+    products?.data?.length &&
+    products?.data?.map((product) => {
+      return { ...product, key: product._id };
+    });
+
   return (
     <div>
       <h1 className={cx("wrapper-header")}>Quan Ly San Pham</h1>
@@ -117,20 +179,24 @@ function AdminProduct() {
         </Button>
       </div>
       <div style={{ marginTop: "20px" }}>
-        <TableComponent />
+        <TableComponent
+          isLoading={isLoadingProducts}
+          columns={columns}
+          data={dataTable || []}
+        />
       </div>
       <Modal
         title="Tao san pham"
         open={isModalOpen}
         onCancel={handleCancel}
-        okText=""
+        footer={null}
       >
         <Loading isLoading={isPending}>
           <Form
             form={form}
             name="basic"
-            labelCol={{ span: 8 }}
-            wrapperCol={{ span: 16 }}
+            labelCol={{ span: 6 }}
+            wrapperCol={{ span: 18 }}
             style={{ maxWidth: 600 }}
             onFinish={onFinish}
             autoComplete="off"
@@ -209,7 +275,7 @@ function AdminProduct() {
                 )}
               </Upload>
             </Form.Item>
-            <Form.Item label={null}>
+            <Form.Item label={null} style={{ textAlign: "right" }}>
               <Button type="primary" htmlType="submit">
                 Submit
               </Button>
