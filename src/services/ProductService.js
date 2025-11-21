@@ -19,3 +19,17 @@ export const createProduct = async (data) => {
   });
   return res.data;
 };
+
+export const getDetailsProduct = async (id) => {
+  const res = await axios.get(`${API}/product/get-details/${id}`, {
+    withCredentials: true,
+  });
+  return res.data;
+};
+
+export const updateProduct = async (id, data, access_token) => {
+  const res = await axiosJWT.put(`${API}/product/update/${id}`, data, {
+    headers: { Authorization: `Bearer ${access_token}` },
+  });
+  return res.data;
+};

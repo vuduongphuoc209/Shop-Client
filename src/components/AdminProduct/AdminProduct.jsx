@@ -11,11 +11,17 @@ import { useMutationHooks } from "../../hooks/userMutationHook";
 import Loading from "../Loading/Loading";
 import * as message from "../../components/Message/Message";
 import { useQuery } from "@tanstack/react-query";
+import DrawerComponent from "../Drawer/Drawer";
+import { useSelector } from "react-redux";
 
 const cx = classNames.bind(styles);
 
 function AdminProduct() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [rowSelected, setRowSelected] = useState("");
+  const [isOpenDrawer, setIsOpenDrawer] = useState(false);
+  const user = useSelector((state) => state?.user);
+
   const [stateProduct, setStateProduct] = useState({
     name: "",
     price: "",
@@ -26,37 +32,73 @@ function AdminProduct() {
     rating: "",
   });
 
-  // 1. Tạo form instance
-  const [form] = Form.useForm();
-
-  const mutation = useMutationHooks((body) => {
-    return ProductService.createProduct(body); // body là object đầy đủ
+  const [stateProductDetails, setStateProductDetails] = useState({
+    name: "",
+    type: "",
+    countInStock: "",
+    price: "",
+    description: "",
+    rating: "",
+    image: "",
   });
 
-  const getAllProduct = async () => {
-    const res = await ProductService.getAllProduct();
-    return res;
+  const [createForm] = Form.useForm();
+  const [detailForm] = Form.useForm();
+
+  // ----------------- React Query -----------------
+  const {
+    data: products,
+    isLoading: isLoadingProducts,
+    refetch,
+  } = useQuery({
+    queryKey: ["products"],
+    queryFn: ProductService.getAllProduct,
+  });
+
+  const mutationCreate = useMutationHooks(ProductService.createProduct);
+  const mutationUpdate = useMutationHooks(({ id, token, ...data }) =>
+    ProductService.updateProduct(id, data, token)
+  );
+
+  // ----------------- Fetch chi tiết sản phẩm -----------------
+  const fetchGetDetailsProduct = async (id) => {
+    if (!id) return;
+    try {
+      const res = await ProductService.getDetailsProduct(id);
+      if (res?.data) {
+        setStateProductDetails({
+          name: res.data.name,
+          type: res.data.type,
+          countInStock: res.data.countInStock,
+          price: res.data.price,
+          description: res.data.description,
+          rating: res.data.rating,
+          image: res.data.image,
+        });
+      }
+    } catch (error) {
+      console.error("Fetch details product error:", error);
+      message.error("Không thể lấy chi tiết sản phẩm");
+    }
   };
 
-  const { isPending, isSuccess, isError } = mutation;
-
-  const { isLoading: isLoadingProducts, data: products } = useQuery({
-    queryKey: ["products"],
-    queryFn: getAllProduct,
-  });
-
-  console.log("products", products);
+  useEffect(() => {
+    if (rowSelected) fetchGetDetailsProduct(rowSelected);
+  }, [rowSelected]);
 
   useEffect(() => {
-    // Chỉ cần `isSuccess` là true,  thành công
-    if (isSuccess) {
+    if (isOpenDrawer) {
+      detailForm.resetFields();
+      detailForm.setFieldsValue(stateProductDetails);
+    }
+  }, [isOpenDrawer, stateProductDetails, detailForm]);
+
+  // ----------------- Create Product -----------------
+  useEffect(() => {
+    if (mutationCreate.isSuccess) {
       message.success("Tạo sản phẩm thành công");
-
-      //  Đóng modal
       setIsModalOpen(false);
-
-      // Reset form và state (cho lần mở sau)
-      form.resetFields();
+      createForm.resetFields();
       setStateProduct({
         name: "",
         price: "",
@@ -66,18 +108,16 @@ function AdminProduct() {
         countInStock: "",
         rating: "",
       });
+      refetch(); // refresh table
     }
-
-    if (isError) {
+    if (mutationCreate.isError) {
       message.error("Có lỗi xảy ra khi tạo sản phẩm");
     }
-
-    // Xóa data khỏi dependency array để tránh race condition
-  }, [isSuccess, isError, form]);
+  }, [mutationCreate.isSuccess, mutationCreate.isError, createForm, refetch]);
 
   const handleCancel = () => {
     setIsModalOpen(false);
-    form.resetFields();
+    createForm.resetFields();
     setStateProduct({
       name: "",
       price: "",
@@ -88,194 +128,172 @@ function AdminProduct() {
       rating: "",
     });
   };
-  // 4. Sửa onFinish để nhận `values`
-  const onFinish = (values) => {
-    // `values` là object chứa (name, type, countInStock, price, description, rating)
+
+  const onFinishCreate = (values) => {
     const payload = {
       ...values,
-      image: stateProduct.image, // Lấy `image` từ state riêng
+      image: stateProduct.image,
       price: Number(values.price),
       countInStock: Number(values.countInStock),
       rating: Number(values.rating),
     };
-    mutation.mutate(payload);
-    console.log("Success:", payload);
+    mutationCreate.mutate(payload);
   };
 
-  const handleOnchangeAvatar = async ({ fileList }) => {
-    const file = fileList[0];
-    if (!file.url && !file.preview) {
-      file.preview = await getBase64(file.originFileObj);
-    }
-    setStateProduct({
-      ...stateProduct,
-      image: file.preview,
+  // ----------------- Drawer Update -----------------
+  const handleOnchangeDetails = (e) => {
+    setStateProductDetails({
+      ...stateProductDetails,
+      [e.target.name]: e.target.value,
     });
   };
 
-  const renderAction = () => {
-    return (
-      <div
-        style={{
-          display: "flex",
-          gap: "10px",
-          cursor: "pointer",
-          fontSize: "18px",
-        }}
-      >
-        <DeleteOutlined style={{ color: "red" }} />
-        <EditOutlined style={{ color: "blue" }} />
-      </div>
-    );
+  const handleOnchangeAvatar = async ({ file }) => {
+    if (!file.url && !file.preview)
+      file.preview = await getBase64(file.originFileObj);
+    setStateProduct({ ...stateProduct, image: file.preview });
   };
+
+  const handleOnchangeAvatarDetails = async ({ file }) => {
+    if (!file.url && !file.preview)
+      file.preview = await getBase64(file.originFileObj);
+    setStateProductDetails({ ...stateProductDetails, image: file.preview });
+  };
+
+  const onUpdateProduct = () => {
+    if (!rowSelected || !user?.access_token) {
+      message.error("Bạn chưa chọn sản phẩm hoặc chưa đăng nhập");
+      return;
+    }
+    mutationUpdate.mutate({
+      id: rowSelected,
+      token: user.access_token,
+      ...stateProductDetails,
+    });
+  };
+
+  // ----------------- Handle Mutation Success -----------------
+  useEffect(() => {
+    if (mutationUpdate.isSuccess) {
+      message.success("Cập nhật sản phẩm thành công");
+      setIsOpenDrawer(false); // đóng Drawer
+      refetch(); // refresh Table
+    }
+    if (mutationUpdate.isError) {
+      message.error("Cập nhật sản phẩm thất bại");
+    }
+  }, [mutationUpdate.isSuccess, mutationUpdate.isError, refetch]);
+
+  // ----------------- Table Actions -----------------
+  const handleDetailsProduct = () => {
+    if (rowSelected) fetchGetDetailsProduct(rowSelected);
+    setIsOpenDrawer(true);
+  };
+
+  const renderAction = () => (
+    <div style={{ display: "flex", gap: 10, cursor: "pointer", fontSize: 18 }}>
+      <DeleteOutlined style={{ color: "red" }} />
+      <EditOutlined style={{ color: "blue" }} onClick={handleDetailsProduct} />
+    </div>
+  );
 
   const columns = [
-    {
-      title: "Name",
-      dataIndex: "name",
-      render: (text) => <a>{text}</a>,
-    },
-    {
-      title: "Price",
-      dataIndex: "price",
-    },
-    {
-      title: "Rating",
-      dataIndex: "rating",
-    },
-
-    {
-      title: "Type",
-      dataIndex: "type",
-    },
-
-    {
-      title: "Action",
-      dataIndex: "action",
-      render: renderAction,
-    },
+    { title: "Name", dataIndex: "name", render: (text) => <a>{text}</a> },
+    { title: "Price", dataIndex: "price" },
+    { title: "Rating", dataIndex: "rating" },
+    { title: "Type", dataIndex: "type" },
+    { title: "Action", dataIndex: "action", render: renderAction },
   ];
-  const dataTable =
-    products?.data?.length &&
-    products?.data?.map((product) => {
-      return { ...product, key: product._id };
-    });
 
+  const dataTable =
+    products?.data?.length && products.data.map((p) => ({ ...p, key: p._id }));
+
+  // ----------------- Render -----------------
   return (
     <div>
-      <h1 className={cx("wrapper-header")}>Quan Ly San Pham</h1>
-      <div>
-        <Button
-          style={{
-            marginTop: "10px",
-            height: "150px",
-            width: "150px",
-            borderRadius: "6px",
-            borderStyle: "dashed",
-          }}
-          onClick={() => setIsModalOpen(true)}
-        >
-          <PlusOutlined />
-        </Button>
-      </div>
-      <div style={{ marginTop: "20px" }}>
+      <h1 className={cx("wrapper-header")}>Quản lý sản phẩm</h1>
+
+      {/* Button Create */}
+      <Button
+        style={{
+          marginTop: 10,
+          height: 150,
+          width: 150,
+          borderRadius: 6,
+          borderStyle: "dashed",
+        }}
+        onClick={() => setIsModalOpen(true)}
+      >
+        <PlusOutlined />
+      </Button>
+
+      {/* Table */}
+      <div style={{ marginTop: 20 }}>
         <TableComponent
           isLoading={isLoadingProducts}
           columns={columns}
           data={dataTable || []}
+          onRow={(record) => ({ onClick: () => setRowSelected(record._id) })}
         />
       </div>
+
+      {/* Modal Create */}
       <Modal
-        title="Tao san pham"
+        title="Tạo sản phẩm"
         open={isModalOpen}
         onCancel={handleCancel}
         footer={null}
       >
-        <Loading isLoading={isPending}>
+        <Loading isLoading={mutationCreate.isPending}>
           <Form
-            form={form}
-            name="basic"
+            form={createForm}
             labelCol={{ span: 6 }}
             wrapperCol={{ span: 18 }}
             style={{ maxWidth: 600 }}
-            onFinish={onFinish}
-            autoComplete="off"
+            onFinish={onFinishCreate}
           >
-            <Form.Item
-              label="Name"
-              name="name"
-              rules={[{ required: true, message: "Please input your name!" }]}
-            >
-              <InputComponent />
-            </Form.Item>
-
-            <Form.Item
-              label="Type"
-              name="type"
-              rules={[{ required: true, message: "Please input your Type!" }]}
-            >
-              <InputComponent />
-            </Form.Item>
-            <Form.Item
-              label="CountInStock"
-              name="countInStock"
-              rules={[
-                { required: true, message: "Please input your CountInStock!" },
-              ]}
-            >
-              <InputComponent />
-            </Form.Item>
-            <Form.Item
-              label="Price"
-              name="price"
-              rules={[{ required: true, message: "Please input your Price!" }]}
-            >
-              <InputComponent />
-            </Form.Item>
-            <Form.Item
-              label="Description"
-              name="description"
-              rules={[
-                { required: true, message: "Please input your Description" },
-              ]}
-            >
-              <InputComponent />
-            </Form.Item>
-            <Form.Item
-              label="Rating"
-              name="rating"
-              rules={[{ required: true, message: "Please input your Rating!" }]}
-            >
-              <InputComponent />
-            </Form.Item>
-            <Form.Item
-              label="Image"
-              name="image"
-              rules={[{ required: true, message: "Please input your Image!" }]}
-            >
-              <Upload
-                className={cx("upload_file")}
-                onChange={handleOnchangeAvatar}
-                maxCount={1}
-                showUploadList={false}
+            {[
+              "name",
+              "type",
+              "countInStock",
+              "price",
+              "description",
+              "rating",
+            ].map((field) => (
+              <Form.Item
+                key={field}
+                label={field.charAt(0).toUpperCase() + field.slice(1)}
+                name={field}
+                rules={[{ required: true, message: `Please input ${field}!` }]}
               >
-                <Button>Select File</Button>
-                {stateProduct?.image && (
-                  <img
-                    src={stateProduct?.image}
-                    style={{
-                      height: "60px",
-                      width: "60px",
-                      borderRadius: "50%",
-                      objectFit: "cover",
-                      marginLeft: "10px",
-                    }}
-                    alt="avatar"
-                  />
-                )}
-              </Upload>
-            </Form.Item>
-            <Form.Item label={null} style={{ textAlign: "right" }}>
+                <InputComponent />
+              </Form.Item>
+            ))}
+
+            <Upload
+              className={cx("upload_file")}
+              onChange={handleOnchangeAvatar}
+              maxCount={1}
+              showUploadList={false}
+              beforeUpload={() => false}
+            >
+              <Button>Select File</Button>
+              {stateProduct?.image && (
+                <img
+                  src={stateProduct.image}
+                  alt="avatar"
+                  style={{
+                    height: 60,
+                    width: 60,
+                    borderRadius: "50%",
+                    objectFit: "cover",
+                    marginLeft: 10,
+                  }}
+                />
+              )}
+            </Upload>
+
+            <Form.Item style={{ textAlign: "right", marginTop: 10 }}>
               <Button type="primary" htmlType="submit">
                 Submit
               </Button>
@@ -283,7 +301,74 @@ function AdminProduct() {
           </Form>
         </Loading>
       </Modal>
+
+      {/* Drawer Update */}
+      <DrawerComponent
+        title="Chi tiết sản phẩm"
+        isOpen={isOpenDrawer}
+        onClose={() => setIsOpenDrawer(false)}
+        width="80%"
+      >
+        <Loading isLoading={mutationUpdate.isPending}>
+          <Form
+            form={detailForm}
+            labelCol={{ span: 3 }}
+            wrapperCol={{ span: 22 }}
+            onFinish={onUpdateProduct}
+          >
+            {[
+              "name",
+              "type",
+              "countInStock",
+              "price",
+              "description",
+              "rating",
+            ].map((field) => (
+              <Form.Item
+                key={field}
+                label={field.charAt(0).toUpperCase() + field.slice(1)}
+              >
+                <InputComponent
+                  name={field}
+                  value={stateProductDetails[field]}
+                  onChange={handleOnchangeDetails}
+                />
+              </Form.Item>
+            ))}
+
+            <Upload
+              className={cx("upload_file")}
+              onChange={handleOnchangeAvatarDetails}
+              maxCount={1}
+              showUploadList={false}
+              beforeUpload={() => false}
+            >
+              <Button>Select File</Button>
+              {stateProductDetails?.image && (
+                <img
+                  src={stateProductDetails.image}
+                  alt="avatar"
+                  style={{
+                    height: 60,
+                    width: 60,
+                    borderRadius: "50%",
+                    objectFit: "cover",
+                    marginLeft: 10,
+                  }}
+                />
+              )}
+            </Upload>
+
+            <Form.Item style={{ textAlign: "right", marginTop: 10 }}>
+              <Button type="primary" htmlType="submit">
+                Apply
+              </Button>
+            </Form.Item>
+          </Form>
+        </Loading>
+      </DrawerComponent>
     </div>
   );
 }
+
 export default AdminProduct;

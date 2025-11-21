@@ -46,6 +46,7 @@ function AdminPage() {
             width: "256px",
             boxShadow: "1px 1px 2px #ccc",
             borderBottom: "1px solid #ccc",
+            height: "100vh",
           }}
           selectedKeys={[keySelected]}
           mode="inline"

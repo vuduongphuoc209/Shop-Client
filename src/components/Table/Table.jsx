@@ -25,7 +25,7 @@ function TableComponent(props) {
     }),
   };
 
-  console.log("data", data);
+  // console.log("data", data);
 
   return (
     <div>
@@ -35,6 +35,7 @@ function TableComponent(props) {
           columns={columns}
           dataSource={data}
           loading={isLoading}
+          {...props}
         />
       </Loading>
     </div>
