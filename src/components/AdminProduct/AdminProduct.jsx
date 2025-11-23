@@ -148,16 +148,28 @@ function AdminProduct() {
     });
   };
 
-  const handleOnchangeAvatar = async ({ file }) => {
-    if (!file.url && !file.preview)
-      file.preview = await getBase64(file.originFileObj);
-    setStateProduct({ ...stateProduct, image: file.preview });
+  const handleOnchangeAvatar = async ({ fileList }) => {
+    const file = fileList[0]?.originFileObj;
+    if (!file) return;
+
+    const preview = await getBase64(file);
+
+    setStateProduct((prev) => ({
+      ...prev,
+      image: preview,
+    }));
   };
 
-  const handleOnchangeAvatarDetails = async ({ file }) => {
-    if (!file.url && !file.preview)
-      file.preview = await getBase64(file.originFileObj);
-    setStateProductDetails({ ...stateProductDetails, image: file.preview });
+  const handleOnchangeAvatarDetails = async ({ fileList }) => {
+    const file = fileList[0]?.originFileObj;
+    if (!file) return;
+
+    const preview = await getBase64(file);
+
+    setStateProductDetails((prev) => ({
+      ...prev,
+      image: preview,
+    }));
   };
 
   const onUpdateProduct = () => {
