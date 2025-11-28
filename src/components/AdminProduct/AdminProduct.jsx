@@ -13,6 +13,7 @@ import * as message from "../../components/Message/Message";
 import { useQuery } from "@tanstack/react-query";
 import DrawerComponent from "../Drawer/Drawer";
 import { useSelector } from "react-redux";
+import ModalComponent from "../Modal/modal";
 
 const cx = classNames.bind(styles);
 
@@ -20,6 +21,7 @@ function AdminProduct() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [rowSelected, setRowSelected] = useState("");
   const [isOpenDrawer, setIsOpenDrawer] = useState(false);
+  const [isModalOpenDelete, setIsModalOpenDelete] = useState(false);
   const user = useSelector((state) => state?.user);
 
   const [stateProduct, setStateProduct] = useState({
@@ -58,6 +60,9 @@ function AdminProduct() {
   const mutationCreate = useMutationHooks(ProductService.createProduct);
   const mutationUpdate = useMutationHooks(({ id, token, ...data }) =>
     ProductService.updateProduct(id, data, token)
+  );
+  const mutationDelete = useMutationHooks(({ id, token }) =>
+    ProductService.deleteProduct(id, token)
   );
 
   // ----------------- Fetch chi tiết sản phẩm -----------------
@@ -114,6 +119,32 @@ function AdminProduct() {
       message.error("Có lỗi xảy ra khi tạo sản phẩm");
     }
   }, [mutationCreate.isSuccess, mutationCreate.isError, createForm, refetch]);
+
+  const handleCancelDelete = () => {
+    setIsModalOpenDelete(false);
+  };
+
+  const handDeleteProduct = () => {
+    if (!rowSelected || !user?.access_token) {
+      message.error("Bạn chưa chọn sản phẩm hoặc chưa đăng nhập");
+      return;
+    }
+
+    mutationDelete.mutate(
+      { id: rowSelected, token: user.access_token },
+      {
+        onSuccess: () => {
+          message.success("Xóa sản phẩm thành công");
+          setIsModalOpenDelete(false);
+          setRowSelected("");
+          refetch();
+        },
+        onError: () => {
+          message.error("Xóa sản phẩm thất bại");
+        },
+      }
+    );
+  };
 
   const handleCancel = () => {
     setIsModalOpen(false);
@@ -204,7 +235,12 @@ function AdminProduct() {
 
   const renderAction = () => (
     <div style={{ display: "flex", gap: 10, cursor: "pointer", fontSize: 18 }}>
-      <DeleteOutlined style={{ color: "red" }} />
+      <DeleteOutlined
+        style={{ color: "red" }}
+        onClick={() => {
+          setIsModalOpenDelete(true);
+        }}
+      />
       <EditOutlined style={{ color: "blue" }} onClick={handleDetailsProduct} />
     </div>
   );
@@ -220,7 +256,6 @@ function AdminProduct() {
   const dataTable =
     products?.data?.length && products.data.map((p) => ({ ...p, key: p._id }));
 
-  // ----------------- Render -----------------
   return (
     <div>
       <h1 className={cx("wrapper-header")}>Quản lý sản phẩm</h1>
@@ -250,7 +285,7 @@ function AdminProduct() {
       </div>
 
       {/* Modal Create */}
-      <Modal
+      <ModalComponent
         title="Tạo sản phẩm"
         open={isModalOpen}
         onCancel={handleCancel}
@@ -312,7 +347,7 @@ function AdminProduct() {
             </Form.Item>
           </Form>
         </Loading>
-      </Modal>
+      </ModalComponent>
 
       {/* Drawer Update */}
       <DrawerComponent
@@ -379,6 +414,18 @@ function AdminProduct() {
           </Form>
         </Loading>
       </DrawerComponent>
+
+      {/* {Modal delete} */}
+      <ModalComponent
+        title="Xoa San Pham"
+        open={isModalOpenDelete}
+        onCancel={handleCancelDelete}
+        onOk={handDeleteProduct}
+      >
+        <Loading isLoading={mutationDelete.isPending}>
+          <div>Ban co chac muon xoa san pham nay khong?</div>
+        </Loading>
+      </ModalComponent>
     </div>
   );
 }
