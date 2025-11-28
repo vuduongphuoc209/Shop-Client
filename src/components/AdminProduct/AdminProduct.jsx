@@ -1,8 +1,13 @@
-import { Button, Modal, Form, Upload } from "antd";
-import React, { useEffect, useState } from "react";
+import { Button, Form, Upload, Space } from "antd";
+import React, { useEffect, useRef, useState } from "react";
 import styles from "./AdminProduct.module.scss";
 import classNames from "classnames/bind";
-import { PlusOutlined, DeleteOutlined, EditOutlined } from "@ant-design/icons";
+import {
+  PlusOutlined,
+  DeleteOutlined,
+  EditOutlined,
+  SearchOutlined,
+} from "@ant-design/icons";
 import TableComponent from "../Table/Table";
 import InputComponent from "../Input";
 import { getBase64 } from "../../utils";
@@ -22,6 +27,7 @@ function AdminProduct() {
   const [rowSelected, setRowSelected] = useState("");
   const [isOpenDrawer, setIsOpenDrawer] = useState(false);
   const [isModalOpenDelete, setIsModalOpenDelete] = useState(false);
+  const searchInput = useRef(null);
   const user = useSelector((state) => state?.user);
 
   const [stateProduct, setStateProduct] = useState({
@@ -245,11 +251,129 @@ function AdminProduct() {
     </div>
   );
 
+  const handleSearch = (confirm) => {
+    confirm();
+  };
+  const handleReset = (clearFilters) => {
+    clearFilters();
+  };
+
+  const getColumnSearchProps = (dataIndex) => ({
+    filterDropdown: ({
+      setSelectedKeys,
+      selectedKeys,
+      confirm,
+      clearFilters,
+    }) => (
+      <div style={{ padding: 8 }} onKeyDown={(e) => e.stopPropagation()}>
+        <InputComponent
+          ref={searchInput}
+          placeholder={`Search ${dataIndex}`}
+          value={selectedKeys[0]}
+          onChange={(e) =>
+            setSelectedKeys(e.target.value ? [e.target.value] : [])
+          }
+          onPressEnter={() => handleSearch(selectedKeys, confirm, dataIndex)}
+          style={{ marginBottom: 8, display: "block" }}
+        />
+        <Space>
+          <Button
+            type="primary"
+            onClick={() => handleSearch(selectedKeys, confirm, dataIndex)}
+            icon={<SearchOutlined />}
+            size="small"
+            style={{ width: 90 }}
+          >
+            Search
+          </Button>
+          <Button
+            onClick={() => clearFilters && handleReset(clearFilters)}
+            size="small"
+            style={{ width: 90 }}
+          >
+            Reset
+          </Button>
+        </Space>
+      </div>
+    ),
+    filterIcon: (filtered) => (
+      <SearchOutlined style={{ color: filtered ? "#1677ff" : undefined }} />
+    ),
+    onFilter: (value, record) =>
+      record[dataIndex].toString().toLowerCase().includes(value.toLowerCase()),
+    filterDropdownProps: {
+      onOpenChange(open) {
+        if (open) {
+          setTimeout(() => searchInput.current?.select(), 100);
+        }
+      },
+    },
+    // render: (text) =>
+    //   searchedColumn === dataIndex ? (
+    //     <Highlighter
+    //       highlightStyle={{ backgroundColor: "#ffc069", padding: 0 }}
+    //       searchWords={[searchText]}
+    //       autoEscape
+    //       textToHighlight={text ? text.toString() : ""}
+    //     />
+    //   ) : (
+    //     text
+    //   ),
+  });
+
   const columns = [
-    { title: "Name", dataIndex: "name", render: (text) => <a>{text}</a> },
-    { title: "Price", dataIndex: "price" },
-    { title: "Rating", dataIndex: "rating" },
-    { title: "Type", dataIndex: "type" },
+    {
+      title: "Name",
+      dataIndex: "name",
+      sorter: (a, b) => a.name.length - b.name.length,
+      ...getColumnSearchProps("name"),
+    },
+    {
+      title: "Price",
+      dataIndex: "price",
+      render: (value) => value?.toLocaleString("vi-VN"),
+      sorter: (a, b) => a.price - b.price,
+      filters: [
+        {
+          text: ">= 50",
+          value: ">=",
+        },
+        {
+          text: "<= 50",
+          value: "<=",
+        },
+      ],
+      onFilter: (value, record) => {
+        console.log(value, record);
+        if (value === ">=") {
+          return record.price >= 50;
+        }
+        return record.price <= 50;
+      },
+    },
+    {
+      title: "Rating",
+      dataIndex: "rating",
+      sorter: (a, b) => a.rating - b.rating,
+      filters: [
+        {
+          text: ">= 3",
+          value: ">=",
+        },
+        {
+          text: "<= 3",
+          value: "<=",
+        },
+      ],
+      onFilter: (value, record) => {
+        console.log(value, record);
+        if (value === ">=") {
+          return Number(record.rating) >= 3;
+        }
+        return Number(record.rating) <= 3;
+      },
+    },
+    { title: "Type", dataIndex: "type", ...getColumnSearchProps("type") },
     { title: "Action", dataIndex: "action", render: renderAction },
   ];
 
