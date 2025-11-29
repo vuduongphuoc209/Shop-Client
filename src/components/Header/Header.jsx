@@ -28,7 +28,7 @@ const HeaderComponent = ({ isHiddenCart = false, isHiddenSearch = false }) => {
   const handleLogin = () => {
     navigate("/sign-in");
   };
-  console.log("user", user);
+  // console.log("user", user);
 
   const handleLogout = async () => {
     if (isPending) return;
@@ -79,7 +79,7 @@ const HeaderComponent = ({ isHiddenCart = false, isHiddenSearch = false }) => {
       )}
     </div>
   );
-  console.log("user", userName?.length ? userName : user?.email);
+  // console.log("user", userName?.length ? userName : user?.email);
   return (
     <div>
       <Row

@@ -35,7 +35,7 @@ function AdminPage() {
       icon: <ProductOutlined />,
     },
   ];
-  console.log("keySelected", keySelected);
+  // console.log("keySelected", keySelected);
   return (
     <>
       <Header isHiddenCart isHiddenSearch />
