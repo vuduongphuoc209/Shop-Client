@@ -1,5 +1,5 @@
 import React from "react";
-import { Divider, Radio, Table } from "antd";
+import { Button, Table } from "antd";
 import Loading from "../Loading/Loading";
 
 function TableComponent(props) {
@@ -7,29 +7,44 @@ function TableComponent(props) {
     selectionType = "checkbox",
     columns = [],
     data = [],
+    handleDeleteManyProduct,
+    handleDeleteManyUser,
     isLoading = false,
   } = props;
+  const [rowSelectedKeys, setRowSelectedKeys] = React.useState([]);
 
   // rowSelection object indicates the need for row selection
   const rowSelection = {
     onChange: (selectedRowKeys, selectedRows) => {
-      console.log(
-        `selectedRowKeys: ${selectedRowKeys}`,
-        "selectedRows: ",
-        selectedRows
-      );
+      setRowSelectedKeys(selectedRowKeys);
+      // console.log(
+      //   `selectedRowKeys: ${selectedRowKeys}`,
+      //   "selectedRows: ",
+      selectedRows;
+      // );
     },
-    getCheckboxProps: (record) => ({
-      disabled: record.name === "Disabled User", // Column configuration not to be checked
-      name: record.name,
-    }),
   };
 
   // console.log("data", data);
+  const handleDeleteAll = () => {
+    handleDeleteManyUser?.(rowSelectedKeys);
+    handleDeleteManyProduct?.(rowSelectedKeys);
+    setRowSelectedKeys([]);
+  };
 
   return (
     <div>
       <Loading isLoading={isLoading}>
+        {rowSelectedKeys.length > 0 && (
+          <Button
+            type="primary"
+            danger
+            style={{ marginBottom: 16 }}
+            onClick={handleDeleteAll}
+          >
+            DeleteAll
+          </Button>
+        )}
         <Table
           rowSelection={{ type: selectionType, ...rowSelection }}
           columns={columns}

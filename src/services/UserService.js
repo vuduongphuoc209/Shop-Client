@@ -81,6 +81,20 @@ export const deleteUser = async (id, data, access_token) => {
   return res.data;
 };
 
+// Delete many
+export const deleteManyUser = async (ids, access_token) => {
+  const res = await axiosJWT.post(
+    `${API}/user/delete-many`,
+    ids,
+    {
+      headers: { Authorization: `Bearer ${access_token}` },
+    },
+    {},
+    { withCredentials: true }
+  );
+  return res.data;
+};
+
 // --- Interceptors --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 // Gắn access token hiện tại cho mọi request
 axiosJWT.interceptors.request.use((config) => {

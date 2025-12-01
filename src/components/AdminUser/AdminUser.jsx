@@ -55,6 +55,12 @@ function AdminUser() {
     UserService.deleteUser(id, token)
   );
 
+  const mutationDeleteMany = useMutationHooks(({ token, ...ids }) =>
+    UserService.deleteManyUser(ids, token)
+  );
+
+  console.log(mutationDeleteMany);
+
   // ----------------- Fetch chi tiết sản phẩm -----------------
   const fetchGetDetailsUser = async (id) => {
     if (!id) return;
@@ -97,6 +103,24 @@ function AdminUser() {
 
     mutationDelete.mutate(
       { id: rowSelected, token: user.access_token },
+      {
+        onSuccess: () => {
+          message.success("Xóa sản phẩm thành công");
+          setIsModalOpenDelete(false);
+          setRowSelected("");
+          refetch();
+        },
+        onError: () => {
+          message.error("Xóa sản phẩm thất bại");
+        },
+      }
+    );
+  };
+
+  const handleDeleteManyUser = (ids) => {
+    // console.log("_id", { _id });
+    mutationDeleteMany.mutate(
+      { ids: ids, token: user.access_token },
       {
         onSuccess: () => {
           message.success("Xóa sản phẩm thành công");
@@ -285,6 +309,7 @@ function AdminUser() {
       <div></div>
       <div style={{ marginTop: 20 }}>
         <TableComponent
+          handleDeleteManyUser={handleDeleteManyUser}
           isLoading={isLoadingUsers}
           columns={columns}
           data={dataTable || []}

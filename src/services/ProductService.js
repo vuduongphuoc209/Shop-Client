@@ -40,3 +40,10 @@ export const deleteProduct = async (id, access_token) => {
   });
   return res.data;
 };
+
+export const deleteManyProduct = async (data, access_token) => {
+  const res = await axiosJWT.post(`${API}/product/delete-many`, data, {
+    headers: { Authorization: `Bearer ${access_token}` },
+  });
+  return res.data;
+};

@@ -70,6 +70,11 @@ function AdminProduct() {
   const mutationDelete = useMutationHooks(({ id, token }) =>
     ProductService.deleteProduct(id, token)
   );
+  const mutationDeleteMany = useMutationHooks(({ token, ...ids }) =>
+    ProductService.deleteManyProduct(ids, token)
+  );
+
+  console.log(mutationDeleteMany);
 
   // ----------------- Fetch chi tiết sản phẩm -----------------
   const fetchGetDetailsProduct = async (id) => {
@@ -239,6 +244,24 @@ function AdminProduct() {
     setIsOpenDrawer(true);
   };
 
+  const handleDeleteManyProduct = (ids) => {
+    // console.log("_id", { _id });
+    mutationDeleteMany.mutate(
+      { ids: ids, token: user.access_token },
+      {
+        onSuccess: () => {
+          message.success("Xóa sản phẩm thành công");
+          setIsModalOpenDelete(false);
+          setRowSelected("");
+          refetch();
+        },
+        onError: () => {
+          message.error("Xóa sản phẩm thất bại");
+        },
+      }
+    );
+  };
+
   const renderAction = () => (
     <div style={{ display: "flex", gap: 10, cursor: "pointer", fontSize: 18 }}>
       <DeleteOutlined
@@ -401,6 +424,7 @@ function AdminProduct() {
       {/* Table */}
       <div style={{ marginTop: 20 }}>
         <TableComponent
+          handleDeleteManyProduct={handleDeleteManyProduct}
           isLoading={isLoadingProducts}
           columns={columns}
           data={dataTable || []}
