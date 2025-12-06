@@ -16,6 +16,7 @@ import { getBase64 } from "../../utils";
 import { useSelector } from "react-redux";
 import { useQuery } from "@tanstack/react-query";
 import { useMutationHooks } from "../../hooks/userMutationHook";
+import ExportExcel from "../ExportExcel/ExportExcel";
 
 import * as UserService from "../../services/UserService";
 
@@ -33,6 +34,8 @@ function AdminUser() {
     name: "",
     email: "",
     phone: "",
+    avatar: "",
+    address: "",
     isAdmin: false,
   });
 
@@ -72,6 +75,8 @@ function AdminUser() {
           email: res.data.email,
           phone: res.data.phone,
           isAdmin: res.data.isAdmin,
+          avatar: res.data.avatar,
+          address: res.data.address,
         });
       }
     } catch (error) {
@@ -155,7 +160,7 @@ function AdminUser() {
 
     setStateUserDetails((prev) => ({
       ...prev,
-      image: preview,
+      avatar: preview,
     }));
   };
 
@@ -274,6 +279,12 @@ function AdminUser() {
       ...getColumnSearchProps("email"),
     },
     {
+      title: "Address",
+      dataIndex: "address",
+      sorter: (a, b) => a.address.length - b.address.length,
+      ...getColumnSearchProps("address"),
+    },
+    {
       title: "Admin",
       dataIndex: "isAdmin",
       filters: [
@@ -314,6 +325,19 @@ function AdminUser() {
           columns={columns}
           data={dataTable || []}
           onRow={(record) => ({ onClick: () => setRowSelected(record._id) })}
+          extraButton={
+            <ExportExcel
+              data={dataTable || []}
+              fileName="users_export"
+              columnMapping={{
+                name: "Name",
+                email: "Email",
+                address: "Address",
+                phone: "Phone",
+                isAdmin: "Admin",
+              }}
+            />
+          }
         />
       </div>
 
@@ -339,7 +363,7 @@ function AdminUser() {
             wrapperCol={{ span: 22 }}
             onFinish={onUpdateUser}
           >
-            {["name", "email", "phone"].map((field) => (
+            {["name", "email", "phone", "address"].map((field) => (
               <Form.Item
                 key={field}
                 label={field.charAt(0).toUpperCase() + field.slice(1)}
@@ -359,10 +383,10 @@ function AdminUser() {
               showUploadList={false}
               beforeUpload={() => false}
             >
-              {/* <Button>Select File</Button>
-              {stateUserDetails?.image && (
+              <Button className={cx("button_user")}>Select File</Button>
+              {stateUserDetails?.avatar && (
                 <img
-                  src={stateUserDetails.image}
+                  src={stateUserDetails.avatar}
                   alt="avatar"
                   style={{
                     height: 60,
@@ -372,7 +396,7 @@ function AdminUser() {
                     marginLeft: 10,
                   }}
                 />
-              )} */}
+              )}
             </Upload>
 
             <Form.Item style={{ textAlign: "right", marginTop: 10 }}>

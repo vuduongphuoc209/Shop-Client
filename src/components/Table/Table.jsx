@@ -10,6 +10,7 @@ function TableComponent(props) {
     handleDeleteManyProduct,
     handleDeleteManyUser,
     isLoading = false,
+    extraButton,
   } = props;
   const [rowSelectedKeys, setRowSelectedKeys] = React.useState([]);
 
@@ -35,16 +36,19 @@ function TableComponent(props) {
   return (
     <div>
       <Loading isLoading={isLoading}>
-        {rowSelectedKeys.length > 0 && (
-          <Button
-            type="primary"
-            danger
-            style={{ marginBottom: 16 }}
-            onClick={handleDeleteAll}
-          >
-            DeleteAll
-          </Button>
-        )}
+        <div style={{ display: "flex" }}>
+          {extraButton && <div style={{ marginBottom: 16 }}>{extraButton}</div>}
+          {rowSelectedKeys.length > 0 && (
+            <Button
+              type="primary"
+              danger
+              style={{ margin: "0 0 16px 8px" }}
+              onClick={handleDeleteAll}
+            >
+              DeleteAll
+            </Button>
+          )}
+        </div>
         <Table
           rowSelection={{ type: selectionType, ...rowSelection }}
           columns={columns}

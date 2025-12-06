@@ -19,6 +19,7 @@ import { useQuery } from "@tanstack/react-query";
 import DrawerComponent from "../Drawer/Drawer";
 import { useSelector } from "react-redux";
 import ModalComponent from "../Modal/modal";
+import ExportExcel from "../ExportExcel/ExportExcel";
 
 const cx = classNames.bind(styles);
 
@@ -429,6 +430,20 @@ function AdminProduct() {
           columns={columns}
           data={dataTable || []}
           onRow={(record) => ({ onClick: () => setRowSelected(record._id) })}
+          extraButton={
+            <ExportExcel
+              data={dataTable || []}
+              fileName="products_export"
+              columnMapping={{
+                name: "Name",
+                price: "Price",
+                rating: "Rating",
+                type: "Type",
+                description: "Description",
+                countInStock: "Count In Stock",
+              }}
+            />
+          }
         />
       </div>
 
