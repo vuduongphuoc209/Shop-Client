@@ -1,32 +1,32 @@
-import { Button, Form, message, Space, Upload } from "antd";
 import React, { useEffect, useRef, useState } from "react";
-import styles from "./AdminUser.module.scss";
-import classNames from "classnames/bind";
+import { Button, Form, Upload, Space } from "antd";
 import {
   DeleteOutlined,
   EditOutlined,
   SearchOutlined,
 } from "@ant-design/icons";
-import TableComponent from "../Table/Table";
-import ModalComponent from "../Modal/modal";
-import Loading from "../Loading/Loading";
-import DrawerComponent from "../Drawer/Drawer";
-import InputComponent from "../Input";
-import { getBase64 } from "../../utils";
 import { useSelector } from "react-redux";
 import { useQuery } from "@tanstack/react-query";
-import { useMutationHooks } from "../../hooks/userMutationHook";
-import ExportExcel from "../ExportExcel/ExportExcel";
+import classNames from "classnames/bind";
+import styles from "./AdminUser.module.scss";
 
+import TableComponent from "../Table/Table";
+import ModalComponent from "../Modal/modal";
+import DrawerComponent from "../Drawer/Drawer";
+import Loading from "../Loading/Loading";
+import InputComponent from "../Input";
+import ExportExcel from "../ExportExcel/ExportExcel";
+import { getBase64 } from "../../utils";
+import { useMutationHooks } from "../../hooks/userMutationHook";
 import * as UserService from "../../services/UserService";
+import * as message from "../Message/Message";
 
 const cx = classNames.bind(styles);
 
 function AdminUser() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [rowSelected, setRowSelected] = useState("");
-  const [isOpenDrawer, setIsOpenDrawer] = useState(false);
   const [isModalOpenDelete, setIsModalOpenDelete] = useState(false);
+  const [isOpenDrawer, setIsOpenDrawer] = useState(false);
+  const [rowSelected, setRowSelected] = useState("");
   const searchInput = useRef(null);
   const user = useSelector((state) => state?.user);
 
@@ -39,7 +39,6 @@ function AdminUser() {
     isAdmin: false,
   });
 
-  const [createForm] = Form.useForm();
   const [detailForm] = Form.useForm();
 
   // ----------------- React Query -----------------
@@ -51,42 +50,31 @@ function AdminUser() {
     queryKey: ["users"],
     queryFn: UserService.getAllUser,
   });
+
+  // ----------------- Mutations -----------------
   const mutationUpdate = useMutationHooks(({ id, token, ...data }) =>
     UserService.updateUser(id, data, token)
   );
   const mutationDelete = useMutationHooks(({ id, token }) =>
     UserService.deleteUser(id, token)
   );
-
   const mutationDeleteMany = useMutationHooks(({ token, ...ids }) =>
     UserService.deleteManyUser(ids, token)
   );
 
-  console.log(mutationDeleteMany);
-
-  // ----------------- Fetch chi tiết sản phẩm -----------------
-  const fetchGetDetailsUser = async (id) => {
+  // ----------------- Fetch User Details -----------------
+  const fetchUserDetails = async (id) => {
     if (!id) return;
     try {
       const res = await UserService.getDetailsUser(id);
-      if (res?.data) {
-        setStateUserDetails({
-          name: res.data.name,
-          email: res.data.email,
-          phone: res.data.phone,
-          isAdmin: res.data.isAdmin,
-          avatar: res.data.avatar,
-          address: res.data.address,
-        });
-      }
-    } catch (error) {
-      console.error("Fetch details product error:", error);
-      message.error("Không thể lấy chi tiết sản phẩm");
+      if (res?.data) setStateUserDetails(res.data);
+    } catch {
+      message.error("Không thể lấy chi tiết user");
     }
   };
 
   useEffect(() => {
-    if (rowSelected) fetchGetDetailsUser(rowSelected);
+    if (rowSelected) fetchUserDetails(rowSelected);
   }, [rowSelected]);
 
   useEffect(() => {
@@ -96,79 +84,53 @@ function AdminUser() {
     }
   }, [isOpenDrawer, stateUserDetails, detailForm]);
 
-  const handleCancelDelete = () => {
-    setIsModalOpenDelete(false);
-  };
-
-  const handDeleteProduct = () => {
-    if (!rowSelected || !user?.access_token) {
-      message.error("Bạn chưa chọn sản phẩm hoặc chưa đăng nhập");
-      return;
-    }
-
+  // ----------------- Handlers -----------------
+  const handleDeleteUser = () => {
+    if (!rowSelected || !user?.access_token)
+      return message.error("Chưa chọn user hoặc chưa đăng nhập");
     mutationDelete.mutate(
       { id: rowSelected, token: user.access_token },
       {
         onSuccess: () => {
-          message.success("Xóa sản phẩm thành công");
+          message.success("Xóa user thành công");
           setIsModalOpenDelete(false);
           setRowSelected("");
           refetch();
         },
-        onError: () => {
-          message.error("Xóa sản phẩm thất bại");
-        },
+        onError: () => message.error("Xóa user thất bại"),
       }
     );
   };
 
   const handleDeleteManyUser = (ids) => {
-    // console.log("_id", { _id });
+    if (!user?.access_token) return message.error("Chưa đăng nhập");
     mutationDeleteMany.mutate(
-      { ids: ids, token: user.access_token },
+      { ids, token: user.access_token },
       {
         onSuccess: () => {
-          message.success("Xóa sản phẩm thành công");
-          setIsModalOpenDelete(false);
-          setRowSelected("");
+          message.success("Xóa nhiều user thành công");
           refetch();
         },
-        onError: () => {
-          message.error("Xóa sản phẩm thất bại");
-        },
+        onError: () => message.error("Xóa nhiều user thất bại"),
       }
     );
   };
 
-  const handleCancel = () => {
-    setIsModalOpen(false);
-    createForm.resetFields();
-  };
-  // ----------------- Drawer Update -----------------
-  const handleOnchangeDetails = (e) => {
-    setStateUserDetails({
-      ...stateUserDetails,
-      [e.target.name]: e.target.value,
-    });
+  const handleChangeDetails = (e) => {
+    const { name, value } = e.target;
+    setStateUserDetails((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleOnchangeAvatarDetails = async ({ fileList }) => {
+  const handleChangeAvatar = async ({ fileList }) => {
     const file = fileList[0]?.originFileObj;
     if (!file) return;
-
     const preview = await getBase64(file);
-
-    setStateUserDetails((prev) => ({
-      ...prev,
-      avatar: preview,
-    }));
+    setStateUserDetails((prev) => ({ ...prev, avatar: preview }));
   };
 
-  const onUpdateUser = () => {
-    if (!rowSelected || !user?.access_token) {
-      message.error("Bạn chưa chọn user hoặc chưa đăng nhập");
-      return;
-    }
+  const handleUpdateUser = () => {
+    if (!rowSelected || !user?.access_token)
+      return message.error("Chưa chọn user hoặc chưa đăng nhập");
     mutationUpdate.mutate({
       id: rowSelected,
       token: user.access_token,
@@ -176,21 +138,17 @@ function AdminUser() {
     });
   };
 
-  // ----------------- Handle Mutation Success -----------------
   useEffect(() => {
     if (mutationUpdate.isSuccess) {
       message.success("Cập nhật user thành công");
-      setIsOpenDrawer(false); // đóng Drawer
-      refetch(); // refresh Table
+      setIsOpenDrawer(false);
+      refetch();
     }
-    if (mutationUpdate.isError) {
-      message.error("Cập nhật user thất bại");
-    }
+    if (mutationUpdate.isError) message.error("Cập nhật user thất bại");
   }, [mutationUpdate.isSuccess, mutationUpdate.isError, refetch]);
 
-  // ----------------- Table Actions -----------------
-  const handleDetailsUser = () => {
-    if (rowSelected) fetchGetDetailsUser(rowSelected);
+  const handleOpenDrawer = () => {
+    if (rowSelected) fetchUserDetails(rowSelected);
     setIsOpenDrawer(true);
   };
 
@@ -198,160 +156,135 @@ function AdminUser() {
     <div style={{ display: "flex", gap: 10, cursor: "pointer", fontSize: 18 }}>
       <DeleteOutlined
         style={{ color: "red" }}
-        onClick={() => {
-          setIsModalOpenDelete(true);
-        }}
+        onClick={() => setIsModalOpenDelete(true)}
       />
-      <EditOutlined style={{ color: "blue" }} onClick={handleDetailsUser} />
+      <EditOutlined style={{ color: "blue" }} onClick={handleOpenDrawer} />
     </div>
   );
 
-  const handleSearch = (confirm) => {
-    confirm();
-  };
-  const handleReset = (clearFilters) => {
-    clearFilters();
-  };
+  // ----------------- Search & Filter -----------------
 
-  const getColumnSearchProps = (dataIndex) => ({
-    filterDropdown: ({
-      setSelectedKeys,
-      selectedKeys,
-      confirm,
-      clearFilters,
-    }) => (
-      <div style={{ padding: 8 }} onKeyDown={(e) => e.stopPropagation()}>
-        <InputComponent
-          ref={searchInput}
-          placeholder={`Search ${dataIndex}`}
-          value={selectedKeys[0]}
-          onChange={(e) =>
-            setSelectedKeys(e.target.value ? [e.target.value] : [])
-          }
-          onPressEnter={() => handleSearch(selectedKeys, confirm, dataIndex)}
-          style={{ marginBottom: 8, display: "block" }}
-        />
-        <Space>
-          <Button
-            type="primary"
-            onClick={() => handleSearch(selectedKeys, confirm, dataIndex)}
-            icon={<SearchOutlined />}
-            size="small"
-            style={{ width: 90 }}
-          >
-            Search
-          </Button>
-          <Button
-            onClick={() => clearFilters && handleReset(clearFilters)}
-            size="small"
-            style={{ width: 90 }}
-          >
-            Reset
-          </Button>
-        </Space>
-      </div>
-    ),
-    filterIcon: (filtered) => (
-      <SearchOutlined style={{ color: filtered ? "#1677ff" : undefined }} />
-    ),
-    onFilter: (value, record) =>
-      record[dataIndex].toString().toLowerCase().includes(value.toLowerCase()),
-    filterDropdownProps: {
-      onOpenChange(open) {
-        if (open) {
-          setTimeout(() => searchInput.current?.select(), 100);
-        }
-      },
-    },
-  });
+  const getColumnSearchProps = React.useCallback(
+    (dataIndex) => ({
+      filterDropdown: ({
+        setSelectedKeys,
+        selectedKeys,
+        confirm,
+        clearFilters,
+      }) => (
+        <div style={{ padding: 8 }}>
+          <InputComponent
+            ref={searchInput}
+            placeholder={`Search ${dataIndex}`}
+            value={selectedKeys[0]}
+            onChange={(e) =>
+              setSelectedKeys(e.target.value ? [e.target.value] : [])
+            }
+            onPressEnter={() => confirm()}
+            style={{ marginBottom: 8, display: "block" }}
+          />
+          <Space>
+            <Button type="primary" onClick={() => confirm()}>
+              Search
+            </Button>
+            <Button onClick={() => clearFilters?.()}>Reset</Button>
+          </Space>
+        </div>
+      ),
+      filterIcon: (filtered) => (
+        <SearchOutlined style={{ color: filtered ? "#1677ff" : undefined }} />
+      ),
+      onFilter: (value, record) =>
+        (record[dataIndex] ?? "")
+          .toString()
+          .toLowerCase()
+          .includes(value.toLowerCase()),
+    }),
+    []
+  );
 
+  // ----------------- Table Columns -----------------
   const columns = [
     {
       title: "Name",
       dataIndex: "name",
-      sorter: (a, b) => a.name.length - b.name.length,
+      sorter: (a, b) =>
+        String(a.name ?? "").localeCompare(String(b.name ?? "")),
       ...getColumnSearchProps("name"),
     },
     {
       title: "Email",
       dataIndex: "email",
-      sorter: (a, b) => a.email.length - b.email.length,
+      sorter: (a, b) =>
+        String(a.email ?? "").localeCompare(String(b.email ?? "")),
       ...getColumnSearchProps("email"),
     },
     {
       title: "Address",
       dataIndex: "address",
-      sorter: (a, b) => a.address.length - b.address.length,
+      sorter: (a, b) =>
+        String(a.address ?? "").localeCompare(String(b.address ?? "")),
       ...getColumnSearchProps("address"),
     },
     {
       title: "Admin",
       dataIndex: "isAdmin",
       filters: [
-        {
-          text: "True",
-          value: "true",
-        },
-        {
-          text: "False",
-          value: "false",
-        },
+        { text: "True", value: "TRUE" },
+        { text: "False", value: "FALSE" },
       ],
+      onFilter: (value, record) => record.isAdmin === value,
     },
     {
       title: "Phone",
       dataIndex: "phone",
-      sorter: (a, b) => a.phone - b.phone,
+      sorter: (a, b) =>
+        String(a.phone ?? "").localeCompare(String(b.phone ?? "")),
       ...getColumnSearchProps("phone"),
     },
     { title: "Action", dataIndex: "action", render: renderAction },
   ];
 
   const dataTable =
-    users?.data?.length &&
-    users.data.map((user) => ({
-      ...user,
-      key: user._id,
-      isAdmin: user.isAdmin ? "TRUE" : "FALSE",
-    }));
+    users?.data?.map((u) => ({
+      ...u,
+      key: u._id,
+      name: u.name ?? "",
+      email: u.email ?? "",
+      address: u.address ?? "",
+      phone: u.phone ?? "",
+      isAdmin: u.isAdmin ? "TRUE" : "FALSE",
+    })) || [];
+
   return (
     <div>
-      <h1 className={cx("wrapper-header")}>Quan Ly Nguoi Dung</h1>
-      <div></div>
-      <div style={{ marginTop: 20 }}>
-        <TableComponent
-          handleDeleteManyUser={handleDeleteManyUser}
-          isLoading={isLoadingUsers}
-          columns={columns}
-          data={dataTable || []}
-          onRow={(record) => ({ onClick: () => setRowSelected(record._id) })}
-          extraButton={
-            <ExportExcel
-              data={dataTable || []}
-              fileName="users_export"
-              columnMapping={{
-                name: "Name",
-                email: "Email",
-                address: "Address",
-                phone: "Phone",
-                isAdmin: "Admin",
-              }}
-            />
-          }
-        />
-      </div>
+      <h1 className={cx("wrapper-header")}>Quản lý người dùng</h1>
 
-      {/* Modal Create */}
-      <ModalComponent
-        title="Tạo sản phẩm"
-        open={isModalOpen}
-        onCancel={handleCancel}
-        footer={null}
-      ></ModalComponent>
+      <TableComponent
+        pagination={{ pageSize: 10 }}
+        handleDeleteManyUser={handleDeleteManyUser}
+        isLoading={isLoadingUsers}
+        columns={columns}
+        data={dataTable}
+        onRow={(record) => ({ onClick: () => setRowSelected(record._id) })}
+        extraButton={
+          <ExportExcel
+            data={dataTable}
+            fileName="users_export"
+            columnMapping={{
+              name: "Name",
+              email: "Email",
+              address: "Address",
+              phone: "Phone",
+              isAdmin: "Admin",
+            }}
+          />
+        }
+      />
 
       {/* Drawer Update */}
       <DrawerComponent
-        title="Chi tiết sản phẩm"
+        title="Chi tiết user"
         isOpen={isOpenDrawer}
         onClose={() => setIsOpenDrawer(false)}
         width="80%"
@@ -361,7 +294,7 @@ function AdminUser() {
             form={detailForm}
             labelCol={{ span: 3 }}
             wrapperCol={{ span: 22 }}
-            onFinish={onUpdateUser}
+            onFinish={handleUpdateUser}
           >
             {["name", "email", "phone", "address"].map((field) => (
               <Form.Item
@@ -371,20 +304,18 @@ function AdminUser() {
                 <InputComponent
                   name={field}
                   value={stateUserDetails[field]}
-                  onChange={handleOnchangeDetails}
+                  onChange={handleChangeDetails}
                 />
               </Form.Item>
             ))}
-
             <Upload
-              className={cx("upload_file")}
-              onChange={handleOnchangeAvatarDetails}
+              onChange={handleChangeAvatar}
               maxCount={1}
               showUploadList={false}
               beforeUpload={() => false}
             >
-              <Button className={cx("button_user")}>Select File</Button>
-              {stateUserDetails?.avatar && (
+              <Button>Select File</Button>
+              {stateUserDetails.avatar && (
                 <img
                   src={stateUserDetails.avatar}
                   alt="avatar"
@@ -398,7 +329,6 @@ function AdminUser() {
                 />
               )}
             </Upload>
-
             <Form.Item style={{ textAlign: "right", marginTop: 10 }}>
               <Button type="primary" htmlType="submit">
                 Apply
@@ -408,15 +338,15 @@ function AdminUser() {
         </Loading>
       </DrawerComponent>
 
-      {/* {Modal delete} */}
+      {/* Modal Delete */}
       <ModalComponent
-        title="Xoa User"
+        title="Xóa User"
         open={isModalOpenDelete}
-        onCancel={handleCancelDelete}
-        onOk={handDeleteProduct}
+        onCancel={() => setIsModalOpenDelete(false)}
+        onOk={handleDeleteUser}
       >
         <Loading isLoading={mutationDelete.isPending}>
-          <div>Ban co chac muon xoa nguoi dung nay khong?</div>
+          <div>Bạn có chắc muốn xóa người dùng này không?</div>
         </Loading>
       </ModalComponent>
     </div>

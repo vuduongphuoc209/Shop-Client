@@ -6,10 +6,17 @@ export const axiosJWT = axios.create({
   baseURL: API,
 });
 
-export const getAllProduct = async () => {
-  const res = await axios.get(`${API}/product/get-all`, {
-    withCredentials: true,
-  });
+export const getAllProduct = async (search) => {
+  const page = 1;
+  const limit = 10;
+
+  let url = `${API}/product/get-all?page=${page}&limit=${limit}`;
+
+  if (search && search.trim() !== "") {
+    url += `&filter=name:${search}`;
+  }
+
+  const res = await axios.get(url, { withCredentials: true });
   return res.data;
 };
 
@@ -26,8 +33,12 @@ export const getDetailsProduct = async (id) => {
   });
   return res.data;
 };
-
+// file: services/ProductService.js
 export const updateProduct = async (id, data, access_token) => {
+  // --- DEBUG CODE: Thêm đoạn này để kiểm tra ---
+  // console.log("Check Update Product:");
+  // console.log("ID:", id);
+  // console.log("Token:", access_token);
   const res = await axiosJWT.put(`${API}/product/update/${id}`, data, {
     headers: { Authorization: `Bearer ${access_token}` },
   });

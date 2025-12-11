@@ -1,33 +1,41 @@
+import React, {
+  useEffect,
+  useRef,
+  useState,
+  useMemo,
+  useCallback,
+} from "react"; // Thêm useMemo, useCallback
 import { Button, Form, Upload, Space } from "antd";
-import React, { useEffect, useRef, useState } from "react";
-import styles from "./AdminProduct.module.scss";
-import classNames from "classnames/bind";
 import {
   PlusOutlined,
   DeleteOutlined,
   EditOutlined,
   SearchOutlined,
 } from "@ant-design/icons";
+import { useSelector } from "react-redux";
+import { useQuery } from "@tanstack/react-query";
+import classNames from "classnames/bind";
+import styles from "./AdminProduct.module.scss";
+
 import TableComponent from "../Table/Table";
 import InputComponent from "../Input";
-import { getBase64 } from "../../utils";
+import ModalComponent from "../Modal/modal";
+import DrawerComponent from "../Drawer/Drawer";
+import Loading from "../Loading/Loading";
+import ExportExcel from "../ExportExcel/ExportExcel";
+
 import * as ProductService from "../../services/ProductService";
 import { useMutationHooks } from "../../hooks/userMutationHook";
-import Loading from "../Loading/Loading";
-import * as message from "../../components/Message/Message";
-import { useQuery } from "@tanstack/react-query";
-import DrawerComponent from "../Drawer/Drawer";
-import { useSelector } from "react-redux";
-import ModalComponent from "../Modal/modal";
-import ExportExcel from "../ExportExcel/ExportExcel";
+import { getBase64 } from "../../utils";
+import * as message from "../Message/Message";
 
 const cx = classNames.bind(styles);
 
 function AdminProduct() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [rowSelected, setRowSelected] = useState("");
-  const [isOpenDrawer, setIsOpenDrawer] = useState(false);
   const [isModalOpenDelete, setIsModalOpenDelete] = useState(false);
+  const [isOpenDrawer, setIsOpenDrawer] = useState(false);
+  const [rowSelected, setRowSelected] = useState("");
   const searchInput = useRef(null);
   const user = useSelector((state) => state?.user);
 
@@ -61,9 +69,13 @@ function AdminProduct() {
     refetch,
   } = useQuery({
     queryKey: ["products"],
-    queryFn: ProductService.getAllProduct,
+    queryFn: async () => {
+      const res = await ProductService.getAllProduct();
+      return res.data || [];
+    },
   });
 
+  // ----------------- Mutations -----------------
   const mutationCreate = useMutationHooks(ProductService.createProduct);
   const mutationUpdate = useMutationHooks(({ id, token, ...data }) =>
     ProductService.updateProduct(id, data, token)
@@ -75,32 +87,19 @@ function AdminProduct() {
     ProductService.deleteManyProduct(ids, token)
   );
 
-  console.log(mutationDeleteMany);
-
-  // ----------------- Fetch chi tiết sản phẩm -----------------
-  const fetchGetDetailsProduct = async (id) => {
+  // ----------------- Fetch Product Details -----------------
+  const fetchProductDetails = async (id) => {
     if (!id) return;
     try {
       const res = await ProductService.getDetailsProduct(id);
-      if (res?.data) {
-        setStateProductDetails({
-          name: res.data.name,
-          type: res.data.type,
-          countInStock: res.data.countInStock,
-          price: res.data.price,
-          description: res.data.description,
-          rating: res.data.rating,
-          image: res.data.image,
-        });
-      }
-    } catch (error) {
-      console.error("Fetch details product error:", error);
+      if (res?.data) setStateProductDetails(res.data);
+    } catch {
       message.error("Không thể lấy chi tiết sản phẩm");
     }
   };
 
   useEffect(() => {
-    if (rowSelected) fetchGetDetailsProduct(rowSelected);
+    if (rowSelected) fetchProductDetails(rowSelected);
   }, [rowSelected]);
 
   useEffect(() => {
@@ -110,69 +109,8 @@ function AdminProduct() {
     }
   }, [isOpenDrawer, stateProductDetails, detailForm]);
 
-  // ----------------- Create Product -----------------
-  useEffect(() => {
-    if (mutationCreate.isSuccess) {
-      message.success("Tạo sản phẩm thành công");
-      setIsModalOpen(false);
-      createForm.resetFields();
-      setStateProduct({
-        name: "",
-        price: "",
-        description: "",
-        image: "",
-        type: "",
-        countInStock: "",
-        rating: "",
-      });
-      refetch(); // refresh table
-    }
-    if (mutationCreate.isError) {
-      message.error("Có lỗi xảy ra khi tạo sản phẩm");
-    }
-  }, [mutationCreate.isSuccess, mutationCreate.isError, createForm, refetch]);
-
-  const handleCancelDelete = () => {
-    setIsModalOpenDelete(false);
-  };
-
-  const handDeleteProduct = () => {
-    if (!rowSelected || !user?.access_token) {
-      message.error("Bạn chưa chọn sản phẩm hoặc chưa đăng nhập");
-      return;
-    }
-
-    mutationDelete.mutate(
-      { id: rowSelected, token: user.access_token },
-      {
-        onSuccess: () => {
-          message.success("Xóa sản phẩm thành công");
-          setIsModalOpenDelete(false);
-          setRowSelected("");
-          refetch();
-        },
-        onError: () => {
-          message.error("Xóa sản phẩm thất bại");
-        },
-      }
-    );
-  };
-
-  const handleCancel = () => {
-    setIsModalOpen(false);
-    createForm.resetFields();
-    setStateProduct({
-      name: "",
-      price: "",
-      description: "",
-      image: "",
-      type: "",
-      countInStock: "",
-      rating: "",
-    });
-  };
-
-  const onFinishCreate = (values) => {
+  // ----------------- Handlers -----------------
+  const handleCreateProduct = (values) => {
     const payload = {
       ...values,
       image: stateProduct.image,
@@ -180,235 +118,238 @@ function AdminProduct() {
       countInStock: Number(values.countInStock),
       rating: Number(values.rating),
     };
-    mutationCreate.mutate(payload);
-  };
-
-  // ----------------- Drawer Update -----------------
-  const handleOnchangeDetails = (e) => {
-    setStateProductDetails({
-      ...stateProductDetails,
-      [e.target.name]: e.target.value,
+    mutationCreate.mutate(payload, {
+      onSuccess: () => {
+        message.success("Tạo sản phẩm thành công");
+        setIsModalOpen(false);
+        createForm.resetFields();
+        setStateProduct({
+          name: "",
+          price: "",
+          description: "",
+          image: "",
+          type: "",
+          countInStock: "",
+          rating: "",
+        });
+        refetch();
+      },
+      onError: () => message.error("Tạo sản phẩm thất bại"),
     });
   };
 
-  const handleOnchangeAvatar = async ({ fileList }) => {
-    const file = fileList[0]?.originFileObj;
-    if (!file) return;
-
-    const preview = await getBase64(file);
-
-    setStateProduct((prev) => ({
-      ...prev,
-      image: preview,
-    }));
-  };
-
-  const handleOnchangeAvatarDetails = async ({ fileList }) => {
-    const file = fileList[0]?.originFileObj;
-    if (!file) return;
-
-    const preview = await getBase64(file);
-
-    setStateProductDetails((prev) => ({
-      ...prev,
-      image: preview,
-    }));
-  };
-
-  const onUpdateProduct = () => {
-    if (!rowSelected || !user?.access_token) {
-      message.error("Bạn chưa chọn sản phẩm hoặc chưa đăng nhập");
-      return;
-    }
-    mutationUpdate.mutate({
-      id: rowSelected,
-      token: user.access_token,
-      ...stateProductDetails,
-    });
-  };
-
-  // ----------------- Handle Mutation Success -----------------
-  useEffect(() => {
-    if (mutationUpdate.isSuccess) {
-      message.success("Cập nhật sản phẩm thành công");
-      setIsOpenDrawer(false); // đóng Drawer
-      refetch(); // refresh Table
-    }
-    if (mutationUpdate.isError) {
-      message.error("Cập nhật sản phẩm thất bại");
-    }
-  }, [mutationUpdate.isSuccess, mutationUpdate.isError, refetch]);
-
-  // ----------------- Table Actions -----------------
-  const handleDetailsProduct = () => {
-    if (rowSelected) fetchGetDetailsProduct(rowSelected);
-    setIsOpenDrawer(true);
-  };
-
-  const handleDeleteManyProduct = (ids) => {
-    // console.log("_id", { _id });
-    mutationDeleteMany.mutate(
-      { ids: ids, token: user.access_token },
+  const handleUpdateProduct = () => {
+    if (!rowSelected || !user?.access_token)
+      return message.error("Chưa chọn sản phẩm hoặc chưa đăng nhập");
+    mutationUpdate.mutate(
+      {
+        id: rowSelected,
+        token: user.access_token,
+        ...stateProductDetails,
+        price: Number(stateProductDetails.price),
+        countInStock: Number(stateProductDetails.countInStock),
+        rating: Number(stateProductDetails.rating),
+      },
       {
         onSuccess: () => {
-          message.success("Xóa sản phẩm thành công");
-          setIsModalOpenDelete(false);
-          setRowSelected("");
+          message.success("Cập nhật thành công");
+          setIsOpenDrawer(false);
           refetch();
         },
-        onError: () => {
-          message.error("Xóa sản phẩm thất bại");
-        },
+        onError: () => message.error("Cập nhật thất bại"),
       }
     );
   };
 
-  const renderAction = () => (
-    <div style={{ display: "flex", gap: 10, cursor: "pointer", fontSize: 18 }}>
-      <DeleteOutlined
-        style={{ color: "red" }}
-        onClick={() => {
-          setIsModalOpenDelete(true);
-        }}
-      />
-      <EditOutlined style={{ color: "blue" }} onClick={handleDetailsProduct} />
-    </div>
-  );
-
-  const handleSearch = (confirm) => {
-    confirm();
-  };
-  const handleReset = (clearFilters) => {
-    clearFilters();
+  const handleDeleteProduct = () => {
+    if (!rowSelected || !user?.access_token)
+      return message.error("Chưa chọn sản phẩm hoặc chưa đăng nhập");
+    mutationDelete.mutate(
+      { id: rowSelected, token: user.access_token },
+      {
+        onSuccess: () => {
+          message.success("Xóa thành công");
+          setIsModalOpenDelete(false);
+          setRowSelected("");
+          refetch();
+        },
+        onError: () => message.error("Xóa thất bại"),
+      }
+    );
   };
 
-  const getColumnSearchProps = (dataIndex) => ({
-    filterDropdown: ({
-      setSelectedKeys,
-      selectedKeys,
-      confirm,
-      clearFilters,
-    }) => (
-      <div style={{ padding: 8 }} onKeyDown={(e) => e.stopPropagation()}>
-        <InputComponent
-          ref={searchInput}
-          placeholder={`Search ${dataIndex}`}
-          value={selectedKeys[0]}
-          onChange={(e) =>
-            setSelectedKeys(e.target.value ? [e.target.value] : [])
-          }
-          onPressEnter={() => handleSearch(selectedKeys, confirm, dataIndex)}
-          style={{ marginBottom: 8, display: "block" }}
+  const handleDeleteManyProduct = (ids) => {
+    if (!user?.access_token) return message.error("Chưa đăng nhập");
+    mutationDeleteMany.mutate(
+      { ids, token: user.access_token },
+      {
+        onSuccess: () => {
+          message.success("Xóa thành công");
+          refetch();
+        },
+        onError: () => message.error("Xóa thất bại"),
+      }
+    );
+  };
+
+  const handleOnChangeAvatar = async ({ fileList }) => {
+    const file = fileList[0]?.originFileObj;
+    if (!file) return;
+    const preview = await getBase64(file);
+    setStateProduct((prev) => ({ ...prev, image: preview }));
+  };
+
+  const handleOnChangeAvatarDetails = async ({ fileList }) => {
+    const file = fileList[0]?.originFileObj;
+    if (!file) return;
+    const preview = await getBase64(file);
+    setStateProductDetails((prev) => ({ ...prev, image: preview }));
+  };
+
+  const renderAction = useCallback(
+    (_, record) => (
+      <div style={{ display: "flex", gap: 10, cursor: "pointer" }}>
+        <DeleteOutlined
+          style={{ color: "red" }}
+          onClick={() => {
+            setRowSelected(record._id);
+            setIsModalOpenDelete(true);
+          }}
         />
-        <Space>
-          <Button
-            type="primary"
-            onClick={() => handleSearch(selectedKeys, confirm, dataIndex)}
-            icon={<SearchOutlined />}
-            size="small"
-            style={{ width: 90 }}
-          >
-            Search
-          </Button>
-          <Button
-            onClick={() => clearFilters && handleReset(clearFilters)}
-            size="small"
-            style={{ width: 90 }}
-          >
-            Reset
-          </Button>
-        </Space>
+        <EditOutlined
+          style={{ color: "blue" }}
+          onClick={() => {
+            setRowSelected(record._id);
+            setIsOpenDrawer(true);
+          }}
+        />
       </div>
     ),
-    filterIcon: (filtered) => (
-      <SearchOutlined style={{ color: filtered ? "#1677ff" : undefined }} />
-    ),
-    onFilter: (value, record) =>
-      record[dataIndex].toString().toLowerCase().includes(value.toLowerCase()),
-    filterDropdownProps: {
-      onOpenChange(open) {
-        if (open) {
-          setTimeout(() => searchInput.current?.select(), 100);
-        }
-      },
-    },
-    // render: (text) =>
-    //   searchedColumn === dataIndex ? (
-    //     <Highlighter
-    //       highlightStyle={{ backgroundColor: "#ffc069", padding: 0 }}
-    //       searchWords={[searchText]}
-    //       autoEscape
-    //       textToHighlight={text ? text.toString() : ""}
-    //     />
-    //   ) : (
-    //     text
-    //   ),
-  });
+    []
+  );
 
-  const columns = [
-    {
-      title: "Name",
-      dataIndex: "name",
-      sorter: (a, b) => a.name.length - b.name.length,
-      ...getColumnSearchProps("name"),
-    },
-    {
-      title: "Price",
-      dataIndex: "price",
-      render: (value) => value?.toLocaleString("vi-VN"),
-      sorter: (a, b) => a.price - b.price,
-      filters: [
-        {
-          text: ">= 50",
-          value: ">=",
-        },
-        {
-          text: "<= 50",
-          value: "<=",
-        },
-      ],
-      onFilter: (value, record) => {
-        console.log(value, record);
-        if (value === ">=") {
-          return record.price >= 50;
-        }
-        return record.price <= 50;
+  // ----------------- Search & Filter -----------------
+
+  const getColumnSearchProps = useCallback(
+    (dataIndex) => ({
+      filterDropdown: ({
+        setSelectedKeys,
+        selectedKeys,
+        confirm,
+        clearFilters,
+      }) => (
+        <div style={{ padding: 8 }}>
+          <InputComponent
+            ref={searchInput}
+            placeholder={`Search ${dataIndex}`}
+            value={selectedKeys[0]}
+            onChange={(e) =>
+              setSelectedKeys(e.target.value ? [e.target.value] : [])
+            }
+            onPressEnter={() => confirm()}
+            style={{ marginBottom: 8, display: "block" }}
+          />
+          <Space>
+            <Button
+              type="primary"
+              onClick={() => confirm()}
+              icon={<SearchOutlined />}
+              size="small"
+            >
+              Search
+            </Button>
+            <Button onClick={() => clearFilters?.()} size="small">
+              Reset
+            </Button>
+          </Space>
+        </div>
+      ),
+      filterIcon: (filtered) => (
+        <SearchOutlined style={{ color: filtered ? "#1677ff" : undefined }} />
+      ),
+      onFilter: (value, record) =>
+        (record[dataIndex] ?? "")
+          .toString()
+          .toLowerCase()
+          .includes(value.toLowerCase()),
+    }),
+    []
+  );
+
+  // --- FIX: Sử dụng useMemo cho columns ---
+  const columns = useMemo(
+    () => [
+      {
+        title: "Name",
+        dataIndex: "name",
+        // Quan trọng: sortDirections và defaultSortOrder nếu cần
+        sorter: (a, b) =>
+          String(a.name ?? "").localeCompare(String(b.name ?? "")),
+        ...getColumnSearchProps("name"),
       },
-    },
-    {
-      title: "Rating",
-      dataIndex: "rating",
-      sorter: (a, b) => a.rating - b.rating,
-      filters: [
-        {
-          text: ">= 3",
-          value: ">=",
-        },
-        {
-          text: "<= 3",
-          value: "<=",
-        },
-      ],
-      onFilter: (value, record) => {
-        console.log(value, record);
-        if (value === ">=") {
-          return Number(record.rating) >= 3;
-        }
-        return Number(record.rating) <= 3;
+      {
+        title: "Type",
+        dataIndex: "type",
+        sorter: (a, b) =>
+          String(a.type ?? "").localeCompare(String(b.type ?? "")),
+        ...getColumnSearchProps("type"),
       },
-    },
-    { title: "Type", dataIndex: "type", ...getColumnSearchProps("type") },
-    { title: "Action", dataIndex: "action", render: renderAction },
-  ];
+
+      {
+        title: "Price",
+        dataIndex: "price",
+        filters: [
+          { text: ">=5000000", value: ">=" },
+          { text: "<=5000000", value: "<=" },
+        ],
+        onFilter: (value, record) => {
+          if (value === ">=") {
+            return record.price >= 5000000;
+          }
+          return record.price <= 5000000;
+        },
+        render: (v) => v?.toLocaleString("vi-VN"),
+      },
+      {
+        title: "Rating",
+        dataIndex: "rating",
+        filters: [
+          {
+            text: ">=3",
+            value: ">=3",
+          },
+          {
+            text: "<3",
+            value: "<3",
+          },
+        ],
+        onFilter: (value, record) => {
+          if (value === ">=3") {
+            return record.rating >= 3;
+          }
+          return record.rating < 3;
+        },
+      },
+
+      { title: "Action", dataIndex: "action", render: renderAction },
+    ],
+    [getColumnSearchProps, renderAction]
+  );
 
   const dataTable =
-    products?.data?.length && products.data.map((p) => ({ ...p, key: p._id }));
+    products?.map((p) => ({
+      ...p,
+      key: p._id,
+      name: p.name ?? "",
+      type: p.type ?? "",
+      price: p.price ?? 0,
+      rating: p.rating ?? 0,
+    })) || [];
 
   return (
     <div>
       <h1 className={cx("wrapper-header")}>Quản lý sản phẩm</h1>
 
-      {/* Button Create */}
       <Button
         style={{
           marginTop: 10,
@@ -422,36 +363,25 @@ function AdminProduct() {
         <PlusOutlined />
       </Button>
 
-      {/* Table */}
       <div style={{ marginTop: 20 }}>
         <TableComponent
+          pagination={{ pageSize: 8 }}
           handleDeleteManyProduct={handleDeleteManyProduct}
           isLoading={isLoadingProducts}
           columns={columns}
-          data={dataTable || []}
+          data={dataTable}
           onRow={(record) => ({ onClick: () => setRowSelected(record._id) })}
           extraButton={
-            <ExportExcel
-              data={dataTable || []}
-              fileName="products_export"
-              columnMapping={{
-                name: "Name",
-                price: "Price",
-                rating: "Rating",
-                type: "Type",
-                description: "Description",
-                countInStock: "Count In Stock",
-              }}
-            />
+            <ExportExcel data={dataTable} fileName="products_export" />
           }
         />
       </div>
 
-      {/* Modal Create */}
+      {/* ... Phần Modal và Drawer giữ nguyên ... */}
       <ModalComponent
         title="Tạo sản phẩm"
         open={isModalOpen}
-        onCancel={handleCancel}
+        onCancel={() => setIsModalOpen(false)}
         footer={null}
       >
         <Loading isLoading={mutationCreate.isPending}>
@@ -459,8 +389,7 @@ function AdminProduct() {
             form={createForm}
             labelCol={{ span: 6 }}
             wrapperCol={{ span: 18 }}
-            style={{ maxWidth: 600 }}
-            onFinish={onFinishCreate}
+            onFinish={handleCreateProduct}
           >
             {[
               "name",
@@ -469,26 +398,24 @@ function AdminProduct() {
               "price",
               "description",
               "rating",
-            ].map((field) => (
+            ].map((f) => (
               <Form.Item
-                key={field}
-                label={field.charAt(0).toUpperCase() + field.slice(1)}
-                name={field}
-                rules={[{ required: true, message: `Please input ${field}!` }]}
+                key={f}
+                label={f}
+                name={f}
+                rules={[{ required: true, message: `Please input ${f}` }]}
               >
                 <InputComponent />
               </Form.Item>
             ))}
-
             <Upload
-              className={cx("upload_file")}
-              onChange={handleOnchangeAvatar}
+              onChange={handleOnChangeAvatar}
               maxCount={1}
               showUploadList={false}
               beforeUpload={() => false}
             >
               <Button>Select File</Button>
-              {stateProduct?.image && (
+              {stateProduct.image && (
                 <img
                   src={stateProduct.image}
                   alt="avatar"
@@ -502,7 +429,6 @@ function AdminProduct() {
                 />
               )}
             </Upload>
-
             <Form.Item style={{ textAlign: "right", marginTop: 10 }}>
               <Button type="primary" htmlType="submit">
                 Submit
@@ -512,7 +438,6 @@ function AdminProduct() {
         </Loading>
       </ModalComponent>
 
-      {/* Drawer Update */}
       <DrawerComponent
         title="Chi tiết sản phẩm"
         isOpen={isOpenDrawer}
@@ -524,7 +449,7 @@ function AdminProduct() {
             form={detailForm}
             labelCol={{ span: 3 }}
             wrapperCol={{ span: 22 }}
-            onFinish={onUpdateProduct}
+            onFinish={handleUpdateProduct}
           >
             {[
               "name",
@@ -533,28 +458,28 @@ function AdminProduct() {
               "price",
               "description",
               "rating",
-            ].map((field) => (
-              <Form.Item
-                key={field}
-                label={field.charAt(0).toUpperCase() + field.slice(1)}
-              >
+            ].map((f) => (
+              <Form.Item key={f} label={f}>
                 <InputComponent
-                  name={field}
-                  value={stateProductDetails[field]}
-                  onChange={handleOnchangeDetails}
+                  name={f}
+                  value={stateProductDetails[f]}
+                  onChange={(e) =>
+                    setStateProductDetails((prev) => ({
+                      ...prev,
+                      [f]: e.target.value,
+                    }))
+                  }
                 />
               </Form.Item>
             ))}
-
             <Upload
-              className={cx("upload_file")}
-              onChange={handleOnchangeAvatarDetails}
+              onChange={handleOnChangeAvatarDetails}
               maxCount={1}
               showUploadList={false}
               beforeUpload={() => false}
             >
               <Button>Select File</Button>
-              {stateProductDetails?.image && (
+              {stateProductDetails.image && (
                 <img
                   src={stateProductDetails.image}
                   alt="avatar"
@@ -568,7 +493,6 @@ function AdminProduct() {
                 />
               )}
             </Upload>
-
             <Form.Item style={{ textAlign: "right", marginTop: 10 }}>
               <Button type="primary" htmlType="submit">
                 Apply
@@ -578,15 +502,14 @@ function AdminProduct() {
         </Loading>
       </DrawerComponent>
 
-      {/* {Modal delete} */}
       <ModalComponent
-        title="Xoa San Pham"
+        title="Xóa sản phẩm"
         open={isModalOpenDelete}
-        onCancel={handleCancelDelete}
-        onOk={handDeleteProduct}
+        onCancel={() => setIsModalOpenDelete(false)}
+        onOk={handleDeleteProduct}
       >
         <Loading isLoading={mutationDelete.isPending}>
-          <div>Ban co chac muon xoa san pham nay khong?</div>
+          <div>Bạn có chắc muốn xóa sản phẩm này không?</div>
         </Loading>
       </ModalComponent>
     </div>

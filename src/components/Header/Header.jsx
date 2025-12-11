@@ -14,6 +14,7 @@ import { useDispatch, useSelector } from "react-redux";
 import * as UserService from "../../services/UserService";
 import { resetUser } from "../../redux/slides/userSlide";
 import Loading from "../Loading/Loading";
+import { searchProduct } from "../../redux/slides/productSlide";
 
 const cx = classNames.bind(styles);
 
@@ -24,11 +25,15 @@ const HeaderComponent = ({ isHiddenCart = false, isHiddenSearch = false }) => {
   const [isPending, setIsPending] = useState(false);
   const [userName, setUserName] = useState("");
   const [userAvatar, setUserAvatar] = useState("");
+  const [search, setSearch] = useState("");
 
   const handleLogin = () => {
     navigate("/sign-in");
   };
   // console.log("user", user);
+  const handleHome = () => {
+    navigate("/");
+  };
 
   const handleLogout = async () => {
     if (isPending) return;
@@ -60,9 +65,6 @@ const HeaderComponent = ({ isHiddenCart = false, isHiddenSearch = false }) => {
 
   const content = (
     <div className={cx("wrapper-content")}>
-      <p className={cx("wrapper-content-logout")} onClick={handleLogout}>
-        Đăng xuất
-      </p>
       <p
         className={cx("wrapper-content-text")}
         onClick={() => navigate("/profile-user")}
@@ -77,9 +79,16 @@ const HeaderComponent = ({ isHiddenCart = false, isHiddenSearch = false }) => {
           Quản lí hệ thống
         </p>
       )}
+      <p className={cx("wrapper-content-logout")} onClick={handleLogout}>
+        Đăng xuất
+      </p>
     </div>
   );
   // console.log("user", userName?.length ? userName : user?.email);
+  const onSearch = (e) => {
+    setSearch(e.target.value);
+    dispatch(searchProduct(e.target.value));
+  };
   return (
     <div>
       <Row
@@ -90,7 +99,7 @@ const HeaderComponent = ({ isHiddenCart = false, isHiddenSearch = false }) => {
         className={cx("wrapper")}
         gutter={16}
       >
-        <Col span={6}>
+        <Col span={6} onClick={handleHome} className={cx("wrapper-logo")}>
           <span className={cx("wrapper-text")}>
             <Logo />
           </span>
@@ -101,6 +110,7 @@ const HeaderComponent = ({ isHiddenCart = false, isHiddenSearch = false }) => {
               size="large"
               textButton="Search"
               placeholder="Search for products, brands and more"
+              onChange={onSearch}
             />
           </Col>
         )}
