@@ -6,17 +6,15 @@ export const axiosJWT = axios.create({
   baseURL: API,
 });
 
-export const getAllProduct = async (search) => {
+export const getAllProduct = async (search, limit) => {
   const page = 1;
-  const limit = 10;
-
   let url = `${API}/product/get-all?page=${page}&limit=${limit}`;
-
   if (search && search.trim() !== "") {
     url += `&filter=name:${search}`;
   }
 
   const res = await axios.get(url, { withCredentials: true });
+  // console.log("getAllProduct response:", res.data); // DEBUG
   return res.data;
 };
 
@@ -39,6 +37,7 @@ export const updateProduct = async (id, data, access_token) => {
   // console.log("Check Update Product:");
   // console.log("ID:", id);
   // console.log("Token:", access_token);
+  console.log("Update data:", data);
   const res = await axiosJWT.put(`${API}/product/update/${id}`, data, {
     headers: { Authorization: `Bearer ${access_token}` },
   });

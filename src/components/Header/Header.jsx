@@ -108,7 +108,6 @@ const HeaderComponent = ({ isHiddenCart = false, isHiddenSearch = false }) => {
           <Col span={12}>
             <ButtonInputSearch
               size="large"
-              textButton="Search"
               placeholder="Search for products, brands and more"
               onChange={onSearch}
             />

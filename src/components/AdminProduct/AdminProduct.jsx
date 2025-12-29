@@ -141,24 +141,38 @@ function AdminProduct() {
   const handleUpdateProduct = () => {
     if (!rowSelected || !user?.access_token)
       return message.error("Chưa chọn sản phẩm hoặc chưa đăng nhập");
-    mutationUpdate.mutate(
-      {
-        id: rowSelected,
-        token: user.access_token,
-        ...stateProductDetails,
-        price: Number(stateProductDetails.price),
-        countInStock: Number(stateProductDetails.countInStock),
-        rating: Number(stateProductDetails.rating),
+
+    // Nếu image là base64 quá dài (> 1MB), không gửi, giữ ảnh cũ
+    const imageToSend =
+      stateProductDetails.image?.startsWith("data:image") &&
+      stateProductDetails.image?.length > 1000000
+        ? undefined // Không gửi image
+        : stateProductDetails.image;
+
+    const payload = {
+      id: rowSelected,
+      token: user.access_token,
+      ...stateProductDetails,
+      price: Number(stateProductDetails.price),
+      countInStock: Number(stateProductDetails.countInStock),
+      rating: Number(stateProductDetails.rating),
+    };
+
+    // Nếu image undefined, xóa nó khỏi payload (giữ ảnh cũ)
+    if (imageToSend === undefined) {
+      delete payload.image;
+    } else {
+      payload.image = imageToSend;
+    }
+
+    mutationUpdate.mutate(payload, {
+      onSuccess: () => {
+        message.success("Cập nhật thành công");
+        setIsOpenDrawer(false);
+        refetch();
       },
-      {
-        onSuccess: () => {
-          message.success("Cập nhật thành công");
-          setIsOpenDrawer(false);
-          refetch();
-        },
-        onError: () => message.error("Cập nhật thất bại"),
-      }
-    );
+      onError: () => message.error("Cập nhật thất bại"),
+    });
   };
 
   const handleDeleteProduct = () => {
