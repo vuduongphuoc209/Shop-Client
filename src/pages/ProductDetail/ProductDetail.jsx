@@ -1,18 +1,31 @@
 import ProductDetailsComponent from "@/components/ProductDetails";
+import { useParams, useNavigate } from "react-router-dom";
 
 const ProductDetailPage = () => {
-    return (
-        <div
-            style={{
-                padding: "0 120px",
-                background: "#efefef",
-                height: "1000px",
-            }}
+  const Navigate = useNavigate();
+  const { id } = useParams();
+  return (
+    <div
+      style={{
+        padding: "0 120px",
+        background: "#efefef",
+        height: "1000px",
+      }}
+    >
+      <div style={{ padding: "15px 0" }}>
+        <span
+          style={{ fontWeight: "bold", cursor: "pointer" }}
+          onClick={() => {
+            Navigate("/");
+          }}
         >
-            <h5>Trang chu</h5>
-            <ProductDetailsComponent />
-        </div>
-    );
+          Trang chu
+        </span>{" "}
+        &gt; <span>Chi tiet san pham</span>
+      </div>
+      <ProductDetailsComponent isProduct={id} />
+    </div>
+  );
 };
 
 export default ProductDetailPage;

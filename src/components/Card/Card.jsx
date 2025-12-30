@@ -2,15 +2,27 @@ import { Card } from "antd";
 import { StarFilled } from "@ant-design/icons";
 import classNames from "classnames/bind";
 import styles from "./Card.module.scss";
+import { useNavigate } from "react-router-dom";
 
 const cx = classNames.bind(styles);
 
 const CardComponent = (props) => {
-  const { name, price, rating, discount, sellCount, image, description, type } =
-    props;
-
+  const {
+    name,
+    price,
+    rating,
+    discount,
+    sellCount,
+    image,
+    description,
+    type,
+    id,
+  } = props;
+  const navigate = useNavigate();
+  const handleDetailsProduct = (id) => {
+    navigate(`/product-detail/${id}`);
+  };
   // console.log("Card image prop:", image, "Type:", typeof image); // DEBUG
-
   // Fallback image nếu không có image
   const imageUrl =
     image && image.length > 0
@@ -33,6 +45,7 @@ const CardComponent = (props) => {
           />
         </div>
       }
+      onClick={() => handleDetailsProduct(id)}
     >
       <div className={cx("product-name")}>{name}</div>
 

@@ -76,6 +76,7 @@ const HomePage = () => {
                 type={product.type}
                 discount={product.discount}
                 sellCount={product.sellCount}
+                id={product._id}
               />
             );
           })}
