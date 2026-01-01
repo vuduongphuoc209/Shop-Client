@@ -59,7 +59,9 @@ const CardComponent = (props) => {
       </div>
 
       <div className={cx("price-row")}>
-        <span className={cx("current-price")}>{price.toLocaleString()}</span>
+        <span className={cx("current-price")}>
+          {price?.toLocaleString() || "none"}
+        </span>
         <span className={cx("discount")}>-{discount || 5} %</span>
       </div>
     </Card>

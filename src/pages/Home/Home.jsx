@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import classNames from "classnames/bind";
 import styles from "./Home.module.scss";
 import TypeProduct from "@/components/TypeProduct";
@@ -21,23 +21,30 @@ const HomePage = () => {
   const searchProduct = useSelector((state) => state?.product?.search);
   const searchDebounce = useDebounce(searchProduct, 500);
   const [limit, setLimit] = useState(5);
-  const arr = [
-    "Mac",
-    "Iphone",
-    "Ipad",
-    "Apple Watch",
-    "AirPods",
-    "AirTag",
-    "Apple TV 4K",
-    "Phụ Kiện",
-  ];
+  const [typeProducts, setTypeProducts] = useState([]);
+  // const arr = [
+  //   "Mac",
+  //   "Iphone",
+  //   "Ipad",
+  //   "Apple Watch",
+  //   "AirPods",
+  //   "AirTag",
+  //   "Apple TV 4K",
+  //   "Phụ Kiện",
+  // ];
 
   const fetchProductAll = async ({ queryKey }) => {
     const key = queryKey[0];
     const search = queryKey[1];
     const limit = queryKey[2];
-    console.log("FETCH:", { search, limit }); //DEBUG
+    // console.log("FETCH:", { search, limit }); //DEBUG
     return ProductService.getAllProduct(search, limit);
+  };
+
+  const fetchAllTypeProduct = async () => {
+    const res = await ProductService.getAllTypeProduct();
+    setTypeProducts(res?.data);
+    // console.log("All Type Product:", res); // DEBUG
   };
 
   const { data: products, isPending } = useQuery({
@@ -49,11 +56,15 @@ const HomePage = () => {
   //   console.log("data", product.search);
   //   console.log("isLoading", isLoading);
 
+  useEffect(() => {
+    fetchAllTypeProduct();
+  }, []);
+
   return (
     <Loading isLoading={isPending}>
       <div style={{ padding: "0 120px" }}>
         <div className={cx("type-product")}>
-          {arr.map((item) => {
+          {typeProducts.map((item) => {
             return <TypeProduct name={item} key={item} />;
           })}
         </div>

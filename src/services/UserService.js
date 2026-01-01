@@ -13,13 +13,11 @@ export const loginUser = async (data) => {
   });
   return res.data;
 };
-
 // Đăng ký (không bắt buộc cookie)
 export const signupUser = async (data) => {
   const res = await axios.post(`${API}/user/sign-up`, data);
   return res.data;
 };
-
 // Gọi API cần access token
 export const getDetailsUser = async (id, access_token) => {
   const res = await axiosJWT.get(`/user/get-details/${id}`, {
@@ -27,14 +25,13 @@ export const getDetailsUser = async (id, access_token) => {
   });
   return res.data;
 };
-
+//  Get all users
 export const getAllUser = async (access_token) => {
   const res = await axiosJWT.get(`/user/getAll/`, {
     headers: { Authorization: `Bearer ${access_token}` },
   });
   return res.data;
 };
-
 // REFRESH TOKEN: withCredentials đặt ở config (không phải body)
 export const refreshToken = async () => {
   const res = await axios.post(`${API}/user/refresh-token`, null, {
@@ -42,7 +39,6 @@ export const refreshToken = async () => {
   });
   return res.data; // mong đợi { status, access_token }
 };
-
 // Logout
 export const logoutUser = async () => {
   const res = await axios.post(
@@ -52,7 +48,6 @@ export const logoutUser = async () => {
   );
   return res.data;
 };
-
 // UPdate
 export const updateUser = async (id, data, access_token) => {
   const res = await axiosJWT.put(
@@ -66,7 +61,6 @@ export const updateUser = async (id, data, access_token) => {
   );
   return res.data;
 };
-
 // Deleted
 export const deleteUser = async (id, data, access_token) => {
   const res = await axiosJWT.delete(
@@ -80,7 +74,6 @@ export const deleteUser = async (id, data, access_token) => {
   );
   return res.data;
 };
-
 // Delete many
 export const deleteManyUser = async (ids, access_token) => {
   const res = await axiosJWT.post(
@@ -94,7 +87,6 @@ export const deleteManyUser = async (ids, access_token) => {
   );
   return res.data;
 };
-
 // --- Interceptors --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 // Gắn access token hiện tại cho mọi request
 axiosJWT.interceptors.request.use((config) => {

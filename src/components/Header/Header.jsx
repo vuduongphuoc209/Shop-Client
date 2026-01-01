@@ -152,7 +152,10 @@ const HeaderComponent = ({ isHiddenCart = false, isHiddenSearch = false }) => {
             </div>
           </Loading>
           {!isHiddenCart && (
-            <div>
+            <div
+              onClick={() => navigate("/order")}
+              style={{ cursor: "pointer" }}
+            >
               <Badge count={4} size="small">
                 <ShoppingCartOutlined className={cx("wrapper-account--icon")} />
               </Badge>

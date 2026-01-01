@@ -5,7 +5,7 @@ const API = import.meta.env.VITE_API_URL_BACKEND;
 export const axiosJWT = axios.create({
   baseURL: API,
 });
-
+//  get all product with pagination and search
 export const getAllProduct = async (search, limit) => {
   const page = 1;
   let url = `${API}/product/get-all?page=${page}&limit=${limit}`;
@@ -17,21 +17,31 @@ export const getAllProduct = async (search, limit) => {
   // console.log("getAllProduct response:", res.data); // DEBUG
   return res.data;
 };
-
+//  get product by type
+export const getProductType = async (type) => {
+  let url = `${API}/product/get-all?type=${type}`;
+  if (type && type.trim() !== "") {
+    url += `&filter=name:${type}`;
+  }
+  const res = await axios.get(url, { withCredentials: true });
+  // console.log("getAllProduct response:", res.data); // DEBUG
+  return res.data;
+};
+//  create new product
 export const createProduct = async (data) => {
   const res = await axios.post(`${API}/product/create`, data, {
     withCredentials: true,
   });
   return res.data;
 };
-
+//  get details product by id
 export const getDetailsProduct = async (id) => {
   const res = await axios.get(`${API}/product/get-details/${id}`, {
     withCredentials: true,
   });
   return res.data;
 };
-// file: services/ProductService.js
+//  update product by id
 export const updateProduct = async (id, data, access_token) => {
   // --- DEBUG CODE: Thêm đoạn này để kiểm tra ---
   // console.log("Check Update Product:");
@@ -43,17 +53,22 @@ export const updateProduct = async (id, data, access_token) => {
   });
   return res.data;
 };
-
+//  delete product by id
 export const deleteProduct = async (id, access_token) => {
   const res = await axiosJWT.delete(`${API}/product/delete/${id}`, {
     headers: { Authorization: `Bearer ${access_token}` },
   });
   return res.data;
 };
-
+//  delete many product by ids
 export const deleteManyProduct = async (data, access_token) => {
   const res = await axiosJWT.post(`${API}/product/delete-many`, data, {
     headers: { Authorization: `Bearer ${access_token}` },
   });
+  return res.data;
+};
+//  get all type product
+export const getAllTypeProduct = async () => {
+  const res = await axios.get(`${API}/product/get-all-type`);
   return res.data;
 };

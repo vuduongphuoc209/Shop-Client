@@ -1,29 +1,18 @@
 .col-navbar {
-    background-color: var(--color-white);
-    margin-right: 10px;
-    padding: 10px;
-    border-radius: 6px;
-    height: fit-content;
-    margin-top: 20px;
+  background-color: var(--color-white);
+  margin-right: 10px;
+  padding: 10px;
+  border-radius: 6px;
+  height: fit-content;
+  margin-top: 20px;
 }
 
-
-
 .product {
-    display: flex;
-    justify-content: center;
-    margin-top: 20px;
-    flex-wrap: wrap;
-    gap: 20px;
-    flex-direction: column;
-    min-height: 100vh;
+  margin-top: 20px;
 
-    .card-container {
-        display: flex;
-        flex-wrap: wrap;
-        flex: 1;
-        gap: 16px;
-        align-items: center;
-        
-    }
+  .card-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
 }

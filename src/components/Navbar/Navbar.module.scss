@@ -1,25 +1,26 @@
 h4 {
-    color: var(--color-black);
-    font-size: 14px;
-    font-weight: 500;
+  color: var(--color-black);
+  font-size: 20px;
+  padding: 10px 0;
 }
 
 .text-value {
-    color: var(--color-black);
-    font-size: 12px;
-    font-size: 400;
+  color: var(--color-black);
+  font-size: 14px;
+  font-weight: 300;
 }
 
 .content {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 20px 0;
 }
 
 .text-price {
-    padding: 4px;
-    color: var(--color-black);
-    border-radius: 10px;
-    background-color: var(--color-gray);
-    width: fit-content;
+  padding: 4px;
+  color: var(--color-black);
+  border-radius: 10px;
+  background-color: var(--color-gray);
+  width: fit-content;
 }
