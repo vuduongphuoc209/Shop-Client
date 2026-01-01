@@ -18,8 +18,8 @@ export const getAllProduct = async (search, limit) => {
   return res.data;
 };
 //  get product by type
-export const getProductType = async (type) => {
-  let url = `${API}/product/get-all?type=${type}`;
+export const getProductType = async (type, page, limit) => {
+  let url = `${API}/product/get-all?type=${type}&page=${page}&limit=${limit}`;
   if (type && type.trim() !== "") {
     url += `&filter=name:${type}`;
   }
