@@ -1,22 +1,28 @@
 import React, { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { MinusOutlined, PlusOutlined } from "@ant-design/icons";
 import { Row, Col, Image, InputNumber, Rate } from "antd";
 import imgProduct from "@/assets/images/product/img1.jpeg";
 import ButtonComponent from "@/components/Button";
-import { useQuery } from "@tanstack/react-query";
 import * as ProductService from "../../services/ProductService";
 import Loading from "../Loading/Loading";
 // SCSS
 import styles from "./ProductDetails.module.scss";
 import classNames from "classnames/bind";
-import { MinusOutlined, PlusOutlined } from "@ant-design/icons";
-import { useSelector } from "react-redux";
+import { addOrderProduct } from "../../redux/slides/orderSlide";
 
 const cx = classNames.bind(styles);
 
 function ProductDetailsComponent({ isProduct }) {
   const [numProduct, setNumProduct] = useState(1);
   const user = useSelector((state) => state.user);
-  console.log("User in ProductDetailsComponent:", user);
+  const navigate = useNavigate();
+  const location = useLocation();
+  const dispatch = useDispatch();
+
+  // console.log("User in ProductDetailsComponent:", user);
 
   const onChange = (value) => {
     setNumProduct(Number(value));
@@ -33,7 +39,7 @@ function ProductDetailsComponent({ isProduct }) {
     queryFn: fetchGetDetailsProduct,
     enabled: !!isProduct,
   });
-  console.log("Product Details:", productDetails);
+  // console.log("Product Details:", productDetails);
 
   const handChangeCount = (type) => {
     console.log("Change count type:", type);
@@ -46,17 +52,39 @@ function ProductDetailsComponent({ isProduct }) {
     }
   };
 
+  // console.log("location:", location);
+
+  const handleAddOrderProduct = () => {
+    if (!user?.access_token) {
+      navigate("/sign-in", { state: location?.pathname });
+    } else {
+      dispatch(
+        addOrderProduct({
+          orderItem: {
+            name: productDetails?.data?.name,
+            amount: numProduct,
+            image: productDetails?.data?.image,
+            price: productDetails?.data?.price,
+            product: productDetails?.data?._id,
+          },
+        })
+      );
+    }
+  };
+  console.log("productDetails", productDetails, user);
   return (
     <Loading isLoading={isPending}>
       <div className={cx("container-product")}>
         <Row className={cx("row-product")}>
           <Col span={10} className={cx("col-10__product")}>
+            {/* Image large */}
             <Image
               src={productDetails?.data?.image || imgProduct}
               alt="product"
               preview={false}
               className={cx("img-product")}
             />
+            {/* image small */}
             <Row className={cx("row-small__img")}>
               <Col span={4} className={cx("col-small__img")}>
                 <Image
@@ -155,6 +183,7 @@ function ProductDetailsComponent({ isProduct }) {
 
             <div className={cx("button-product")}>
               <ButtonComponent
+                onClick={handleAddOrderProduct}
                 className={cx("button-product__style_buy")}
                 size={40}
                 textButton={"Chon mua"}

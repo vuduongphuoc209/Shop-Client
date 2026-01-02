@@ -308,7 +308,6 @@ function AdminProduct() {
           String(a.type ?? "").localeCompare(String(b.type ?? "")),
         ...getColumnSearchProps("type"),
       },
-
       {
         title: "Price",
         dataIndex: "price",
@@ -323,6 +322,11 @@ function AdminProduct() {
           return record.price <= 5000000;
         },
         render: (v) => v?.toLocaleString("vi-VN"),
+      },
+      {
+        title: "Description",
+        dataIndex: "description",
+        ...getColumnSearchProps("description"),
       },
       {
         title: "Rating",
@@ -357,6 +361,7 @@ function AdminProduct() {
       name: p.name ?? "",
       type: p.type ?? "",
       price: p.price ?? 0,
+      description: p.description ?? "",
       rating: p.rating ?? 0,
     })) || [];
 

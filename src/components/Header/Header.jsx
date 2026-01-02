@@ -26,6 +26,7 @@ const HeaderComponent = ({ isHiddenCart = false, isHiddenSearch = false }) => {
   const [userName, setUserName] = useState("");
   const [userAvatar, setUserAvatar] = useState("");
   const [search, setSearch] = useState("");
+  const order = useSelector((state) => state.order);
 
   const handleLogin = () => {
     navigate("/sign-in");
@@ -52,7 +53,7 @@ const HeaderComponent = ({ isHiddenCart = false, isHiddenSearch = false }) => {
 
       setIsPending(false);
 
-      navigate("/sign-in");
+      navigate("/");
     }
   };
 
@@ -156,7 +157,7 @@ const HeaderComponent = ({ isHiddenCart = false, isHiddenSearch = false }) => {
               onClick={() => navigate("/order")}
               style={{ cursor: "pointer" }}
             >
-              <Badge count={4} size="small">
+              <Badge count={order?.orderItems?.length} size="small">
                 <ShoppingCartOutlined className={cx("wrapper-account--icon")} />
               </Badge>
               <span>Cart</span>

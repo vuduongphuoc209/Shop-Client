@@ -1,70 +1,33 @@
-import { Checkbox } from "antd";
-import { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { Checkbox, InputNumber } from "antd";
 import classNames from "classnames/bind";
 import styles from "./Order.module.scss";
 import { DeleteOutlined, MinusOutlined, PlusOutlined } from "@ant-design/icons";
 import ButtonComponent from "../../components/Button/Button";
+import { useSelector } from "react-redux";
 
 const cx = classNames.bind(styles);
 
 const OrderPage = () => {
   const order = useSelector((state) => state.order);
-  const [listChecked, setListChecked] = useState([]);
-  const dispatch = useDispatch();
   const onChange = (e) => {
-    if (listChecked.includes(e.target.value)) {
-      const newListChecked = listChecked.filter(
-        (item) => item !== e.target.value
-      );
-      setListChecked(newListChecked);
-    } else {
-      setListChecked([...listChecked, e.target.value]);
-    }
+    console.log(`checked = ${e.target.checked}`);
   };
 
-  const handleChangeCount = (type, idProduct) => {
-    if (type === "increase") {
-      dispatch(increaseAmount({ idProduct }));
-    } else {
-      dispatch(decreaseAmount({ idProduct }));
-    }
-  };
+  const handleChangeCount = () => {};
 
-  const handleDeleteOrder = (idProduct) => {
-    dispatch(removeOrderProduct({ idProduct }));
-  };
+  const handleOnchangeCheckAll = () => {};
 
-  const handleOnchangeCheckAll = (e) => {
-    if (e.target.checked) {
-      const newListChecked = [];
-      order?.orderItems?.forEach((item) => {
-        newListChecked.push(item?.product);
-      });
-      setListChecked(newListChecked);
-    } else {
-      setListChecked([]);
-    }
-  };
-
-  const handleRemoveAllOrder = () => {
-    if (listChecked?.length > 1) {
-      dispatch(removeAllOrderProduct({ listChecked }));
-    }
-  };
+  console.log("order:", order);
 
   return (
     <div style={{ background: "#f5f5fa", with: "100%", height: "100vh" }}>
-      <div style={{ height: "100%", width: "1270px", margin: "0 auto" }}>
+      <div style={{ height: "100%", width: "100%", margin: "0 auto" }}>
         <h3>Giỏ hàng</h3>
         <div style={{ display: "flex", justifyContent: "center" }}>
           <div className={cx("wrapper-left")}>
             <div className={cx("wrapper-header")}>
               <span style={{ display: "inline-block", width: "390px" }}>
-                <Checkbox
-                  onChange={handleOnchangeCheckAll}
-                  checked={listChecked?.length === order?.orderItems?.length}
-                ></Checkbox>
+                <Checkbox onChange={handleOnchangeCheckAll}></Checkbox>
                 <span> Tất cả ({order?.orderItems?.length} sản phẩm)</span>
               </span>
               <div
@@ -78,10 +41,7 @@ const OrderPage = () => {
                 <span>Đơn giá</span>
                 <span>Số lượng</span>
                 <span>Thành tiền</span>
-                <DeleteOutlined
-                  style={{ cursor: "pointer" }}
-                  onClick={handleRemoveAllOrder}
-                />
+                <DeleteOutlined style={{ cursor: "pointer" }} />
               </div>
             </div>
             <div className={cx("wrapper-list-order")}>
@@ -99,7 +59,6 @@ const OrderPage = () => {
                       <Checkbox
                         onChange={onChange}
                         value={order?.product}
-                        checked={listChecked.includes(order?.product)}
                       ></Checkbox>
                       <img
                         src={order?.image}
@@ -148,11 +107,12 @@ const OrderPage = () => {
                             style={{ color: "#000", fontSize: "10px" }}
                           />
                         </button>
-                        {/* <WrapperInputNumber
-                          defaultValue={order?.amount}
-                          value={order?.amount}
+                        <InputNumber
                           size="small"
-                        /> */}
+                          value={order?.amount}
+                          defaultValue={order?.amount}
+                          onChange={onChange}
+                        />
                         <button
                           style={{
                             border: "none",
@@ -177,10 +137,7 @@ const OrderPage = () => {
                       >
                         {order?.price * order?.amount}
                       </span>
-                      <DeleteOutlined
-                        style={{ cursor: "pointer" }}
-                        onClick={() => handleDeleteOrder(order?.product)}
-                      />
+                      <DeleteOutlined style={{ cursor: "pointer" }} />
                     </div>
                   </div>
                 );
