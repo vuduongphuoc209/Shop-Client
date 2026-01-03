@@ -3,32 +3,103 @@ import classNames from "classnames/bind";
 import styles from "./Order.module.scss";
 import { DeleteOutlined, MinusOutlined, PlusOutlined } from "@ant-design/icons";
 import ButtonComponent from "../../components/Button/Button";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  decreaseAmount,
+  increaseAmount,
+  removeOrderProduct,
+  removeAllOrderProduct,
+} from "../../redux/slides/orderSlide";
+import { useState } from "react";
 
 const cx = classNames.bind(styles);
 
 const OrderPage = () => {
   const order = useSelector((state) => state.order);
-  const onChange = (e) => {
-    console.log(`checked = ${e.target.checked}`);
+  const dispatch = useDispatch();
+  const [listCheck, setListCheck] = useState([]);
+
+  const onChange = (idProduct) => (e) => {
+    // console.log(`checked = ${e.target.checked}`);
+    // console.log("id", idProduct);
+    if (e.target.checked) {
+      setListCheck((prev) => [...prev, idProduct]);
+    } else {
+      setListCheck((prev) => prev.filter((id) => id !== idProduct));
+    }
+  };
+  console.log("listCheck:", listCheck);
+
+  const handleChangeCount = (type, idProduct) => {
+    if (type === "increase") {
+      dispatch(increaseAmount({ idProduct }));
+    } else {
+      dispatch(decreaseAmount({ idProduct }));
+    }
   };
 
-  const handleChangeCount = () => {};
+  const handleDeletedOrder = (idProduct) => {
+    dispatch(removeOrderProduct({ idProduct }));
+  };
 
-  const handleOnchangeCheckAll = () => {};
+  const handleAllDeletedOrder = () => {
+    if (listCheck.length > 0) {
+      dispatch(removeAllOrderProduct({ listChecked: listCheck }));
+      setListCheck([]); // reset checkbox sau khi xóa
+    }
+  };
 
-  console.log("order:", order);
+  const handleOnchangeCheckAll = (e) => {
+    console.log("checked all = ", e.target.checked);
+    if (e.target.checked) {
+      const newListCheck = [];
+      order.orderItems.forEach((item) => {
+        newListCheck.push(item.product);
+      });
+      setListCheck(newListCheck);
+    } else {
+      setListCheck([]);
+    }
+  };
+
+  //   console.log("order:", order);
 
   return (
-    <div style={{ background: "#f5f5fa", with: "100%", height: "100vh" }}>
-      <div style={{ height: "100%", width: "100%", margin: "0 auto" }}>
+    <div
+      style={{
+        background: "#f5f5fa",
+        width: "100%",
+        height: "100vh",
+      }}
+    >
+      <div
+        style={{
+          height: "100%",
+          width: "100%",
+          margin: "0 auto",
+        }}
+      >
         <h3>Giỏ hàng</h3>
-        <div style={{ display: "flex", justifyContent: "center" }}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+          }}
+        >
           <div className={cx("wrapper-left")}>
             <div className={cx("wrapper-header")}>
-              <span style={{ display: "inline-block", width: "390px" }}>
-                <Checkbox onChange={handleOnchangeCheckAll}></Checkbox>
-                <span> Tất cả ({order?.orderItems?.length} sản phẩm)</span>
+              <span
+                style={{
+                  display: "inline-block",
+                  width: "390px",
+                }}
+              >
+                <Checkbox
+                  onChange={handleOnchangeCheckAll}
+                  checked={listCheck.length === order?.orderItems?.length}
+                >
+                  <span> Tất cả ({order?.orderItems?.length} sản phẩm)</span>
+                </Checkbox>
               </span>
               <div
                 style={{
@@ -41,24 +112,29 @@ const OrderPage = () => {
                 <span>Đơn giá</span>
                 <span>Số lượng</span>
                 <span>Thành tiền</span>
-                <DeleteOutlined style={{ cursor: "pointer" }} />
+                <DeleteOutlined
+                  style={{
+                    cursor: "pointer",
+                  }}
+                  onClick={() => handleAllDeletedOrder()}
+                />
               </div>
             </div>
             <div className={cx("wrapper-list-order")}>
               {order?.orderItems?.map((order) => {
+                // console.log("map", order);
                 return (
-                  <div className={cx("wrapper-item-order")}>
+                  <div key={order.product} className={cx("wrapper-item-order")}>
                     <div
                       style={{
-                        width: "390px",
                         display: "flex",
                         alignItems: "center",
-                        gap: 4,
+                        gap: 18,
                       }}
                     >
                       <Checkbox
-                        onChange={onChange}
-                        value={order?.product}
+                        onChange={onChange(order?.product)}
+                        checked={listCheck.includes(order?.product)}
                       ></Checkbox>
                       <img
                         src={order?.image}
@@ -88,43 +164,46 @@ const OrderPage = () => {
                       }}
                     >
                       <span>
-                        <span style={{ fontSize: "13px", color: "#242424" }}>
+                        <span
+                          style={{
+                            fontSize: "13px",
+                            color: "#242424",
+                          }}
+                        >
                           {order?.price}
                         </span>
                       </span>
                       <div className={cx("wrapper-count-order")}>
                         <button
-                          style={{
-                            border: "none",
-                            background: "transparent",
-                            cursor: "pointer",
-                          }}
+                          className={cx("btn-change-count")}
                           onClick={() =>
                             handleChangeCount("decrease", order?.product)
                           }
                         >
                           <MinusOutlined
-                            style={{ color: "#000", fontSize: "10px" }}
+                            style={{
+                              color: "#000",
+                              fontSize: "10px",
+                            }}
                           />
                         </button>
                         <InputNumber
+                          className={cx("input")}
                           size="small"
                           value={order?.amount}
-                          defaultValue={order?.amount}
-                          onChange={onChange}
+                          readOnly
                         />
                         <button
-                          style={{
-                            border: "none",
-                            background: "transparent",
-                            cursor: "pointer",
-                          }}
+                          className={cx("btn-change-count")}
                           onClick={() =>
                             handleChangeCount("increase", order?.product)
                           }
                         >
                           <PlusOutlined
-                            style={{ color: "#000", fontSize: "10px" }}
+                            style={{
+                              color: "#000",
+                              fontSize: "10px",
+                            }}
                           />
                         </button>
                       </div>
@@ -137,7 +216,12 @@ const OrderPage = () => {
                       >
                         {order?.price * order?.amount}
                       </span>
-                      <DeleteOutlined style={{ cursor: "pointer" }} />
+                      <DeleteOutlined
+                        style={{
+                          cursor: "pointer",
+                        }}
+                        onClick={() => handleDeletedOrder(order?.product)}
+                      />
                     </div>
                   </div>
                 );
@@ -145,7 +229,11 @@ const OrderPage = () => {
             </div>
           </div>
           <div className={cx("wrapper-right")}>
-            <div style={{ width: "100%" }}>
+            <div
+              style={{
+                width: "100%",
+              }}
+            >
               <div className={cx("wrapper-info")}>
                 <div
                   style={{
@@ -222,7 +310,12 @@ const OrderPage = () => {
               </div>
               <div className={cx("wrapper-total")}>
                 <span>Tổng tiền</span>
-                <span style={{ display: "flex", flexDirection: "column" }}>
+                <span
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                  }}
+                >
                   <span
                     style={{
                       color: "rgb(254, 56, 52)",
@@ -232,7 +325,12 @@ const OrderPage = () => {
                   >
                     0213
                   </span>
-                  <span style={{ color: "#000", fontSize: "11px" }}>
+                  <span
+                    style={{
+                      color: "#000",
+                      fontSize: "11px",
+                    }}
+                  >
                     (Đã bao gồm VAT nếu có)
                   </span>
                 </span>

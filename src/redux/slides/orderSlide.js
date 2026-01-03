@@ -2,60 +2,58 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
   orderItems: [],
-  shippingAddress: {},
-  paymentMethod: "",
-  itemsPrice: 0,
-  shippingPrice: 0,
-  totalPrice: 0,
-  user: "",
-  isPaid: false,
-  paidAt: "",
-  isDelivered: false,
-  deliveredAt: "",
 };
 
-export const orderSilde = createSlice({
+export const orderSlice = createSlice({
   name: "order",
   initialState,
   reducers: {
     addOrderProduct: (state, action) => {
-      //   console.log({ state, action });
-      const [orderItem] = [action.payload.orderItem];
-      const itemOrder = state?.orderItems?.find(
-        (item) => item?.product === orderItem.product
+      const { orderItem } = action.payload;
+      const item = state.orderItems.find(
+        (i) => i.product === orderItem.product
       );
-      if (itemOrder) {
-        itemOrder.amount += orderItem.amount;
+      if (item) {
+        item.amount += orderItem.amount;
       } else {
         state.orderItems.push(orderItem);
       }
     },
+
     increaseAmount: (state, action) => {
-      const [isProduct] = [action.payload.idProduct];
-      const itemOrder = state?.orderItems?.find(
-        (item) => item?.product === isProduct
-      );
-      itemOrder.amount++;
+      const { idProduct } = action.payload;
+      const item = state.orderItems.find((i) => i.product === idProduct);
+      if (item) item.amount += 1;
     },
+
     decreaseAmount: (state, action) => {
-      const [isProduct] = [action.payload.idProduct];
-      const itemOrder = state?.orderItems?.find(
-        (item) => item?.product === isProduct
-      );
-      itemOrder.amount--;
+      const { idProduct } = action.payload;
+      const item = state.orderItems.find((i) => i.product === idProduct);
+      if (item && item.amount > 1) item.amount -= 1;
     },
-    //  Remove product from order
+
     removeOrderProduct: (state, action) => {
-      const [idProduct] = [action.payload.idProduct];
-      const itemOrder = state?.orderItems?.find(
-        (item) => item?.product === orderItem.product
+      const { idProduct } = action.payload;
+      state.orderItems = state.orderItems.filter(
+        (item) => item.product !== idProduct
       );
-      itemOrder.orderItems = itemOrder;
+    },
+
+    removeAllOrderProduct: (state, action) => {
+      const listChecked = action.payload?.listChecked || [];
+      state.orderItems = state.orderItems.filter(
+        (item) => !listChecked.includes(item.product)
+      );
     },
   },
 });
 
-// Action creators are generated for each case reducer function
-export const { addOrderProduct } = orderSilde.actions;
+export const {
+  addOrderProduct,
+  increaseAmount,
+  decreaseAmount,
+  removeOrderProduct,
+  removeAllOrderProduct,
+} = orderSlice.actions;
 
-export default orderSilde.reducer;
+export default orderSlice.reducer;

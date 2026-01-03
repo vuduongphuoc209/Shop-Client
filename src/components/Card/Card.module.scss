@@ -32,6 +32,10 @@
     font-weight: 600;
     color: var(--color-black);
     margin: 4px 0 6px;
+    //  combo giup cho ten san pham khong bi qua dai
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .rating-row {
