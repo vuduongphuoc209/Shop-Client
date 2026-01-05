@@ -5,7 +5,7 @@ import React, {
   useMemo,
   useCallback,
 } from "react"; // Thêm useMemo, useCallback
-import { Button, Form, Upload, Space } from "antd";
+import { Button, Form, Upload, Space, InputNumber } from "antd";
 import {
   PlusOutlined,
   DeleteOutlined,
@@ -13,7 +13,7 @@ import {
   SearchOutlined,
 } from "@ant-design/icons";
 import { useSelector } from "react-redux";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import classNames from "classnames/bind";
 import styles from "./AdminProduct.module.scss";
 
@@ -47,6 +47,7 @@ function AdminProduct() {
     type: "",
     countInStock: "",
     rating: "",
+    discount: "",
   });
 
   const [stateProductDetails, setStateProductDetails] = useState({
@@ -56,6 +57,7 @@ function AdminProduct() {
     price: "",
     description: "",
     rating: "",
+    discount: "",
     image: "",
   });
 
@@ -74,6 +76,8 @@ function AdminProduct() {
       return res.data || [];
     },
   });
+
+  const queryClient = useQueryClient();
 
   // ----------------- Mutations -----------------
   const mutationCreate = useMutationHooks(ProductService.createProduct);
@@ -111,28 +115,104 @@ function AdminProduct() {
 
   // ----------------- Handlers -----------------
   const handleCreateProduct = (values) => {
+    // console.log("onFinish values:", values);
+    // console.log("createForm fields:", createForm.getFieldsValue());
+    // console.log("discount type:", typeof values.discount, values.discount);
     const payload = {
       ...values,
       image: stateProduct.image,
       price: Number(values.price),
       countInStock: Number(values.countInStock),
       rating: Number(values.rating),
+      discount: Number(values.discount) || 0,
     };
+    // console.log("Create product payload:", payload);
     mutationCreate.mutate(payload, {
-      onSuccess: () => {
+      onSuccess: (res) => {
+        console.log("Create product response:", res);
         message.success("Tạo sản phẩm thành công");
         setIsModalOpen(false);
         createForm.resetFields();
-        setStateProduct({
-          name: "",
-          price: "",
-          description: "",
-          image: "",
-          type: "",
-          countInStock: "",
-          rating: "",
+
+        // Backend currently returns discount=0 on create; patch cache
+        const created = res?.data;
+        const sentDiscount = payload.discount;
+
+        const productQueries = queryClient.getQueriesData({
+          predicate: (q) => q.queryKey?.[0] === "products",
         });
-        refetch();
+
+        productQueries.forEach(([key, data]) => {
+          if (!data) return;
+
+          // Admin list shape: Array of products
+          if (Array.isArray(data)) {
+            const patched = { ...(created || {}), discount: sentDiscount };
+            const idx = data.findIndex((p) => p._id === patched._id);
+            const newArr =
+              idx >= 0
+                ? data.map((p) => (p._id === patched._id ? patched : p))
+                : [patched, ...data];
+            queryClient.setQueryData(key, newArr);
+            return;
+          }
+
+          // Home shape: { data: [...], total, totalPage }
+          if (data && Array.isArray(data.data)) {
+            const patched = { ...(created || {}), discount: sentDiscount };
+            const arr = [...data.data];
+            const idx = arr.findIndex((p) => p._id === patched._id);
+            if (idx >= 0) arr[idx] = patched;
+            else arr.unshift(patched);
+            queryClient.setQueryData(key, { ...data, data: arr });
+            return;
+          }
+        });
+        // Try to patch server-side discount (create endpoint returns discount=0)
+        (async () => {
+          try {
+            if (created?._id && user?.access_token && sentDiscount) {
+              // console.log(
+              //   "Patching created product discount on server",
+              //   created._id,
+              //   sentDiscount
+              // );
+              const resp = await ProductService.updateProduct(
+                created._id,
+                { discount: sentDiscount },
+                user.access_token
+              );
+              // console.log("Patch discount response:", resp);
+
+              const corrected = resp?.data || {
+                ...created,
+                discount: sentDiscount,
+              };
+              const productQueries2 = queryClient.getQueriesData({
+                predicate: (q) => q.queryKey?.[0] === "products",
+              });
+              productQueries2.forEach(([key, data]) => {
+                if (!data) return;
+                if (Array.isArray(data)) {
+                  const newArr = data.map((p) =>
+                    p._id === corrected._id ? corrected : p
+                  );
+                  queryClient.setQueryData(key, newArr);
+                  return;
+                }
+                if (data && Array.isArray(data.data)) {
+                  const arr = data.data.map((p) =>
+                    p._id === corrected._id ? corrected : p
+                  );
+                  queryClient.setQueryData(key, { ...data, data: arr });
+                  return;
+                }
+              });
+            }
+          } catch (err) {
+            console.error("Failed to patch discount on server:", err);
+          }
+        })();
       },
       onError: () => message.error("Tạo sản phẩm thất bại"),
     });
@@ -156,6 +236,7 @@ function AdminProduct() {
       price: Number(stateProductDetails.price),
       countInStock: Number(stateProductDetails.countInStock),
       rating: Number(stateProductDetails.rating),
+      discount: Number(stateProductDetails.discount) || 0,
     };
 
     // Nếu image undefined, xóa nó khỏi payload (giữ ảnh cũ)
@@ -169,7 +250,9 @@ function AdminProduct() {
       onSuccess: () => {
         message.success("Cập nhật thành công");
         setIsOpenDrawer(false);
-        refetch();
+        queryClient.invalidateQueries({
+          predicate: (query) => query.queryKey?.[0] === "products",
+        });
       },
       onError: () => message.error("Cập nhật thất bại"),
     });
@@ -329,6 +412,12 @@ function AdminProduct() {
         ...getColumnSearchProps("description"),
       },
       {
+        title: "Discount (%)",
+        dataIndex: "discount",
+        sorter: (a, b) => a.discount - b.discount,
+        render: (v) => `${v}%`,
+      },
+      {
         title: "Rating",
         dataIndex: "rating",
         filters: [
@@ -355,15 +444,19 @@ function AdminProduct() {
   );
 
   const dataTable =
-    products?.map((p) => ({
-      ...p,
-      key: p._id,
-      name: p.name ?? "",
-      type: p.type ?? "",
-      price: p.price ?? 0,
-      description: p.description ?? "",
-      rating: p.rating ?? 0,
-    })) || [];
+    products?.map((p) => {
+      // console.log("PRODUCT:", p); // 👈 THÊM DÒNG NÀY
+      return {
+        ...p,
+        key: p._id,
+        name: p.name ?? "",
+        type: p.type ?? "",
+        price: p.price ?? 0,
+        description: p.description ?? "",
+        rating: p.rating ?? 0,
+        discount: Number(p.discount) || 0,
+      };
+    }) || [];
 
   return (
     <div>
@@ -417,37 +510,50 @@ function AdminProduct() {
               "price",
               "description",
               "rating",
+              "discount",
+              "image",
             ].map((f) => (
               <Form.Item
                 key={f}
                 label={f}
                 name={f}
                 rules={[{ required: true, message: `Please input ${f}` }]}
+                initialValue={f === "discount" ? 0 : undefined}
               >
-                <InputComponent />
+                {f === "image" ? (
+                  <div
+                    style={{ display: "flex", alignItems: "center", gap: 10 }}
+                  >
+                    <Upload
+                      onChange={handleOnChangeAvatar}
+                      maxCount={1}
+                      showUploadList={false}
+                      beforeUpload={() => false}
+                    >
+                      <Button>Select File</Button>
+                    </Upload>
+
+                    {stateProduct.image && (
+                      <img
+                        src={stateProduct.image}
+                        alt="avatar"
+                        style={{
+                          height: 60,
+                          width: 60,
+                          borderRadius: "50%",
+                          objectFit: "cover",
+                        }}
+                      />
+                    )}
+                  </div>
+                ) : f === "discount" ? (
+                  <InputNumber min={0} max={100} style={{ width: "100%" }} />
+                ) : (
+                  <InputComponent />
+                )}
               </Form.Item>
             ))}
-            <Upload
-              onChange={handleOnChangeAvatar}
-              maxCount={1}
-              showUploadList={false}
-              beforeUpload={() => false}
-            >
-              <Button>Select File</Button>
-              {stateProduct.image && (
-                <img
-                  src={stateProduct.image}
-                  alt="avatar"
-                  style={{
-                    height: 60,
-                    width: 60,
-                    borderRadius: "50%",
-                    objectFit: "cover",
-                    marginLeft: 10,
-                  }}
-                />
-              )}
-            </Upload>
+
             <Form.Item style={{ textAlign: "right", marginTop: 10 }}>
               <Button type="primary" htmlType="submit">
                 Submit
@@ -477,41 +583,49 @@ function AdminProduct() {
               "price",
               "description",
               "rating",
+              "discount",
+              "image",
             ].map((f) => (
               <Form.Item key={f} label={f}>
-                <InputComponent
-                  name={f}
-                  value={stateProductDetails[f]}
-                  onChange={(e) =>
-                    setStateProductDetails((prev) => ({
-                      ...prev,
-                      [f]: e.target.value,
-                    }))
-                  }
-                />
+                {f === "image" ? (
+                  <div style={{ display: "flex", alignItems: "center" }}>
+                    <Upload
+                      onChange={handleOnChangeAvatarDetails}
+                      maxCount={1}
+                      showUploadList={false}
+                      beforeUpload={() => false}
+                    >
+                      <Button>Select File</Button>
+                    </Upload>
+
+                    {stateProductDetails.image && (
+                      <img
+                        src={stateProductDetails.image}
+                        alt="avatar"
+                        style={{
+                          height: 60,
+                          width: 60,
+                          borderRadius: "50%",
+                          objectFit: "cover",
+                        }}
+                      />
+                    )}
+                  </div>
+                ) : (
+                  <InputComponent
+                    name={f}
+                    value={stateProductDetails[f]}
+                    onChange={(e) =>
+                      setStateProductDetails((prev) => ({
+                        ...prev,
+                        [f]: e.target.value,
+                      }))
+                    }
+                  />
+                )}
               </Form.Item>
             ))}
-            <Upload
-              onChange={handleOnChangeAvatarDetails}
-              maxCount={1}
-              showUploadList={false}
-              beforeUpload={() => false}
-            >
-              <Button>Select File</Button>
-              {stateProductDetails.image && (
-                <img
-                  src={stateProductDetails.image}
-                  alt="avatar"
-                  style={{
-                    height: 60,
-                    width: 60,
-                    borderRadius: "50%",
-                    objectFit: "cover",
-                    marginLeft: 10,
-                  }}
-                />
-              )}
-            </Upload>
+
             <Form.Item style={{ textAlign: "right", marginTop: 10 }}>
               <Button type="primary" htmlType="submit">
                 Apply

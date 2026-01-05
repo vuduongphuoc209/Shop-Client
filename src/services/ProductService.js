@@ -29,9 +29,11 @@ export const getProductType = async (type, page, limit) => {
 };
 //  create new product
 export const createProduct = async (data) => {
+  console.log("API createProduct payload:", data);
   const res = await axios.post(`${API}/product/create`, data, {
     withCredentials: true,
   });
+  console.log("API createProduct response:", res.data);
   return res.data;
 };
 //  get details product by id

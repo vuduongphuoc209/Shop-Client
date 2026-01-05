@@ -3,21 +3,12 @@ import { StarFilled } from "@ant-design/icons";
 import classNames from "classnames/bind";
 import styles from "./Card.module.scss";
 import { useNavigate } from "react-router-dom";
+import { converPrice } from "../../utils";
 
 const cx = classNames.bind(styles);
 
 const CardComponent = (props) => {
-  const {
-    name,
-    price,
-    rating,
-    discount,
-    sellCount,
-    image,
-    description,
-    type,
-    id,
-  } = props;
+  const { name, price, rating, discount, sellCount, image, id } = props;
   const navigate = useNavigate();
   const handleDetailsProduct = (id) => {
     navigate(`/product-detail/${id}`);
@@ -59,10 +50,8 @@ const CardComponent = (props) => {
       </div>
 
       <div className={cx("price-row")}>
-        <span className={cx("current-price")}>
-          {price?.toLocaleString() || "none"}
-        </span>
-        <span className={cx("discount")}>-{discount || 5} %</span>
+        <span className={cx("current-price")}>{converPrice(price)}</span>
+        <span className={cx("discount")}>-{Number(discount) || 0} %</span>
       </div>
     </Card>
   );

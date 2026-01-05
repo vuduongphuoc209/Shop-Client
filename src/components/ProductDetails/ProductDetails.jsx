@@ -12,6 +12,7 @@ import Loading from "../Loading/Loading";
 import styles from "./ProductDetails.module.scss";
 import classNames from "classnames/bind";
 import { addOrderProduct } from "../../redux/slides/orderSlide";
+import { converPrice } from "../../utils";
 
 const cx = classNames.bind(styles);
 
@@ -71,7 +72,7 @@ function ProductDetailsComponent({ isProduct }) {
       );
     }
   };
-  console.log("productDetails", productDetails, user);
+  // console.log("productDetails", productDetails, user);
   return (
     <Loading isLoading={isPending}>
       <div className={cx("container-product")}>
@@ -153,7 +154,7 @@ function ProductDetailsComponent({ isProduct }) {
             </div>
             <div className={cx("price-product")}>
               <h1 className={cx("price-product__title")}>
-                {productDetails?.data?.price.toLocaleString() || 0} $
+                {converPrice(productDetails?.data?.price)}
               </h1>
             </div>
             <div className={cx("price-product__address")}>

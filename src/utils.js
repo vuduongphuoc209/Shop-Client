@@ -14,3 +14,16 @@ export const getBase64 = (file) =>
     reader.onload = () => resolve(reader.result);
     reader.onerror = (error) => reject(error);
   });
+
+export const converPrice = (price) => {
+  console.log("Converting price:", price);
+  try {
+    const result = price.toLocaleString("vi-VN", {
+      style: "currency",
+      currency: "VND",
+    });
+    return result;
+  } catch (error) {
+    return price;
+  }
+};
