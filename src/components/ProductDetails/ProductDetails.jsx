@@ -17,189 +17,193 @@ import { converPrice } from "../../utils";
 const cx = classNames.bind(styles);
 
 function ProductDetailsComponent({ isProduct }) {
-  const [numProduct, setNumProduct] = useState(1);
-  const user = useSelector((state) => state.user);
-  const navigate = useNavigate();
-  const location = useLocation();
-  const dispatch = useDispatch();
+   const [numProduct, setNumProduct] = useState(1);
+   const user = useSelector((state) => state.user);
+   const navigate = useNavigate();
+   const location = useLocation();
+   const dispatch = useDispatch();
 
-  // console.log("User in ProductDetailsComponent:", user);
+   // console.log("User in ProductDetailsComponent:", user);
 
-  const onChange = (value) => {
-    setNumProduct(Number(value));
-  };
+   const onChange = (value) => {
+      setNumProduct(Number(value));
+   };
 
-  const fetchGetDetailsProduct = async ({ queryKey }) => {
-    const [, id] = queryKey;
-    // console.log("Fetch details for product ID:", id);
-    return ProductService.getDetailsProduct(id);
-  };
+   const fetchGetDetailsProduct = async ({ queryKey }) => {
+      const [, id] = queryKey;
+      // console.log("Fetch details for product ID:", id);
+      return ProductService.getDetailsProduct(id);
+   };
 
-  const { data: productDetails, isPending } = useQuery({
-    queryKey: ["product-details", isProduct],
-    queryFn: fetchGetDetailsProduct,
-    enabled: !!isProduct,
-  });
-  // console.log("Product Details:", productDetails);
+   const { data: productDetails, isPending } = useQuery({
+      queryKey: ["product-details", isProduct],
+      queryFn: fetchGetDetailsProduct,
+      enabled: !!isProduct,
+   });
+   // console.log("Product Details:", productDetails);
 
-  const handChangeCount = (type) => {
-    console.log("Change count type:", type);
-    if (type === "increase") {
-      setNumProduct(numProduct + 1);
-    } else {
-      if (numProduct > 1) {
-        setNumProduct(numProduct - 1);
+   const handChangeCount = (type) => {
+      console.log("Change count type:", type);
+      if (type === "increase") {
+         setNumProduct(numProduct + 1);
+      } else {
+         if (numProduct > 1) {
+            setNumProduct(numProduct - 1);
+         }
       }
-    }
-  };
+   };
 
-  // console.log("location:", location);
+   // console.log("location:", location);
 
-  const handleAddOrderProduct = () => {
-    if (!user?.access_token) {
-      navigate("/sign-in", { state: location?.pathname });
-    } else {
-      dispatch(
-        addOrderProduct({
-          orderItem: {
-            name: productDetails?.data?.name,
-            amount: numProduct,
-            image: productDetails?.data?.image,
-            price: productDetails?.data?.price,
-            product: productDetails?.data?._id,
-          },
-        })
-      );
-    }
-  };
-  // console.log("productDetails", productDetails, user);
-  return (
-    <Loading isLoading={isPending}>
-      <div className={cx("container-product")}>
-        <Row className={cx("row-product")}>
-          <Col span={10} className={cx("col-10__product")}>
-            {/* Image large */}
-            <Image
-              src={productDetails?.data?.image || imgProduct}
-              alt="product"
-              preview={false}
-              className={cx("img-product")}
-            />
-            {/* image small */}
-            <Row className={cx("row-small__img")}>
-              <Col span={4} className={cx("col-small__img")}>
-                <Image
-                  src={imgProduct}
-                  alt="image small"
-                  preview={false}
-                  className={cx("img-small__img")}
-                ></Image>
-              </Col>
-              <Col span={4} className={cx("col-small__img")}>
-                <Image
-                  src={imgProduct}
-                  alt="image small"
-                  preview={false}
-                  className={cx("img-small__img")}
-                ></Image>
-              </Col>
-              <Col span={4} className={cx("col-small__img")}>
-                <Image
-                  src={imgProduct}
-                  alt="image small"
-                  preview={false}
-                  className={cx("img-small__img")}
-                ></Image>
-              </Col>
-              <Col span={4} className={cx("col-small__img")}>
-                <Image
-                  src={imgProduct}
-                  alt="image small"
-                  preview={false}
-                  className={cx("img-small__img")}
-                ></Image>
-              </Col>
-              <Col span={4} className={cx("col-small__img")}>
-                <Image
-                  src={imgProduct}
-                  alt="image small"
-                  preview={false}
-                  className={cx("img-small__img")}
-                ></Image>
-              </Col>
-              <Col span={4} className={cx("col-small__img")}>
-                <Image
-                  src={imgProduct}
-                  alt="image small"
-                  preview={false}
-                  className={cx("img-small__img")}
-                ></Image>
-              </Col>
+   const handleAddOrderProduct = () => {
+      if (!user?.access_token) {
+         navigate("/sign-in", { state: location?.pathname });
+      } else {
+         dispatch(
+            addOrderProduct({
+               orderItem: {
+                  name: productDetails?.data?.name,
+                  amount: numProduct,
+                  image: productDetails?.data?.image,
+                  price: productDetails?.data?.price,
+                  product: productDetails?.data?._id,
+               },
+            })
+         );
+      }
+   };
+   // console.log("productDetails", productDetails, user);
+   return (
+      <Loading isLoading={isPending}>
+         <div className={cx("container-product")}>
+            <Row className={cx("row-product")}>
+               <Col span={10} className={cx("col-10__product")}>
+                  {/* Image large */}
+                  <Image
+                     src={productDetails?.data?.image || imgProduct}
+                     alt="product"
+                     preview={false}
+                     className={cx("img-product")}
+                  />
+                  {/* image small */}
+                  <Row className={cx("row-small__img")}>
+                     <Col span={4} className={cx("col-small__img")}>
+                        <Image
+                           src={imgProduct}
+                           alt="image small"
+                           preview={false}
+                           className={cx("img-small__img")}
+                        ></Image>
+                     </Col>
+                     <Col span={4} className={cx("col-small__img")}>
+                        <Image
+                           src={imgProduct}
+                           alt="image small"
+                           preview={false}
+                           className={cx("img-small__img")}
+                        ></Image>
+                     </Col>
+                     <Col span={4} className={cx("col-small__img")}>
+                        <Image
+                           src={imgProduct}
+                           alt="image small"
+                           preview={false}
+                           className={cx("img-small__img")}
+                        ></Image>
+                     </Col>
+                     <Col span={4} className={cx("col-small__img")}>
+                        <Image
+                           src={imgProduct}
+                           alt="image small"
+                           preview={false}
+                           className={cx("img-small__img")}
+                        ></Image>
+                     </Col>
+                     <Col span={4} className={cx("col-small__img")}>
+                        <Image
+                           src={imgProduct}
+                           alt="image small"
+                           preview={false}
+                           className={cx("img-small__img")}
+                        ></Image>
+                     </Col>
+                     <Col span={4} className={cx("col-small__img")}>
+                        <Image
+                           src={imgProduct}
+                           alt="image small"
+                           preview={false}
+                           className={cx("img-small__img")}
+                        ></Image>
+                     </Col>
+                  </Row>
+               </Col>
+               <Col span={14} className={cx("col-14__product")}>
+                  <h1 className={cx("title-product")}>
+                     {productDetails?.data?.name || "Product Name"}
+                  </h1>
+                  <div className={cx("star-product")}>
+                     <Rate
+                        allowHalf
+                        defaultValue={productDetails?.data?.rating}
+                        value={productDetails?.data?.rating}
+                     />
+                     <span className={cx("star-product__price")}>
+                        {" "}
+                        | Da ban 1000+{" "}
+                     </span>
+                  </div>
+                  <div className={cx("price-product")}>
+                     <h1 className={cx("price-product__title")}>
+                        {converPrice(productDetails?.data?.price)}
+                     </h1>
+                  </div>
+                  <div className={cx("price-product__address")}>
+                     <span>Giao den:</span>
+                     <span className={cx("address-text")}>{user?.address}</span>
+                     <span className={cx("change-address")}>Đổi địa chỉ</span>
+                  </div>
+                  <div className={cx("quantity-product")}>
+                     <div className={cx("quantity-label")}>Số lượng:</div>
+                     <div className={cx("quantity-control")}>
+                        <button onClick={() => handChangeCount("decrease")}>
+                           <MinusOutlined
+                              style={{ color: "#000", fontSize: "20px" }}
+                           />
+                        </button>
+                        <InputNumber
+                           min={1}
+                           max={10}
+                           defaultValue={1}
+                           onChange={onChange}
+                           value={numProduct}
+                           className={cx("quantity-input")}
+                        />
+                        <button onClick={() => handChangeCount("increase")}>
+                           <PlusOutlined
+                              style={{ color: "#000", fontSize: "20px" }}
+                           />
+                        </button>
+                     </div>
+                  </div>
+
+                  <div className={cx("button-product")}>
+                     <ButtonComponent
+                        onClick={handleAddOrderProduct}
+                        className={cx("button-product__style_buy")}
+                        size={40}
+                        textButton={"Chon mua"}
+                     />
+                     <ButtonComponent
+                        className={cx("button-product__style_add")}
+                        size={40}
+                        textButton={"Tra Sau"}
+                     />
+                  </div>
+               </Col>
             </Row>
-          </Col>
-          <Col span={14} className={cx("col-14__product")}>
-            <h1 className={cx("title-product")}>
-              {productDetails?.data?.name || "Product Name"}
-            </h1>
-            <div className={cx("star-product")}>
-              <Rate
-                allowHalf
-                defaultValue={productDetails?.data?.rating}
-                value={productDetails?.data?.rating}
-              />
-              <span className={cx("star-product__price")}>
-                {" "}
-                | Da ban 1000+{" "}
-              </span>
-            </div>
-            <div className={cx("price-product")}>
-              <h1 className={cx("price-product__title")}>
-                {converPrice(productDetails?.data?.price)}
-              </h1>
-            </div>
-            <div className={cx("price-product__address")}>
-              <span>Giao den:</span>
-              <span className={cx("address-text")}>{user?.address}</span>
-              <span className={cx("change-address")}>Đổi địa chỉ</span>
-            </div>
-            <div className={cx("quantity-product")}>
-              <div className={cx("quantity-label")}>Số lượng:</div>
-              <div className={cx("quantity-control")}>
-                <button onClick={() => handChangeCount("decrease")}>
-                  <MinusOutlined style={{ color: "#000", fontSize: "20px" }} />
-                </button>
-                <InputNumber
-                  min={1}
-                  max={10}
-                  defaultValue={1}
-                  onChange={onChange}
-                  value={numProduct}
-                  className={cx("quantity-input")}
-                />
-                <button onClick={() => handChangeCount("increase")}>
-                  <PlusOutlined style={{ color: "#000", fontSize: "20px" }} />
-                </button>
-              </div>
-            </div>
-
-            <div className={cx("button-product")}>
-              <ButtonComponent
-                onClick={handleAddOrderProduct}
-                className={cx("button-product__style_buy")}
-                size={40}
-                textButton={"Chon mua"}
-              />
-              <ButtonComponent
-                className={cx("button-product__style_add")}
-                size={40}
-                textButton={"Tra Sau"}
-              />
-            </div>
-          </Col>
-        </Row>
-      </div>
-    </Loading>
-  );
+         </div>
+      </Loading>
+   );
 }
 
 export default ProductDetailsComponent;

@@ -1,59 +1,87 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-  orderItems: [],
+   orderItems: [],
+   orderItemsSelected: [],
 };
 
 export const orderSlice = createSlice({
-  name: "order",
-  initialState,
-  reducers: {
-    addOrderProduct: (state, action) => {
-      const { orderItem } = action.payload;
-      const item = state.orderItems.find(
-        (i) => i.product === orderItem.product
-      );
-      if (item) {
-        item.amount += orderItem.amount;
-      } else {
-        state.orderItems.push(orderItem);
-      }
-    },
+   name: "order",
+   initialState,
+   reducers: {
+      addOrderProduct: (state, action) => {
+         const { orderItem } = action.payload;
+         const item = state.orderItems.find(
+            (i) => i.product === orderItem.product
+         );
+         if (item) {
+            item.amount += orderItem.amount;
+         } else {
+            state.orderItems.push(orderItem);
+         }
+      },
 
-    increaseAmount: (state, action) => {
-      const { idProduct } = action.payload;
-      const item = state.orderItems.find((i) => i.product === idProduct);
-      if (item) item.amount += 1;
-    },
+      increaseAmount: (state, action) => {
+         const { idProduct } = action.payload;
+         const item = state.orderItems.find((i) => i.product === idProduct);
+         const itemOrderSelected = state.orderItemsSelected.find(
+            (item) => item?.product === idProduct
+         );
+         if (item) item.amount++;
+         if (itemOrderSelected) itemOrderSelected.amount++;
+      },
 
-    decreaseAmount: (state, action) => {
-      const { idProduct } = action.payload;
-      const item = state.orderItems.find((i) => i.product === idProduct);
-      if (item && item.amount > 1) item.amount -= 1;
-    },
+      decreaseAmount: (state, action) => {
+         const { idProduct } = action.payload;
+         const item = state.orderItems.find((i) => i.product === idProduct);
+         const itemOrderSelected = state.orderItemsSelected.find(
+            (item) => item?.product === idProduct
+         );
+         if (item && item.amount > 1) item.amount--;
+         if (itemOrderSelected) itemOrderSelected.amount--;
+      },
 
-    removeOrderProduct: (state, action) => {
-      const { idProduct } = action.payload;
-      state.orderItems = state.orderItems.filter(
-        (item) => item.product !== idProduct
-      );
-    },
+      removeOrderProduct: (state, action) => {
+         const { idProduct } = action.payload;
+         state.orderItems = state.orderItems.filter(
+            (item) => item.product !== idProduct
+         );
+         state.orderItemsSelected = state.orderItemsSelected.filter(
+            (item) => item.product !== idProduct
+         );
+      },
 
-    removeAllOrderProduct: (state, action) => {
-      const listChecked = action.payload?.listChecked || [];
-      state.orderItems = state.orderItems.filter(
-        (item) => !listChecked.includes(item.product)
-      );
-    },
-  },
+      removeAllOrderProduct: (state, action) => {
+         const listChecked = action.payload?.listChecked || [];
+         state.orderItems = state.orderItems.filter(
+            (item) => !listChecked.includes(item.product)
+         );
+         state.orderItemsSelected = state.orderItemsSelected.filter(
+            (item) => item.product !== idProduct
+         );
+      },
+
+      selectedOrder: (state, action) => {
+         const { listChecked } = action.payload;
+         const orderSelected = [];
+         state.orderItems.forEach((order) => {
+            if (listChecked.includes(order.product)) {
+               orderSelected.push(order);
+            }
+         });
+         state.orderItemsSelected = orderSelected;
+         console.log("selected", state, action);
+      },
+   },
 });
 
 export const {
-  addOrderProduct,
-  increaseAmount,
-  decreaseAmount,
-  removeOrderProduct,
-  removeAllOrderProduct,
+   addOrderProduct,
+   increaseAmount,
+   decreaseAmount,
+   removeOrderProduct,
+   removeAllOrderProduct,
+   selectedOrder,
 } = orderSlice.actions;
 
 export default orderSlice.reducer;

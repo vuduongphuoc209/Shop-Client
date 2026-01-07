@@ -1,24 +1,42 @@
-import { Checkbox, InputNumber } from "antd";
+import { useEffect, useMemo, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { Button, Checkbox, Form, InputNumber } from "antd";
 import classNames from "classnames/bind";
 import styles from "./Order.module.scss";
 import { DeleteOutlined, MinusOutlined, PlusOutlined } from "@ant-design/icons";
 import ButtonComponent from "../../components/Button/Button";
-import { useDispatch, useSelector } from "react-redux";
+import { converPrice } from "../../utils";
+import ModalComponent from "../../components/Modal";
+import InputComponent from "../../components/Input";
+import { useMutationHooks } from "../../hooks/userMutationHook";
+import * as UserService from "../../services/UserService";
+import * as message from "../../components/Message/Message";
 import {
    decreaseAmount,
    increaseAmount,
    removeOrderProduct,
    removeAllOrderProduct,
+   selectedOrder,
 } from "../../redux/slides/orderSlide";
-import { useMemo, useState } from "react";
-import { converPrice } from "../../utils";
 
 const cx = classNames.bind(styles);
 
 const OrderPage = () => {
    const order = useSelector((state) => state.order);
+   const user = useSelector((state) => state.user);
+   const [isOpenModalUpdateInfo, setIsOpenUpdateInfo] = useState(false);
    const dispatch = useDispatch();
    const [listCheck, setListCheck] = useState([]);
+
+   const [stateUserDetails, setStateUserDetails] = useState({
+      name: "",
+      email: "",
+      phone: "",
+      address: "",
+      city: "",
+   });
+
+   const [detailForm] = Form.useForm();
 
    const onChange = (idProduct) => (e) => {
       // console.log(`checked = ${e.target.checked}`);
@@ -29,7 +47,14 @@ const OrderPage = () => {
          setListCheck((prev) => prev.filter((id) => id !== idProduct));
       }
    };
-   console.log("listCheck:", listCheck);
+   // console.log("listCheck:", listCheck);
+
+   //  Handle
+
+   const handleChangeDetails = (e) => {
+      const { name, value } = e.target;
+      setStateUserDetails((prev) => ({ ...prev, [name]: value }));
+   };
 
    const handleChangeCount = (type, idProduct) => {
       if (type === "increase") {
@@ -63,15 +88,67 @@ const OrderPage = () => {
       }
    };
 
+   const handleAddCard = () => {
+      if (!order.orderItemsSelected?.length) {
+         message.error("Vui lòng chọn sản phẩm");
+         return;
+      }
+      setIsOpenUpdateInfo(true);
+      // Prefill dữ liệu user vào form
+      detailForm.setFieldsValue({
+         name: user?.name || "",
+         email: user?.email || "",
+         phone: user?.phone || "",
+         address: user?.address || "",
+         city: user?.city || "",
+      });
+   };
+
+   const handleCancleUpdate = () => {
+      setIsOpenUpdateInfo(false);
+   };
+
+   const mutationUpdate = useMutationHooks(({ id, token, ...data }) =>
+      UserService.updateUser(id, data, token)
+   );
+
+   const handleUpdateInfoUser = async () => {
+      try {
+         const values = await detailForm.validateFields();
+         mutationUpdate.mutate(
+            {
+               id: user?.id,
+               token: user.access_token,
+               ...values,
+            },
+            {
+               onSuccess: () => {
+                  setIsOpenUpdateInfo(false);
+                  detailForm.resetFields();
+                  message.success("thanh cong");
+               },
+            }
+         );
+      } catch (error) {
+         console.log("Form validation failed", error);
+      }
+   };
+
+   // Hook
+   useEffect(() => {
+      dispatch(selectedOrder({ listChecked: listCheck }));
+   }, [listCheck]);
+
+   //  func calculate
    const priceMemo = useMemo(() => {
-      const result = order?.orderItems?.reduce((total, cur) => {
+      const result = order?.orderItemsSelected?.reduce((total, cur) => {
          return total + cur.price * cur.amount;
       }, 0);
       return result;
    }, [order]);
 
    const priceDiscountMemo = useMemo(() => {
-      const result = order?.orderItems?.reduce((total, cur) => {
+      const result = order?.orderItemsSelected?.reduce((total, cur) => {
          return total + cur.discount * cur.amount;
       }, 0);
       if (Number(result)) {
@@ -81,17 +158,20 @@ const OrderPage = () => {
    }, [order]);
 
    const diliveryPriceMemo = useMemo(() => {
-      if (priceMemo >= 500000) {
-         return 150000;
+      if (priceMemo > 1000000) {
+         return 100000;
+      } else if (priceMemo === 0) {
+         return 0;
+      } else {
+         return 50000;
       }
-      return 200000;
-   }, [order]);
+   }, [priceMemo]);
 
    const totalPriceMemo = useMemo(() => {
       const result =
          priceMemo - (priceMemo * priceDiscountMemo) / 100 + diliveryPriceMemo;
       return result;
-   }, [order]);
+   }, [priceMemo, priceDiscountMemo, diliveryPriceMemo]);
 
    //   console.log("order:", order);
 
@@ -387,25 +467,43 @@ const OrderPage = () => {
                      </div>
                   </div>
                   <ButtonComponent
-                     // onClick={() => handleAddCard(productDetails, numProduct)}
+                     onClick={() => handleAddCard()}
                      size={40}
-                     styleButton={{
-                        background: "rgb(255, 57, 69)",
-                        height: "48px",
-                        width: "220px",
-                        border: "none",
-                        borderRadius: "4px",
-                     }}
                      textButton={"Mua hàng"}
-                     styleTextButton={{
-                        color: "#fff",
-                        fontSize: "15px",
-                        fontWeight: "700",
-                     }}
+                     className={cx("button-buy")}
                   ></ButtonComponent>
                </div>
             </div>
          </div>
+         <ModalComponent
+            title="Cap nhat thong tin nguoi dung"
+            open={isOpenModalUpdateInfo}
+            onCancel={handleCancleUpdate}
+            onOk={handleUpdateInfoUser}
+         >
+            <Form
+               form={detailForm}
+               labelCol={{ span: 3 }}
+               wrapperCol={{ span: 22 }}
+            >
+               {["name", "email", "phone", "address", "city"].map((field) => (
+                  <Form.Item
+                     key={field}
+                     label={field.charAt(0).toUpperCase() + field.slice(1)}
+                     name={field}
+                     rules={[
+                        { required: true, message: `Vui lòng nhập ${field}` },
+                     ]}
+                  >
+                     <InputComponent
+                        name={field}
+                        value={stateUserDetails[field]}
+                        onChange={handleChangeDetails}
+                     />
+                  </Form.Item>
+               ))}
+            </Form>
+         </ModalComponent>
       </div>
    );
 };
