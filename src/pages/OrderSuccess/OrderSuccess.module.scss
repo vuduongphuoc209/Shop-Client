@@ -1,0 +1,35 @@
+.wrapper-left {
+   width: 100%;
+   padding: 50px;
+   .wrapper-info {
+      padding: 14px 20px;
+      background-color: var(--color-white);
+   }
+
+   .label {
+      font-size: 18px;
+      color: var(--color-blue);
+   }
+
+   .wrapper-radio {
+      margin-top: 6px;
+      background: rgb(240, 248, 255);
+      border: 1px solid rgb(194, 225, 255);
+      width: fit-content;
+      border-radius: 4px;
+      padding: 16px;
+      font-weight: normal;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      justify-content: center;
+   }
+}
+
+.wrapper-item-order {
+   display: flex;
+   align-items: center;
+   padding: 9px 16px;
+   background: var(--color-white);
+   margin-top: 12px;
+}

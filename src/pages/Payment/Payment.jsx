@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Form, Radio } from "antd";
 import classNames from "classnames/bind";
@@ -12,6 +12,8 @@ import * as UserService from "../../services/UserService";
 import * as OrderService from "../../services/OrderService";
 import * as message from "../../components/Message/Message";
 import Loading from "../../components/Loading";
+import { useNavigate } from "react-router-dom";
+import { removeAllOrderProduct } from "../../redux/slides/orderSlide";
 
 const cx = classNames.bind(styles);
 
@@ -21,6 +23,8 @@ const PaymentPage = () => {
    const [isOpenModalUpdateInfo, setIsOpenUpdateInfo] = useState(false);
    const [delivery, setDelivery] = useState("fast");
    const [payment, setPayment] = useState("later_money");
+   const navigate = useNavigate();
+   const dispatch = useDispatch();
 
    const [stateUserDetails, setStateUserDetails] = useState({
       name: "",
@@ -76,8 +80,22 @@ const PaymentPage = () => {
             },
             {
                onSuccess: () => {
-                  console.log("ORDER SUCCESS");
+                  const arrayOrdered = order?.orderItemsSelected?.map(
+                     (item) => item.product
+                  );
+                  dispatch(
+                     removeAllOrderProduct({ listChecked: arrayOrdered })
+                  );
+                  // console.log("ORDER SUCCESS");
                   message.success("Đặt hàng thành công");
+                  navigate("/orderSuccess", {
+                     state: {
+                        delivery,
+                        payment,
+                        orders: order?.orderItemsSelected,
+                        totalPriceMemo: totalPriceMemo,
+                     },
+                  });
                },
                onError: (err) => {
                   console.log("ORDER ERROR", err);
@@ -206,7 +224,7 @@ const PaymentPage = () => {
                   <div className={cx("wrapper-left")}>
                      <div className={cx("wrapper-info")}>
                         <div>
-                           <span className={cx("lable")}>
+                           <span className={cx("label")}>
                               Chọn phương thức giao hàng
                            </span>
                            <Radio.Group

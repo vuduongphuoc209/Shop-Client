@@ -9,6 +9,7 @@ import ProductDetailPage from "../pages/ProductDetail/ProductDetail";
 import Profile from "../pages/Profile/Profile";
 import AdminPage from "../pages/AdminPage/Admin";
 import PaymentPage from "../pages/Payment/Payment";
+import OrderSuccess from "../pages/OrderSuccess/OrderSuccess";
 
 export const routes = [
    {
@@ -24,6 +25,11 @@ export const routes = [
    {
       path: "/payment",
       page: PaymentPage,
+      isShowHeader: true,
+   },
+   {
+      path: "/orderSuccess",
+      page: OrderSuccess,
       isShowHeader: true,
    },
    {
