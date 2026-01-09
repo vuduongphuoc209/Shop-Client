@@ -1,6 +1,14 @@
 .wrapper-left {
    width: 910px;
 
+   .wrapper-step {
+      background: var(--color-white);
+      padding: 9px 16px;
+      border-radius: 4px;
+      align-items: center;
+      margin: 10px 0;
+   }
+
    .wrapper-header {
       background: var(--color-white);
       padding: 9px 16px;

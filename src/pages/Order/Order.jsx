@@ -19,6 +19,7 @@ import {
    removeAllOrderProduct,
    selectedOrder,
 } from "../../redux/slides/orderSlide";
+import Step from "../../components/Step/Step";
 
 const cx = classNames.bind(styles);
 
@@ -184,13 +185,18 @@ const OrderPage = () => {
    }, [order]);
 
    const diliveryPriceMemo = useMemo(() => {
-      if (priceMemo > 1000000) {
-         return 100000;
-      } else if (priceMemo === 0) {
-         return 0;
-      } else {
-         return 50000;
+      if (priceMemo === 0) return 0;
+      if (priceMemo < 1_000_000) {
+         return 100_000;
       }
+      if (priceMemo >= 5_000_000 && priceMemo <= 10_000_000) {
+         return 300_000;
+      }
+      if (priceMemo > 10_000_000) {
+         return 500_000;
+      }
+      // khoảng 1tr – dưới 5tr (chưa định nghĩa rõ)
+      return 100_000;
    }, [priceMemo]);
 
    const totalPriceMemo = useMemo(() => {
@@ -224,6 +230,9 @@ const OrderPage = () => {
                }}
             >
                <div className={cx("wrapper-left")}>
+                  <div className={cx("wrapper-step")}>
+                     <Step totalPrice={priceMemo} />
+                  </div>
                   <div className={cx("wrapper-header")}>
                      <span
                         style={{

@@ -179,13 +179,18 @@ const PaymentPage = () => {
    }, [order]);
 
    const diliveryPriceMemo = useMemo(() => {
-      if (priceMemo > 1000000) {
-         return 100000;
-      } else if (priceMemo === 0) {
-         return 0;
-      } else {
-         return 50000;
+      if (priceMemo === 0) return 0;
+      if (priceMemo < 1_000_000) {
+         return 100_000;
       }
+      if (priceMemo >= 5_000_000 && priceMemo <= 10_000_000) {
+         return 300_000;
+      }
+      if (priceMemo > 10_000_000) {
+         return 500_000;
+      }
+      // khoảng 1tr – dưới 5tr (chưa định nghĩa rõ)
+      return 100_000;
    }, [priceMemo]);
 
    const totalPriceMemo = useMemo(() => {
