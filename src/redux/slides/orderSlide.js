@@ -37,8 +37,13 @@ export const orderSlice = createSlice({
          const itemOrderSelected = state.orderItemsSelected.find(
             (item) => item?.product === idProduct
          );
-         if (item && item.amount > 1) item.amount--;
-         if (itemOrderSelected) itemOrderSelected.amount--;
+         if (item && item.amount > 1) {
+            item.amount--;
+         }
+
+         if (itemOrderSelected && itemOrderSelected.amount > 1) {
+            itemOrderSelected.amount--;
+         }
       },
 
       removeOrderProduct: (state, action) => {
@@ -57,7 +62,7 @@ export const orderSlice = createSlice({
             (item) => !listChecked.includes(item.product)
          );
          state.orderItemsSelected = state.orderItemsSelected.filter(
-            (item) => item.product !== idProduct
+            (item) => !listChecked.includes(item.product)
          );
       },
 
@@ -70,7 +75,7 @@ export const orderSlice = createSlice({
             }
          });
          state.orderItemsSelected = orderSelected;
-         console.log("selected", state, action);
+         // console.log("selected", state, action);
       },
    },
 });

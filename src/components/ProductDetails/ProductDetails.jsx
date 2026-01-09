@@ -13,6 +13,7 @@ import styles from "./ProductDetails.module.scss";
 import classNames from "classnames/bind";
 import { addOrderProduct } from "../../redux/slides/orderSlide";
 import { converPrice } from "../../utils";
+import * as message from "../../components/Message/Message";
 
 const cx = classNames.bind(styles);
 
@@ -70,6 +71,7 @@ function ProductDetailsComponent({ isProduct }) {
                },
             })
          );
+         message.success("Đa them gio thành công");
       }
    };
    // console.log("productDetails", productDetails, user);

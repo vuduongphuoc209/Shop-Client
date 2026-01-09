@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 import { Button, Checkbox, Form, InputNumber } from "antd";
 import classNames from "classnames/bind";
 import styles from "./Order.module.scss";
@@ -22,6 +23,7 @@ import {
 const cx = classNames.bind(styles);
 
 const OrderPage = () => {
+   const navigate = useNavigate();
    const order = useSelector((state) => state.order);
    const user = useSelector((state) => state.user);
    const [isOpenModalUpdateInfo, setIsOpenUpdateInfo] = useState(false);
@@ -35,6 +37,13 @@ const OrderPage = () => {
       address: "",
       city: "",
    });
+
+   // hàm kiểm tra thông tin user
+   const isUserInfoComplete = (user) => {
+      return (
+         user?.name && user?.email && user?.phone && user?.address && user?.city
+      );
+   };
 
    const [detailForm] = Form.useForm();
 
@@ -93,6 +102,12 @@ const OrderPage = () => {
          message.error("Vui lòng chọn sản phẩm");
          return;
       }
+      // Nếu đã đủ thông tin user → chuyển trang
+      if (isUserInfoComplete(user)) {
+         navigate("/payment"); // hoặc route bạn muốn
+         return;
+      }
+
       setIsOpenUpdateInfo(true);
       // Prefill dữ liệu user vào form
       detailForm.setFieldsValue({
@@ -132,6 +147,17 @@ const OrderPage = () => {
       } catch (error) {
          console.log("Form validation failed", error);
       }
+   };
+
+   const handleChangeAddress = () => {
+      setIsOpenUpdateInfo(true);
+      detailForm.setFieldsValue({
+         name: user?.name || "",
+         email: user?.email || "",
+         phone: user?.phone || "",
+         address: user?.address || "",
+         city: user?.city || "",
+      });
    };
 
    // Hook
@@ -364,6 +390,20 @@ const OrderPage = () => {
                         width: "100%",
                      }}
                   >
+                     <div className={cx("wrapper-info")}>
+                        <div>
+                           <span>Dia chi:</span>
+                           <span
+                              style={{ fontWeight: "bold", padding: "0 5px" }}
+                           >{`${user?.address} ${user?.city}`}</span>
+                           <span
+                              onClick={handleChangeAddress}
+                              style={{ color: "blue", cursor: "pointer" }}
+                           >
+                              Thay doi
+                           </span>
+                        </div>
+                     </div>
                      <div className={cx("wrapper-info")}>
                         <div
                            style={{
