@@ -11,13 +11,20 @@ const API = import.meta.env.VITE_API_URL_BACKEND;
 // };
 
 export const createOrder = async (data, access_token) => {
-   // --- DEBUG CODE: Thêm đoạn này để kiểm tra ---
-   // console.log("Check Update Product:");
-   // console.log("ID:", id);
-   console.log("Token:", access_token);
-   console.log("data:", data);
-   const res = await axiosJWT.post(`${API}/order/create`, data, {
-      headers: { Authorization: `Bearer ${access_token}` },
-   });
-   return res.data;
+    // --- DEBUG CODE: Thêm đoạn này để kiểm tra ---
+    // console.log("Check Update Product:");
+    // console.log("ID:", id);
+    //  console.log("Token:", access_token);
+    //  console.log("data:", data);
+    const res = await axiosJWT.post(`${API}/order/create`, data, {
+        headers: { Authorization: `Bearer ${access_token}` },
+    });
+    return res.data;
+};
+
+export const getOrderByUserId = async (id, access_token) => {
+    const res = await axiosJWT.get(`${API}/order/get-order-details/${id}`, {
+        headers: { Authorization: `Bearer ${access_token}` },
+    });
+    return res.data;
 };
