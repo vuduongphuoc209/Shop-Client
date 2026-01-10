@@ -27,8 +27,9 @@ const Profile = () => {
 
     const mutation = useMutationHooks((data) => {
         const { id, access_token, ...rests } = data;
-        UserService.updateUser(id, rests, access_token);
+        return UserService.updateUser(id, rests, access_token);
     });
+
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const { data, isPending, isSuccess, isError } = mutation;
@@ -44,24 +45,20 @@ const Profile = () => {
     }, [user]);
 
     useEffect(() => {
-        if (isSuccess) {
-            message.success();
-            handleGetDetailsUser(user?.id, user.access_token);
-            navigate("/");
-        } else if (isError) {
-            message.error();
+        if (isSuccess && data?.data) {
+            dispatch(
+                updateUser({
+                    ...data.data,
+                    access_token: user.access_token,
+                })
+            );
+            message.success("Cập nhật thành công");
         }
-    }, [isSuccess, isError]);
 
-    const handleGetDetailsUser = async (id, token) => {
-        try {
-            const res = await UserService.getDetailsUser(id, token);
-            dispatch(updateUser({ ...res?.data, access_token: token }));
-            console.log("res", res);
-        } catch (error) {
-            console.error("Failed to get user details:", error);
+        if (isError) {
+            message.error("Cập nhật thất bại");
         }
-    };
+    }, [isSuccess, isError, data]);
 
     const handleOnchangeEmail = (e) => setEmail(e.target.value);
     const handleOnchangeName = (e) => setName(e.target.value);

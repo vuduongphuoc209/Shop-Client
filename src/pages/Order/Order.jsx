@@ -20,6 +20,7 @@ import {
     selectedOrder,
 } from "../../redux/slides/orderSlide";
 import Step from "../../components/Step/Step";
+import { updateUser } from "../../redux/slides/userSlide";
 
 const cx = classNames.bind(styles);
 
@@ -128,13 +129,14 @@ const OrderPage = () => {
         setIsOpenUpdateInfo(false);
     };
 
-    const mutationUpdate = useMutationHooks(({ id, token, ...data }) =>
-        UserService.updateUser(id, data, token)
-    );
+    const mutationUpdate = useMutationHooks(({ id, token, ...data }) => {
+        return UserService.updateUser(id, data, token);
+    });
 
     const handleUpdateInfoUser = async () => {
         try {
             const values = await detailForm.validateFields();
+
             mutationUpdate.mutate(
                 {
                     id: user?.id,
@@ -142,10 +144,21 @@ const OrderPage = () => {
                     ...values,
                 },
                 {
-                    onSuccess: () => {
+                    onSuccess: (res) => {
+                        // UPDATE REDUX NGAY
+                        dispatch(
+                            updateUser({
+                                ...res.data,
+                                access_token: user.access_token,
+                            })
+                        );
+
                         setIsOpenUpdateInfo(false);
                         detailForm.resetFields();
-                        message.success("thanh cong");
+                        message.success("Cập nhật thông tin thành công");
+                    },
+                    onError: () => {
+                        message.error("Cập nhật thất bại");
                     },
                 }
             );
