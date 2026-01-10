@@ -1,65 +1,168 @@
 .wrapper {
-  padding: 10px 120px;
-  background-color: var(--color-black);
-  align-items: center;
-  gap: 16px;
-  flex-wrap: nowrap;
-
-  .wrapper-logo {
-    cursor: pointer;
-  }
-
-  .wrapper-text {
-    font-size: 18px;
-    font-weight: bold;
-    color: var(--color-white);
-    text-align: left;
-  }
-
-  .wrapper-col--account {
+    padding: 12px 120px;
+    background: linear-gradient(90deg, #0f0f0f, #1a1a1a);
     display: flex;
-    gap: 20px;
     align-items: center;
+    flex-wrap: nowrap;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+    position: sticky;
+    top: 0;
+    z-index: 100;
 
-    span {
-      font-size: 12px;
-      color: var(--color-white);
+    .wrapper-logo {
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+
+        svg {
+            height: 36px;
+            transition: transform 0.3s ease;
+        }
+
+        &:hover svg {
+            transform: scale(1.05);
+        }
     }
 
-    .wrapper-account {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--color-white);
-      cursor: pointer;
+    .wrapper-text {
+        font-size: 20px;
+        font-weight: 700;
+        color: #ffffff;
+        letter-spacing: 0.5px;
     }
 
-    .wrapper-account--icon {
-      font-size: 30px;
-      color: var(--color-white);
-      white-space: nowrap;
-      cursor: pointer;
+    .wrapper-col--account {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 28px;
+
+        span {
+            font-size: 13px;
+            color: #e5e7eb;
+        }
+
+        .wrapper-account {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 10px;
+            border-radius: 10px;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            color: var(--color-white);
+
+            &:hover {
+                background: rgba(255, 255, 255, 0.08);
+            }
+
+            img {
+                border: 2px solid #3b82f6;
+                transition: transform 0.25s ease;
+            }
+
+            &:hover img {
+                transform: scale(1.1);
+            }
+        }
+
+        .wrapper-account--icon {
+            font-size: 26px;
+            color: #ffffff;
+            transition: color 0.2s ease;
+
+            &:hover {
+                color: var(--color-blue);
+            }
+        }
     }
-  }
 }
 
+/* ========= SEARCH ========= */
+.ant-input-affix-wrapper {
+    border-radius: 12px !important;
+    padding: 8px 14px !important;
+    background-color: #111827 !important;
+    border: 1px solid #374151 !important;
+    color: #fff;
+
+    &:hover {
+        border-color: #3b82f6 !important;
+    }
+
+    input {
+        background: transparent;
+        color: #fff;
+
+        &::placeholder {
+            color: #9ca3af;
+        }
+    }
+}
+
+/* ========= POPOVER ========= */
 .wrapper-content {
-  cursor: pointer;
-  .wrapper-content-logout {
-    &:hover {
-      color: var(--color-red);
+    min-width: 180px;
+    padding: 8px 0;
+    cursor: pointer;
+
+    p {
+        margin: 0;
+        padding: 10px 16px;
+        font-size: 14px;
+        color: #1f2937;
+        transition: all 0.2s ease;
+        border-radius: 6px;
+
+        &:hover {
+            background-color: #f3f4f6;
+        }
     }
-  }
-  .wrapper-content-text {
-    &:hover {
-      color: var(--color-blue);
+
+    .wrapper-content-text:hover {
+        color: #2563eb;
     }
-  }
+
+    .wrapper-content-logout {
+        color: #dc2626;
+
+        &:hover {
+            background-color: #fee2e2;
+            color: #b91c1c;
+        }
+    }
 }
 
-.user-popover {
-  .ant-popover-content {
-    position: relative;
-    top: 13px !important;
-  }
+/* ========= CART ========= */
+.ant-badge-count {
+    background-color: #ef4444 !important;
+    box-shadow: 0 0 0 1px #000;
+    font-size: 11px;
+}
+
+.anticon-shopping-cart {
+    font-size: 26px;
+    color: #ffffff;
+    transition: color 0.2s ease;
+
+    &:hover {
+        color: #f59e0b;
+    }
+}
+
+/* ========= RESPONSIVE ========= */
+@media (max-width: 1024px) {
+    .wrapper {
+        padding: 10px 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .wrapper {
+        padding: 10px 20px;
+
+        .wrapper-text {
+            font-size: 16px;
+        }
+    }
 }

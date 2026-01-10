@@ -1,49 +1,109 @@
 .wrapper {
-    width: 1270px;
-    margin: 0 auto;
-    height: 500px;
+    max-width: 1280px;
+    margin: 40px auto;
+    padding: 0 20px;
 }
 
 .wrapper_header {
-    color: var(--color-black);
-    font-size: 18px;
-    margin: 4px 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 20px;
+    text-align: center;
 }
 
+/* ===== CARD PROFILE ===== */
 .wrapper_content-profile {
+    max-width: 640px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 28px 32px;
     display: flex;
     flex-direction: column;
-    width: 600px;
-    border: 1px solid var(--color-gray-2);
-    margin: 0 auto;
-    padding: 20px;
-    border-radius: 10px;
-    gap: 30px;
+    gap: 22px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e5e7eb;
 }
 
+/* ===== INPUT ROW ===== */
 .wrapper_input {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 16px;
 }
 
+/* ===== LABEL ===== */
 .wrapper_label {
-    color: var(--color-black);
-    font-size: 12px;
-    line-height: 30px;
+    width: 90px;
+    font-size: 13px;
     font-weight: 600;
-    width: 80px;
+    color: #374151;
 }
 
+/* ===== INPUT ===== */
 .inputW300 {
-    // width: 300px;
-    border: none;
-    border-bottom: 1px solid #ccc;
+    flex: 1;
+
+    input {
+        width: 100%;
+        padding: 8px 4px;
+        font-size: 14px;
+        border: none;
+        border-bottom: 2px solid #e5e7eb;
+        outline: none;
+        transition: all 0.25s ease;
+
+        &:focus {
+            border-bottom-color: #2563eb;
+        }
+    }
 }
 
+/* ===== UPLOAD ===== */
 .upload_file {
-    background-color: #ccc;
+    :global(.ant-upload) {
+        button {
+            background: #f3f4f6 !important;
+            color: #111827 !important;
+            border-radius: 8px !important;
+            border: 1px dashed #d1d5db !important;
+        }
+    }
+
     :global(.ant-upload-list-item-error) {
         display: none !important;
+    }
+}
+
+/* ===== AVATAR ===== */
+.wrapper_input img {
+    margin-left: 10px;
+    height: 64px;
+    width: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #3b82f6;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .wrapper_content-profile {
+        padding: 20px;
+    }
+
+    .wrapper_input {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .wrapper_label {
+        width: 100%;
+    }
+
+    button {
+        width: 100%;
     }
 }

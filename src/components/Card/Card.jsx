@@ -61,7 +61,7 @@ const CardComponent = (props) => {
                     />
                 </span>
                 <span className={cx("divider")}>|</span>
-                <span className={cx("sold-text")}>Buy {sellCount}+</span>
+                <span className={cx("sold-text")}>Buy {sellCount || 0}+</span>
             </div>
 
             <div className={cx("price-row")}>
