@@ -3,13 +3,13 @@ import { Image } from "antd";
 
 const SliderComponent = ({ arrImages }) => {
     const settings = {
-        dots: true,
+        dots: false,
         infinite: true,
-        speed: 500,
+        speed: 800,
         slidesToShow: 1,
         slidesToScroll: 1,
         autoplay: true,
-        autoplaySpeed: 1000,
+        autoplaySpeed: 2000,
         arrows: false,
     };
 
@@ -22,7 +22,7 @@ const SliderComponent = ({ arrImages }) => {
                     alt="slider"
                     preview={false}
                     width="100%"
-                    height="350px"
+                    height="450px"
                 />
             ))}
         </Slider>

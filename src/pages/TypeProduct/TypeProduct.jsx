@@ -13,123 +13,116 @@ import Loading from "@/components/Loading/Loading";
 const cx = classNames.bind(styles);
 
 const TypeProductPage = () => {
-  const searchProduct = useSelector((state) => state?.product?.search);
-  const searchDebounce = useDebounce(searchProduct, 500);
-  const { type } = useParams();
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(false);
-  const [panigate, setPanigate] = useState({
-    page: 0,
-    limit: 10,
-    total: 1,
-  });
-  // console.log("location", location);
+    const searchProduct = useSelector((state) => state?.product?.search);
+    const searchDebounce = useDebounce(searchProduct, 500);
+    const { type } = useParams();
+    const [products, setProducts] = useState([]);
+    const [loading, setLoading] = useState(false);
+    const [panigate, setPanigate] = useState({
+        page: 0,
+        limit: 10,
+        total: 1,
+    });
+    // console.log("location", location);
 
-  const fetchProductType = async (type, page, limit) => {
-    setLoading(true);
-    try {
-      const res = await ProductService.getProductType(type, page, limit);
-      if (res?.status === "SUCCESS") {
-        setProducts(res.data);
-        setPanigate((prev) => ({
-          ...prev,
-          total: res.totalPage,
-        }));
-        // console.log("res", res);
-      }
-    } catch (error) {
-      console.error(error);
-    } finally {
-      setLoading(false);
-    }
-  };
-  // console.log("search", searchProduct);
-  useEffect(() => {
-    if (type) {
-      fetchProductType(type, panigate.page, panigate.limit);
-    }
-  }, [type, panigate.page, panigate.limit]);
+    const fetchProductType = async (type, page, limit) => {
+        setLoading(true);
+        try {
+            const res = await ProductService.getProductType(type, page, limit);
+            if (res?.status === "SUCCESS") {
+                setProducts(res.data);
+                setPanigate((prev) => ({
+                    ...prev,
+                    total: res.totalPage,
+                }));
+                // console.log("res", res);
+            }
+        } catch (error) {
+            console.error(error);
+        } finally {
+            setLoading(false);
+        }
+    };
+    // console.log("search", searchProduct);
+    useEffect(() => {
+        if (type) {
+            fetchProductType(type, panigate.page, panigate.limit);
+        }
+    }, [type, panigate.page, panigate.limit]);
 
-  // console.log("loading", loading);
-  const onChange = (current, pageSize) => {
-    console.log({ current, pageSize });
-    setPanigate({ ...panigate, page: current - 1, limit: pageSize });
-  };
+    // console.log("loading", loading);
+    const onChange = (current, pageSize) => {
+        console.log({ current, pageSize });
+        setPanigate({ ...panigate, page: current - 1, limit: pageSize });
+    };
 
-  return (
-    <Loading isLoading={loading}>
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          padding: "0 120px",
-          background: "#efefef",
-        }}
-      >
-        <div style={{ margin: "0 auto" }}>
-          <Row
-            style={{
-              flexWrap: "nowrap",
-              paddingTop: "10px",
-            }}
-          >
-            {/* Navbar bên trái */}
-            <Col span={4} className={cx("col-navbar")}>
-              <NavbarComponent />
-            </Col>
+    return (
+        <Loading isLoading={loading}>
+            <div className={cx("container")}>
+                <div style={{ margin: "0 auto" }}>
+                    <Row
+                        gutter={[24, 24]}
+                        style={{
+                            paddingTop: "10px",
+                        }}
+                    >
+                        {/* Navbar bên trái */}
+                        <Col span={4} className={cx("col-navbar")}>
+                            <NavbarComponent />
+                        </Col>
 
-            {/* Vùng sản phẩm và phân trang */}
-            <Col span={20} className={cx("product")}>
-              {/* Vùng hiển thị các Card */}
-              <div className={cx("card-container")}>
-                {/* Danh sách sản phẩm */}
-                {products
-                  ?.filter((pro) => {
-                    if (!searchDebounce) return true;
-                    return pro?.name
-                      ?.toLowerCase()
-                      ?.includes(searchDebounce.toLowerCase());
-                  })
-                  ?.map((product) => {
-                    return (
-                      <CardComponent
-                        key={product._id}
-                        countInStock={product.countInStock}
-                        description={product.description}
-                        image={product.image}
-                        name={product.name}
-                        price={product.price}
-                        rating={product.rating}
-                        type={product.type}
-                        discount={product.discount}
-                        sellCount={product.sellCount}
-                        id={product._id}
-                      />
-                    );
-                  })}
-              </div>
+                        {/* Vùng sản phẩm và phân trang */}
+                        <Col span={20} className={cx("product")}>
+                            {/* Vùng hiển thị các Card */}
+                            <div className={cx("card-container")}>
+                                {/* Danh sách sản phẩm */}
+                                {products
+                                    ?.filter((pro) => {
+                                        if (!searchDebounce) return true;
+                                        return pro?.name
+                                            ?.toLowerCase()
+                                            ?.includes(
+                                                searchDebounce.toLowerCase()
+                                            );
+                                    })
+                                    ?.map((product) => {
+                                        return (
+                                            <CardComponent
+                                                key={product._id}
+                                                countInStock={
+                                                    product.countInStock
+                                                }
+                                                description={
+                                                    product.description
+                                                }
+                                                image={product.image}
+                                                name={product.name}
+                                                price={product.price}
+                                                rating={product.rating}
+                                                type={product.type}
+                                                discount={product.discount}
+                                                sellCount={product.sellCount}
+                                                id={product._id}
+                                            />
+                                        );
+                                    })}
+                            </div>
 
-              {/* Pagination nằm giữa dưới cùng */}
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "center",
-                  marginTop: "20px",
-                }}
-              >
-                <Pagination
-                  current={panigate.page + 1}
-                  total={panigate?.total}
-                  showSizeChanger={false}
-                  onChange={onChange}
-                />
-              </div>
-            </Col>
-          </Row>
-        </div>
-      </div>
-    </Loading>
-  );
+                            {/* Pagination nằm giữa dưới cùng */}
+                            <div className={cx("pagination")}>
+                                <Pagination
+                                    current={panigate.page + 1}
+                                    total={panigate?.total}
+                                    showSizeChanger={false}
+                                    onChange={onChange}
+                                />
+                            </div>
+                        </Col>
+                    </Row>
+                </div>
+            </div>
+        </Loading>
+    );
 };
 
 export default TypeProductPage;

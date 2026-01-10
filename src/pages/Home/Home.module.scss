@@ -1,53 +1,178 @@
+/* ================= TYPE PRODUCT ================= */
 .type-product {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  padding: 1% 0;
-  justify-content: flex-start;
-  border-bottom: 1px solid transparent;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 16px 0;
+    margin-bottom: 20px;
+
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
 }
 
-.slider {
-  padding: 0 120px;
-  min-height: 100vh;
-
-  .card {
-    margin-top: 20px;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 20px;
-  }
-
-  .button {
-    width: 240px;
-    height: 38px;
-    border-radius: 4px;
-    border: 1px solid var(--color-black);
-    color: var(--color-third);
+/* Mỗi TypeProduct (nên có class bên trong component) */
+.type-product > * {
+    padding: 8px 18px;
+    border-radius: 999px;
+    background-color: #f5f5f5;
     font-weight: 500;
-    margin-top: 20px;
+    color: #333;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.25s ease;
 
     &:hover {
-      background-color: var(--color-black);
-      border: 1px solid;
-      color: var(--color-white);
-      cursor: pointer;
+        background-color: #000;
+        color: #fff;
+        transform: translateY(-2px);
+    }
+}
+
+/* ================= SLIDER ================= */
+.slider {
+    padding: 32px 120px 20px;
+    background: linear-gradient(180deg, #f5f5f7 0%, #ffffff 60%);
+}
+
+/* Wrapper carousel */
+.slider :global(.ant-carousel),
+.slider :global(.slick-slider) {
+    border-radius: 28px;
+    overflow: hidden;
+}
+
+/* Image slider */
+.slider :global(img) {
+    width: 100%;
+    height: 460px;
+    object-fit: cover;
+    border-radius: 28px;
+}
+
+/* Dot pagination kiểu Apple */
+.slider :global(.slick-dots) {
+    bottom: 18px;
+}
+
+.slider :global(.slick-dots li button) {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.slider :global(.slick-dots li.slick-active button) {
+    width: 22px;
+    border-radius: 999px;
+    background: #ffffff;
+}
+
+/* Mượt hơn khi chuyển slide */
+.slider :global(.slick-slide) {
+    transition: opacity 0.5s ease;
+}
+
+/* ================= CARD GRID ================= */
+.card {
+    margin-top: 32px;
+
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px;
+}
+
+/* Card hover effect */
+.card > * {
+    transition: all 0.25s ease;
+
+    &:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+    }
+}
+
+/* ================= LOAD MORE BUTTON ================= */
+.button {
+    width: 260px;
+    height: 42px;
+    margin-top: 32px;
+
+    border-radius: 999px;
+    border: 1px solid #000;
+
+    background-color: transparent;
+    color: #000;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+
+    transition: all 0.25s ease;
+
+    &:hover {
+        background-color: #000;
+        color: #fff;
     }
 
     &:disabled {
-      cursor: not-allowed;
+        opacity: 0.5;
+        cursor: not-allowed;
 
-      &:hover {
-        background-color: transparent;
-        border: 1px solid var(--color-black);
-        color: var(--color-third);
-      }
+        &:hover {
+            background-color: transparent;
+            color: #000;
+        }
     }
-  }
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1400px) {
+    .card {
+        grid-template-columns: repeat(4, 1fr);
+    }
 }
 
 @media (max-width: 1200px) {
-  .slider .card {
-    grid-template-columns: repeat(4, 1fr);
-  }
+    .slider {
+        padding: 24px 40px 16px;
+    }
+
+    .slider :global(img) {
+        height: 360px;
+    }
+
+    .card {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .slider {
+        padding: 16px;
+    }
+
+    .slider :global(img) {
+        height: 260px;
+        border-radius: 20px;
+    }
+
+    .card {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .card {
+        grid-template-columns: repeat(1, 1fr);
+    }
 }
