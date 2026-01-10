@@ -6,58 +6,58 @@ import AdminUser from "../../components/AdminUser/AdminUser";
 import AdminProduct from "../../components/AdminProduct/AdminProduct";
 
 function AdminPage() {
-  const [keySelected, setKeySelected] = useState("");
+    const [keySelected, setKeySelected] = useState("");
 
-  const renderPage = (key) => {
-    switch (key) {
-      case "user":
-        return <AdminUser />;
-      case "product":
-        return <AdminProduct />;
-      default:
-        return null;
-    }
-  };
+    const renderPage = (key) => {
+        switch (key) {
+            case "user":
+                return <AdminUser />;
+            case "product":
+                return <AdminProduct />;
+            default:
+                return null;
+        }
+    };
 
-  const onClick = ({ key }) => {
-    setKeySelected(key);
-  };
+    const onClick = ({ key }) => {
+        setKeySelected(key);
+    };
 
-  const items = [
-    {
-      key: "user",
-      label: "User",
-      icon: <UserOutlined />,
-    },
-    {
-      key: "product",
-      label: "Product",
-      icon: <ProductOutlined />,
-    },
-  ];
-  // console.log("keySelected", keySelected);
-  return (
-    <>
-      <Header isHiddenCart isHiddenSearch />
-      <div style={{ display: "flex" }}>
-        <Menu
-          onClick={onClick}
-          style={{
-            width: "256px",
-            boxShadow: "1px 1px 2px #ccc",
-            borderBottom: "1px solid #ccc",
-            height: "100vh",
-          }}
-          selectedKeys={[keySelected]}
-          mode="inline"
-          items={items}
-        />
-        <div style={{ flex: 1, padding: "15px" }}>
-          {renderPage(keySelected)}
-        </div>
-      </div>
-    </>
-  );
+    const items = [
+        {
+            key: "user",
+            label: "User",
+            icon: <UserOutlined />,
+        },
+        {
+            key: "product",
+            label: "Product",
+            icon: <ProductOutlined />,
+        },
+    ];
+    // console.log("keySelected", keySelected);
+    return (
+        <>
+            <Header isHiddenCart isHiddenSearch />
+            <div style={{ display: "flex" }}>
+                <Menu
+                    onClick={onClick}
+                    style={{
+                        width: "180px",
+                        boxShadow: "1px 1px 2px #ccc",
+                        borderBottom: "1px solid #ccc",
+                        height: "100vh",
+                    }}
+                    selectedKeys={[keySelected]}
+                    mode="inline"
+                    items={items}
+                />
+                <div style={{ flex: 1, padding: "15px" }}>
+                    {renderPage(keySelected)}
+                </div>
+            </div>
+        </>
+    );
 }
 
 export default AdminPage;
