@@ -11,6 +11,7 @@ import { useState } from "react";
 import ModalComponent from "../../components/Modal";
 import { useMutationHooks } from "../../hooks/userMutationHook";
 import * as message from "../../components/Message/Message";
+import { orderConstant } from "../../constant";
 
 const cx = classNames.bind(styles);
 
@@ -116,6 +117,25 @@ const MyOrderPage = () => {
                         Thanh toán:
                       </span>
                       {`${order.isPaid ? "Đã thanh toán" : "Chưa thanh toán"}`}
+                    </div>
+                    <div>
+                      <span
+                        style={{
+                          color: "rgb(255, 66, 78)",
+                        }}
+                      >
+                        Phương thức giao hàng:{" "}
+                      </span>
+                      <span
+                        style={{
+                          color: "#ea8500",
+                          fontWeight: "bold",
+                        }}
+                      >
+                        {orderConstant.delivery[order.deliveryMethod] ||
+                          order.deliveryMethod ||
+                          "FAST"}
+                      </span>
                     </div>
                   </div>
                   {order?.orderItems?.map((orderItem, index) => (

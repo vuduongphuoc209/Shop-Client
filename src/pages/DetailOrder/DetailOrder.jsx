@@ -138,6 +138,26 @@ const DetailOrderPage = () => {
                 </div>
               </div>
 
+              {/* Phương thức giao hàng */}
+              <div className={cx("wrapper-info")}>
+                <span className={cx("label")}>Phương thức giao hàng</span>
+                <div className={cx("wrapper-radio")}>
+                  <div>
+                    <span
+                      style={{
+                        color: "#ea8500",
+                        fontWeight: "bold",
+                      }}
+                    >
+                      {orderConstant.delivery[order.deliveryMethod] ||
+                        order.deliveryMethod ||
+                        "FAST"}
+                    </span>{" "}
+                    Giao hàng tiết kiệm
+                  </div>
+                </div>
+              </div>
+
               {/* Phương thức thanh toán */}
               <div className={cx("wrapper-info")}>
                 <span className={cx("label")}>Phương thức thanh toán</span>
