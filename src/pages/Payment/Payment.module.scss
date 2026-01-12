@@ -1,68 +1,68 @@
 .wrapper-left {
-   .label {
-      font-size: 12px;
-      color: #000;
-      font-weight: bold;
-   }
+  .label {
+    font-size: 12px;
+    color: #000;
+    font-weight: bold;
+  }
 
-   .wrapper-radio {
-      margin-top: 6px;
-      background: rgb(240, 248, 255);
-      border: 1px solid rgb(194, 225, 255);
-      width: 500px;
-      border-radius: 4px;
-      height: 100px;
-      padding: 16px;
-      font-weight: normal;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      justify-content: center;
-   }
+  .wrapper-radio {
+    margin-top: 6px;
+    background: rgb(240, 248, 255);
+    border: 1px solid rgb(194, 225, 255);
+    width: 500px;
+    border-radius: 4px;
+    height: 100%;
+    padding: 16px;
+    font-weight: normal;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    justify-content: center;
+  }
 }
 
 .wrapper-right {
-   width: 320px;
-   margin-left: 20px;
-   display: flex;
-   flex-direction: column;
-   gap: 10px;
-   align-items: center;
+  width: 320px;
+  margin-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
 
-   .wrapper-info {
-      padding: 17px 20px;
-      border-bottom: 1px solid var(--color-gray-1);
-      background: var(--color-white);
-      border-top-right-radius: 6px;
-      border-top-left-radius: 6px;
-      width: 100%;
-   }
+  .wrapper-info {
+    padding: 17px 20px;
+    border-bottom: 1px solid var(--color-gray-1);
+    background: var(--color-white);
+    border-top-right-radius: 6px;
+    border-top-left-radius: 6px;
+    width: 100%;
+  }
 
-   .wrapper-total {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      padding: 17px 20px;
-      background: var(--color-white);
-      border-bottom-right-radius: 6px;
-      border-bottom-left-radius: 6px;
-   }
+  .wrapper-total {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 17px 20px;
+    background: var(--color-white);
+    border-bottom-right-radius: 6px;
+    border-bottom-left-radius: 6px;
+  }
 }
 
 .input {
-   width: 50px;
-   border: none;
-   :global(.ant-input-number-handler-wrap) {
-      opacity: 1;
-      display: none !important;
-   }
+  width: 50px;
+  border: none;
+  :global(.ant-input-number-handler-wrap) {
+    opacity: 1;
+    display: none !important;
+  }
 }
 
 .button-buy {
-   background: var(--color-red);
-   color: var(--color-white);
-   width: 100%;
-   border: "none";
-   border-radius: "4px";
-   padding: 20px;
+  background: var(--color-red);
+  color: var(--color-white);
+  width: 100%;
+  border: "none";
+  border-radius: "4px";
+  padding: 20px;
 }
