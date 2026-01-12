@@ -519,10 +519,6 @@ const PaymentPage = () => {
                                                 .capture()
                                                 .then(async (details) => {
                                                     try {
-                                                        console.log(
-                                                            "PayPal details:",
-                                                            details
-                                                        );
                                                         const payload = {
                                                             orderItems:
                                                                 order?.orderItemsSelected,
@@ -547,25 +543,14 @@ const PaymentPage = () => {
                                                                 details,
                                                         };
 
-                                                        console.log(
-                                                            "Payload to server:",
-                                                            payload
-                                                        );
                                                         const res =
                                                             await PaymentService.createPayPalOrder(
                                                                 payload,
                                                                 user?.access_token
                                                             );
 
-                                                        console.log(
-                                                            "Server response:",
-                                                            res
-                                                        );
                                                         if (
-                                                            res?.status ===
-                                                                "OK" ||
-                                                            res?.status ===
-                                                                "SUCCESS"
+                                                            res?.status === "OK"
                                                         ) {
                                                             const arrayOrdered =
                                                                 order?.orderItemsSelected?.map(
