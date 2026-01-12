@@ -1,4 +1,4 @@
-export const orderContant = {
+export const orderConstant = {
    delivery: {
       fast: "FAST",
       gojek: "GO_JEK",

@@ -3,7 +3,7 @@ import { StarFilled } from "@ant-design/icons";
 import classNames from "classnames/bind";
 import styles from "./Card.module.scss";
 import { useNavigate } from "react-router-dom";
-import { converPrice } from "../../utils";
+import { convertPrice } from "../../utils";
 
 const cx = classNames.bind(styles);
 
@@ -66,7 +66,7 @@ const CardComponent = (props) => {
 
             <div className={cx("price-row")}>
                 <span className={cx("current-price")}>
-                    {converPrice(price)}
+                    {convertPrice(price)}
                 </span>
                 <span className={cx("discount")}>
                     -{Number(discount) || 0} %

@@ -4,7 +4,7 @@ import { Form, Radio } from "antd";
 import classNames from "classnames/bind";
 import styles from "./Payment.module.scss";
 import ButtonComponent from "../../components/Button/Button";
-import { converPrice } from "../../utils";
+import { convertPrice } from "../../utils";
 import ModalComponent from "../../components/Modal";
 import InputComponent from "../../components/Input";
 import { useMutationHooks } from "../../hooks/userMutationHook";
@@ -323,7 +323,7 @@ const PaymentPage = () => {
                                                 fontWeight: "bold",
                                             }}
                                         >
-                                            {converPrice(priceMemo)}
+                                            {convertPrice(priceMemo)}
                                         </span>
                                     </div>
                                     <div
@@ -377,7 +377,7 @@ const PaymentPage = () => {
                                                 fontWeight: "bold",
                                             }}
                                         >
-                                            {converPrice(diliveryPriceMemo)}
+                                            {convertPrice(diliveryPriceMemo)}
                                         </span>
                                     </div>
                                 </div>
@@ -396,7 +396,7 @@ const PaymentPage = () => {
                                                 fontWeight: "bold",
                                             }}
                                         >
-                                            {converPrice(totalPriceMemo)}
+                                            {convertPrice(totalPriceMemo)}
                                         </span>
                                         <span
                                             style={{

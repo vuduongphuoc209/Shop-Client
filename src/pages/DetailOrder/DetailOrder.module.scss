@@ -1,0 +1,150 @@
+.wrapper-container {
+  min-height: 100vh;
+  width: 100%;
+  background-color: #f5f5fa;
+  padding: 20px;
+}
+
+.wrapper-content {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.wrapper-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  padding: 20px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  h3 {
+    margin: 0;
+    font-size: 24px;
+    color: #242424;
+    font-weight: 600;
+  }
+}
+
+.wrapper-info {
+  background: #fff;
+  padding: 20px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.info-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgb(235, 235, 240);
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}
+
+.label {
+  font-size: 18px;
+  color: rgb(11, 116, 229);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.value {
+  font-size: 16px;
+  color: #242424;
+}
+
+.wrapper-radio {
+  margin-top: 6px;
+  background: rgb(240, 248, 255);
+  border: 1px solid rgb(194, 225, 255);
+  width: 100%;
+  border-radius: 4px;
+  padding: 16px;
+  font-weight: normal;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+  color: #242424;
+
+  div {
+    line-height: 1.6;
+  }
+}
+
+.wrapper-list-order {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.wrapper-item-order {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  background: rgb(240, 248, 255);
+  border: 1px solid rgb(194, 225, 255);
+  border-radius: 4px;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.wrapper-total {
+  background: rgb(240, 248, 255);
+  border: 1px solid rgb(194, 225, 255);
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  font-size: 16px;
+  color: #242424;
+  border-bottom: 1px solid rgb(235, 235, 240);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.total-final {
+  font-size: 20px;
+  font-weight: 600;
+  padding-top: 16px;
+  margin-top: 8px;
+  border-top: 2px solid rgb(194, 225, 255);
+}
+
+.total-price {
+  color: rgb(255, 66, 78);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.wrapper-empty {
+  text-align: center;
+  padding: 60px 20px;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  p {
+    font-size: 18px;
+    color: #666;
+    margin: 0;
+  }
+}

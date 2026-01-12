@@ -6,7 +6,7 @@ import classNames from "classnames/bind";
 import styles from "./Order.module.scss";
 import { DeleteOutlined, MinusOutlined, PlusOutlined } from "@ant-design/icons";
 import ButtonComponent from "../../components/Button/Button";
-import { converPrice } from "../../utils";
+import { convertPrice } from "../../utils";
 import ModalComponent from "../../components/Modal";
 import InputComponent from "../../components/Input";
 import { useMutationHooks } from "../../hooks/userMutationHook";
@@ -294,7 +294,7 @@ const OrderPage = () => {
                         </div>
                         <div className={cx("wrapper-list-order")}>
                             {order?.orderItems?.map((order) => {
-                                const priceProduct = converPrice(
+                                const priceProduct = convertPrice(
                                     order?.price * order?.amount
                                 );
                                 // console.log("map", order);
@@ -352,7 +352,7 @@ const OrderPage = () => {
                                                         color: "#242424",
                                                     }}
                                                 >
-                                                    {converPrice(order?.price)}
+                                                    {convertPrice(order?.price)}
                                                 </span>
                                             </span>
                                             <div
@@ -470,7 +470,7 @@ const OrderPage = () => {
                                             fontWeight: "bold",
                                         }}
                                     >
-                                        {converPrice(priceMemo)}
+                                        {convertPrice(priceMemo)}
                                     </span>
                                 </div>
                                 <div
@@ -524,7 +524,7 @@ const OrderPage = () => {
                                             fontWeight: "bold",
                                         }}
                                     >
-                                        {converPrice(diliveryPriceMemo)}
+                                        {convertPrice(diliveryPriceMemo)}
                                     </span>
                                 </div>
                             </div>
@@ -543,7 +543,7 @@ const OrderPage = () => {
                                             fontWeight: "bold",
                                         }}
                                     >
-                                        {converPrice(totalPriceMemo)}
+                                        {convertPrice(totalPriceMemo)}
                                     </span>
                                     <span
                                         style={{
