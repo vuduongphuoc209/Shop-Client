@@ -40,6 +40,26 @@ const PaymentPage = () => {
     });
 
     const [detailForm] = Form.useForm();
+
+    // Load PayPal config when component mounts
+    useEffect(() => {
+        const loadPayPalConfig = async () => {
+            try {
+                const config = await PaymentService.getConfig();
+                // If config is loaded successfully, SDK is ready
+                if (config?.status === "OK") {
+                    setSdkReady(true);
+                }
+            } catch (error) {
+                console.warn("Failed to load PayPal config:", error);
+                // Fallback to ready state even if fetch fails
+                setSdkReady(true);
+            }
+        };
+
+        loadPayPalConfig();
+    }, []);
+
     //  Handle
 
     const handleChangeDetails = (e) => {

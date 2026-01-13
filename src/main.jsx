@@ -12,20 +12,46 @@ import "slick-carousel/slick/slick-theme.css";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { PayPalScriptProvider } from "@paypal/react-paypal-js";
+import PaymentService from "./services/PaymentService";
+import { useState, useEffect } from "react";
+
 // Create a client
 const queryClient = new QueryClient();
 
+// Component to handle PayPal config loading
+const RootApp = () => {
+    const [clientId, setClientId] = useState("test");
+
+    useEffect(() => {
+        const loadPayPalConfig = async () => {
+            try {
+                const config = await PaymentService.getConfig();
+                setClientId(config?.data || "test");
+            } catch (error) {
+                console.error("Failed to load PayPal config:", error);
+                setClientId("test");
+            }
+        };
+
+        loadPayPalConfig();
+    }, []);
+
+    return (
+        <QueryClientProvider client={queryClient}>
+            <Provider store={store}>
+                <PersistGate loading={null} persistor={persistor}>
+                    <PayPalScriptProvider options={{ "client-id": clientId }}>
+                        <App />
+                    </PayPalScriptProvider>
+                </PersistGate>
+            </Provider>
+            <ReactQueryDevtools initialIsOpen={false} />
+        </QueryClientProvider>
+    );
+};
+
 createRoot(document.getElementById("root")).render(
-  // <StrictMode>
-  <QueryClientProvider client={queryClient}>
-    <Provider store={store}>
-      <PersistGate loading={null} persistor={persistor}>
-        <PayPalScriptProvider options={{ "client-id": "test" }}>
-          <App />
-        </PayPalScriptProvider>
-      </PersistGate>
-    </Provider>
-    <ReactQueryDevtools initialIsOpen={false} />
-  </QueryClientProvider>
-  // </StrictMode>
+    // <StrictMode>
+    <RootApp />
+    // </StrictMode>
 );

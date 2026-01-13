@@ -1,5 +1,4 @@
 import { axiosJWT } from "./UserService";
-const API = import.meta.env.VITE_API_URL_BACKEND;
 
 const getConfig = async () => {
     try {
