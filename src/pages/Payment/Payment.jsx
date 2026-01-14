@@ -41,25 +41,6 @@ const PaymentPage = () => {
 
     const [detailForm] = Form.useForm();
 
-    // Load PayPal config when component mounts
-    useEffect(() => {
-        const loadPayPalConfig = async () => {
-            try {
-                const config = await PaymentService.getConfig();
-                // If config is loaded successfully, SDK is ready
-                if (config?.status === "OK") {
-                    setSdkReady(true);
-                }
-            } catch (error) {
-                console.warn("Failed to load PayPal config:", error);
-                // Fallback to ready state even if fetch fails
-                setSdkReady(true);
-            }
-        };
-
-        loadPayPalConfig();
-    }, []);
-
     //  Handle
 
     const handleChangeDetails = (e) => {
@@ -184,23 +165,14 @@ const PaymentPage = () => {
         setPayment(e.target.value);
     };
 
-    const addPaypalScript = async () => {
-        const res = await PaymentService.getConfig();
-        const clientId = res?.data;
-        const script = document.createElement("script");
-        script.type = "text/javascript";
-        script.src = `https://www.paypal.com/sdk/js?client-id=${clientId}`;
-        script.async = true;
-        script.onload = () => setSdkReady(true);
-        document.body.appendChild(script);
-    };
-
+    // PayPal SDK is now loaded via PayPalScriptProvider wrapper in App.jsx
+    // No need to manually load it here
     useEffect(() => {
-        if (!window.paypal) {
-            addPaypalScript();
-        } else {
+        // Give SDK time to initialize
+        const timer = setTimeout(() => {
             setSdkReady(true);
-        }
+        }, 500);
+        return () => clearTimeout(timer);
     }, []);
 
     // Hook
@@ -528,7 +500,10 @@ const PaymentPage = () => {
                                                 purchase_units: [
                                                     {
                                                         amount: {
-                                                            value: totalPriceMemo,
+                                                            value: (
+                                                                totalPriceMemo /
+                                                                1000
+                                                            ).toFixed(2),
                                                         },
                                                     },
                                                 ],
@@ -618,8 +593,22 @@ const PaymentPage = () => {
                                                             "PayPal onApprove error",
                                                             err
                                                         );
+                                                        message.error(
+                                                            "Lỗi xử lý thanh toán"
+                                                        );
                                                     }
                                                 });
+                                        }}
+                                        onError={(err) => {
+                                            console.error("PayPal error:", err);
+                                            message.error(
+                                                "Lỗi thanh toán PayPal. Vui lòng thử lại"
+                                            );
+                                        }}
+                                        onCancel={() => {
+                                            message.warning(
+                                                "Bạn đã hủy thanh toán"
+                                            );
                                         }}
                                     />
                                 </div>

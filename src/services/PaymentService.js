@@ -1,6 +1,14 @@
 import { axiosJWT } from "./UserService";
 
 const getConfig = async () => {
+    console.log(
+        "VITE_PAYPAL_CLIENT_ID:",
+        import.meta.env.VITE_PAYPAL_CLIENT_ID
+    );
+    console.log(
+        "VITE_API_PAYPAL_CLIENT_ID:",
+        import.meta.env.VITE_API_PAYPAL_CLIENT_ID
+    );
     try {
         const res = await axiosJWT.get(`/payment/config`);
         return res.data; // { status: 'OK', data: CLIENT_ID }
@@ -10,6 +18,7 @@ const getConfig = async () => {
             "Payment config fetch failed, using client fallback",
             err?.message
         );
+
         return {
             status: "OK",
             data:
