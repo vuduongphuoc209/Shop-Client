@@ -14,6 +14,7 @@ import classNames from "classnames/bind";
 import { addOrderProduct } from "../../redux/slides/orderSlide";
 import { convertPrice } from "../../utils";
 import * as message from "../../components/Message/Message";
+import LikeButton from "../LikeButton/LikeButton";
 
 const cx = classNames.bind(styles);
 
@@ -27,12 +28,7 @@ function ProductDetailsComponent({ isProduct }) {
     // console.log("User in ProductDetailsComponent:", user);
 
     const onChange = (value) => {
-        const stock = productDetails?.data?.countInStock || 0;
-        if (value <= stock) {
-            setNumProduct(Number(value));
-        } else {
-            setNumProduct(stock);
-        }
+        setNumProduct(Number(value));
     };
 
     const fetchGetDetailsProduct = async ({ queryKey }) => {
@@ -46,13 +42,11 @@ function ProductDetailsComponent({ isProduct }) {
         queryFn: fetchGetDetailsProduct,
         enabled: !!isProduct,
     });
-    console.log("Product Details:", productDetails);
+    // console.log("Product Details:", productDetails);
 
     const handChangeCount = (type) => {
         if (type === "increase") {
-            if (numProduct < (productDetails?.data?.countInStock || 0)) {
-                setNumProduct(numProduct + 1);
-            }
+            setNumProduct(numProduct + 1);
         } else {
             if (numProduct > 1) {
                 setNumProduct(numProduct - 1);
@@ -87,15 +81,15 @@ function ProductDetailsComponent({ isProduct }) {
 
     const isOutOfStock = useMemo(() => {
         const stock = productDetails?.data?.countInStock || 0;
-        const outOfStock = numProduct >= stock || stock === 0;
-        console.log(
-            "numProduct:",
-            numProduct,
-            "stock:",
-            stock,
-            "isOutOfStock:",
-            outOfStock
-        );
+        const outOfStock = numProduct > stock || stock === 0;
+        // console.log(
+        //     "numProduct:",
+        //     numProduct,
+        //     "stock:",
+        //     stock,
+        //     "isOutOfStock:",
+        //     outOfStock
+        // );
         return outOfStock;
     }, [numProduct, productDetails?.data?.countInStock]);
     return (
@@ -192,6 +186,12 @@ function ProductDetailsComponent({ isProduct }) {
                                 Đổi địa chỉ
                             </span>
                         </div>
+                        {/* Plugins */}
+                        <LikeButton
+                            dataHref={
+                                "https://developers.facebook.com/docs/plugins/"
+                            }
+                        />
                         <div className={cx("quantity-product")}>
                             <div className={cx("quantity-label")}>
                                 Số lượng:
@@ -209,9 +209,6 @@ function ProductDetailsComponent({ isProduct }) {
                                 </button>
                                 <InputNumber
                                     min={1}
-                                    max={
-                                        productDetails?.data?.countInStock || 1
-                                    }
                                     defaultValue={1}
                                     onChange={onChange}
                                     value={numProduct}
