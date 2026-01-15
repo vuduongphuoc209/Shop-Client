@@ -1,96 +1,197 @@
 .wrapper-left {
-   width: 910px;
+    width: 910px;
 
-   .wrapper-step {
-      background: var(--color-white);
-      padding: 9px 16px;
-      border-radius: 4px;
-      align-items: center;
-      margin: 10px 0;
-   }
+    .wrapper-step {
+        background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+        padding: 16px 20px;
+        border-radius: 12px;
+        align-items: center;
+        margin: 16px 0;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
 
-   .wrapper-header {
-      background: var(--color-white);
-      padding: 9px 16px;
-      border-radius: 4px;
-      display: flex;
-      align-items: center;
-      span {
-         color: var(--color-black);
-         font-weight: 400;
-         font-size: 13px;
-      }
-   }
+        &:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+    }
 
-   .wrapper-list-order {
-   }
+    .wrapper-header {
+        background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+        padding: 14px 20px;
+        border-radius: 12px 12px 0 0;
+        display: flex;
+        align-items: center;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 
-   .wrapper-item-order {
-      display: flex;
-      align-items: center;
-      padding: 9px 16px;
-      background: var(--color-white);
-      margin-top: 12px;
-   }
+        span {
+            color: var(--color-black);
+            font-weight: 500;
+            font-size: 14px;
+        }
+    }
 
-   .wrapper-count-order {
-      display: flex;
-      align-items: center;
-      width: 84px;
-      border: 1px solid var(--color-gray-2);
-      border-radius: 4px;
-   }
+    .wrapper-list-order {
+        border-radius: 0 0 12px 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
 
-   .btn-change-count {
-      border: none;
-      background: transparent;
-      cursor: pointer;
-      padding: 0 4px;
-   }
+    .wrapper-item-order {
+        display: flex;
+        align-items: center;
+        padding: 14px 20px;
+        background: #ffffff;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        transition: all 0.3s ease;
+
+        &:hover {
+            background-color: #f8f9ff;
+            padding-left: 22px;
+        }
+
+        &:last-child {
+            border-bottom: none;
+            border-radius: 0 0 12px 12px;
+        }
+    }
+
+    .wrapper-count-order {
+        display: flex;
+        align-items: center;
+        width: 90px;
+        border: 1.5px solid var(--color-gray-2);
+        border-radius: 8px;
+        background: #f5f5f5;
+        transition: all 0.3s ease;
+
+        &:hover {
+            border-color: var(--color-red);
+            background: #fff5f5;
+        }
+    }
+
+    .btn-change-count {
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        padding: 4px 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+        font-size: 12px;
+
+        &:hover {
+            color: var(--color-red);
+            transform: scale(1.15);
+        }
+
+        &:active {
+            transform: scale(0.95);
+        }
+    }
 }
 
 .wrapper-right {
-   width: 320px;
-   margin-left: 20px;
-   display: flex;
-   flex-direction: column;
-   gap: 10px;
-   align-items: center;
+    width: 320px;
+    margin-left: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    align-items: center;
 
-   .wrapper-info {
-      padding: 17px 20px;
-      border-bottom: 1px solid var(--color-gray-1);
-      background: var(--color-white);
-      border-top-right-radius: 6px;
-      border-top-left-radius: 6px;
-      width: 100%;
-   }
+    .wrapper-info {
+        padding: 16px 20px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        background: var(--color-white);
+        width: 100%;
+        font-size: 14px;
+        transition: all 0.3s ease;
 
-   .wrapper-total {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      padding: 17px 20px;
-      background: var(--color-white);
-      border-bottom-right-radius: 6px;
-      border-bottom-left-radius: 6px;
-   }
+        &:first-child {
+            border-top-right-radius: 12px;
+            border-top-left-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        > div {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+
+        span:first-child {
+            color: #666;
+            font-weight: 500;
+        }
+
+        span:nth-child(2) {
+            color: var(--color-black);
+            font-weight: 600;
+            font-size: 14px;
+        }
+    }
+
+    .wrapper-total {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        padding: 16px 20px;
+        background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+        border-bottom-right-radius: 12px;
+        border-bottom-left-radius: 12px;
+        width: 100%;
+        border-top: 1px solid rgba(0, 0, 0, 0.06);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+        > span:first-child {
+            color: #666;
+            font-weight: 500;
+            font-size: 14px;
+        }
+    }
 }
 
 .input {
-   width: 50px;
-   border: none;
-   :global(.ant-input-number-handler-wrap) {
-      opacity: 1;
-      display: none !important;
-   }
+    width: 50px;
+    border: none;
+    text-align: center;
+    font-weight: 600;
+
+    :global(.ant-input-number-handler-wrap) {
+        opacity: 1;
+        display: none !important;
+    }
 }
 
 .button-buy {
-   background: var(--color-red);
-   color: var(--color-white);
-   width: 100%;
-   border: "none";
-   border-radius: "4px";
-   padding: 20px;
+    background: linear-gradient(135deg, var(--color-red) 0%, #e63946 100%);
+    color: var(--color-white);
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    padding: 16px 20px;
+    font-weight: 600;
+    font-size: 16px;
+    margin-top: 12px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(255, 66, 78, 0.3);
+    cursor: pointer;
+
+    &:hover {
+        background: linear-gradient(135deg, #e63946 0%, #d62828 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(255, 66, 78, 0.4);
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
 }

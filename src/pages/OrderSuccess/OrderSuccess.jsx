@@ -15,176 +15,130 @@ const OrderSuccess = () => {
     console.log(location);
 
     return (
-        <div
-            style={{
-                background: "#f5f5fa",
-                width: "100%",
-                height: "100%",
-            }}
-        >
+        <div className={cx("success-container")}>
             <Loading isLoading={false}>
-                <div
-                    style={{
-                        height: "100%",
-                        width: "100%",
-                        margin: "0 auto",
-                    }}
-                >
-                    <h3>Đơn dặt hàng thành công</h3>
-                    <div
-                        style={{
-                            display: "flex",
-                            justifyContent: "center",
-                        }}
-                    >
-                        <div className={cx("wrapper-left")}>
-                            <div className={cx("wrapper-info")}>
+                <div className={cx("success-header")}>
+                    <div className={cx("success-icon")}>✓</div>
+                    <h2>Đơn hàng được đặt thành công!</h2>
+                    <p>
+                        Cảm ơn bạn đã mua hàng. Vui lòng kiểm tra email xác nhận
+                        của bạn.
+                    </p>
+                </div>
+
+                <div className={cx("wrapper-left")}>
+                    {/* Phương thức giao hàng */}
+                    <div className={cx("wrapper-info")}>
+                        <div>
+                            <span className={cx("label")}>
+                                📦 Phương thức giao hàng
+                            </span>
+                            <div className={cx("wrapper-radio")}>
                                 <div>
-                                    <span className={cx("label")}>
-                                        Phương thức giao hàng
-                                    </span>
-                                    <div
-                                        className={cx("wrapper-radio")}
-                                        // onChange={handleDilivery}
-                                        // value={delivery}
-                                    >
-                                        <div value="fast">
-                                            <span
-                                                style={{
-                                                    color: "#ea8500",
-                                                    fontWeight: "bold",
-                                                }}
-                                            >
-                                                {
-                                                    orderConstant.delivery[
-                                                        state?.delivery
-                                                    ]
-                                                }
-                                            </span>{" "}
-                                            Giao hàng tiết kiệm
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div className={cx("wrapper-info")}>
-                                <div>
-                                    <span className={cx("label")}>
-                                        Phương thức thanh toán
-                                    </span>
-                                    <div
-                                        className={cx("wrapper-radio")}
-                                        // onChange={handlePayment}
-                                        // value={payment}
-                                    >
-                                        <div value="later_money">
-                                            {
-                                                orderConstant.payment[
-                                                    state?.payment
-                                                ]
-                                            }
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div className={cx("wrapper-info")}>
-                                <div className={cx("wrapper-list-order")}>
-                                    {orders?.map((order) => {
-                                        const priceProduct = convertPrice(
-                                            order?.price * order?.amount
-                                        );
-                                        return (
-                                            <div
-                                                key={order.product}
-                                                className={cx(
-                                                    "wrapper-item-order"
-                                                )}
-                                            >
-                                                <div
-                                                    style={{
-                                                        display: "flex",
-                                                        alignItems: "center",
-                                                        gap: 18,
-                                                    }}
-                                                >
-                                                    <img
-                                                        src={order?.image}
-                                                        style={{
-                                                            width: "77px",
-                                                            height: "79px",
-                                                            objectFit: "cover",
-                                                        }}
-                                                    />
-                                                    {/* Ten san pham */}
-                                                    <div
-                                                        style={{
-                                                            width: 260,
-                                                            overflow: "hidden",
-                                                            textOverflow:
-                                                                "ellipsis",
-                                                            whiteSpace:
-                                                                "nowrap",
-                                                        }}
-                                                    >
-                                                        {order?.name}
-                                                    </div>
-                                                </div>
-                                                <div
-                                                    style={{
-                                                        flex: 1,
-                                                        display: "flex",
-                                                        alignItems: "center",
-                                                        justifyContent:
-                                                            "space-between",
-                                                    }}
-                                                >
-                                                    {/* Gia tien */}
-                                                    <span>
-                                                        <span
-                                                            style={{
-                                                                fontSize:
-                                                                    "13px",
-                                                                color: "#242424",
-                                                            }}
-                                                        >
-                                                            Giá tiền:
-                                                            {convertPrice(
-                                                                order?.price
-                                                            )}
-                                                        </span>
-                                                    </span>
-                                                    {/* so luong */}
-                                                    <span>
-                                                        <span
-                                                            style={{
-                                                                fontSize:
-                                                                    "13px",
-                                                                color: "#242424",
-                                                            }}
-                                                        >
-                                                            Số lượng:
-                                                            {order?.amount}
-                                                        </span>
-                                                    </span>
-                                                </div>
-                                            </div>
-                                        );
-                                    })}
+                                    <span>
+                                        {
+                                            orderConstant.delivery[
+                                                state?.delivery
+                                            ]
+                                        }
+                                    </span>{" "}
+                                    Giao hàng tiêu chuẩn
                                 </div>
                             </div>
                         </div>
                     </div>
-                    {/* Tong tien */}
-                    <span>
-                        <span
-                            style={{
-                                fontSize: "20px",
-                                color: "#ed1616",
-                            }}
-                        >
-                            Tong tien:
+
+                    {/* Phương thức thanh toán */}
+                    <div className={cx("wrapper-info")}>
+                        <div>
+                            <span className={cx("label")}>
+                                💳 Phương thức thanh toán
+                            </span>
+                            <div className={cx("wrapper-radio")}>
+                                <div>
+                                    {orderConstant.payment[state?.payment]}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Danh sách sản phẩm */}
+                    <div className={cx("wrapper-info")}>
+                        <span className={cx("label")}>
+                            🛍️ Chi tiết đơn hàng ({orders?.length || 0} sản
+                            phẩm)
+                        </span>
+                        <div className={cx("wrapper-list-order")}>
+                            {orders?.map((order) => {
+                                const priceProduct = convertPrice(
+                                    order?.price * order?.amount
+                                );
+                                return (
+                                    <div
+                                        key={order.product}
+                                        className={cx("wrapper-item-order")}
+                                    >
+                                        <div className={cx("product-info")}>
+                                            <img
+                                                src={order?.image}
+                                                alt={order?.name}
+                                            />
+                                            <div
+                                                className={cx("product-name")}
+                                                title={order?.name}
+                                            >
+                                                {order?.name}
+                                            </div>
+                                        </div>
+                                        <div className={cx("product-details")}>
+                                            <div
+                                                className={cx(
+                                                    "detail-item",
+                                                    "price"
+                                                )}
+                                            >
+                                                <span className={cx("label")}>
+                                                    Đơn giá
+                                                </span>
+                                                <span className={cx("value")}>
+                                                    {convertPrice(order?.price)}
+                                                </span>
+                                            </div>
+                                            <div className={cx("detail-item")}>
+                                                <span className={cx("label")}>
+                                                    Số lượng
+                                                </span>
+                                                <span className={cx("value")}>
+                                                    {order?.amount}
+                                                </span>
+                                            </div>
+                                            <div
+                                                className={cx(
+                                                    "detail-item",
+                                                    "price"
+                                                )}
+                                            >
+                                                <span className={cx("label")}>
+                                                    Thành tiền
+                                                </span>
+                                                <span className={cx("value")}>
+                                                    {priceProduct}
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    </div>
+
+                    {/* Tổng tiền */}
+                    <div className={cx("order-summary")}>
+                        <span className={cx("summary-label")}>Tổng cộng</span>
+                        <span className={cx("summary-total")}>
                             {convertPrice(state?.totalPriceMemo)}
                         </span>
-                    </span>
+                    </div>
                 </div>
             </Loading>
         </div>

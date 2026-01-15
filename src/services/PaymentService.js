@@ -1,42 +1,47 @@
 import { axiosJWT } from "./UserService";
 
+/**
+ * Get PayPal Client ID from backend
+ * Fallback to env in development only
+ */
 const getConfig = async () => {
-    console.log(
-        "VITE_PAYPAL_CLIENT_ID:",
-        import.meta.env.VITE_PAYPAL_CLIENT_ID
-    );
-    console.log(
-        "VITE_API_PAYPAL_CLIENT_ID:",
-        import.meta.env.VITE_API_PAYPAL_CLIENT_ID
-    );
     try {
-        const res = await axiosJWT.get(`/payment/config`);
-        return res.data; // { status: 'OK', data: CLIENT_ID }
-    } catch (err) {
-        // Nếu backend chưa chạy hoặc route lỗi, dùng fallback từ env (dev only)
+        const { data } = await axiosJWT.get("/payment/config");
+        return data; // { status: 'OK', data: CLIENT_ID }
+    } catch (error) {
         console.warn(
-            "Payment config fetch failed, using client fallback",
-            err?.message
+            "[PaymentService] Fetch config failed, using env fallback",
+            error?.message
         );
 
         return {
             status: "OK",
-            data:
-                import.meta.env.VITE_PAYPAL_CLIENT_ID ||
-                import.meta.env.VITE_API_PAYPAL_CLIENT_ID ||
-                null,
+            data: getPayPalClientIdFromEnv(),
         };
     }
 };
 
-const createPayPalOrder = async (data, access_token) => {
-    const res = await axiosJWT.post(`/payment/create-paypal`, data, {
-        headers: { Authorization: `Bearer ${access_token}` },
-    });
-    return res.data;
+/**
+ * Create PayPal order
+ * Authorization handled by axiosJWT interceptor
+ */
+const createPayPalOrder = async (payload) => {
+    const { data } = await axiosJWT.post("/payment/create-paypal", payload);
+    return data;
 };
 
-export default {
+/* ===================== */
+/* Helpers               */
+/* ===================== */
+
+const getPayPalClientIdFromEnv = () =>
+    import.meta.env.VITE_PAYPAL_CLIENT_ID ??
+    import.meta.env.VITE_API_PAYPAL_CLIENT_ID ??
+    null;
+
+export const PaymentService = {
     getConfig,
     createPayPalOrder,
 };
+
+export default PaymentService;

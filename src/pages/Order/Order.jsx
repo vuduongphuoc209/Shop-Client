@@ -229,23 +229,50 @@ const OrderPage = () => {
     return (
         <div
             style={{
-                background: "#f5f5fa",
+                background: "#f5f7fa",
                 width: "100%",
-                height: "100vh",
+                minHeight: "100vh",
+                paddingBottom: "40px",
             }}
         >
             <div
                 style={{
-                    height: "100%",
-                    width: "100%",
+                    maxWidth: "1350px",
                     margin: "0 auto",
+                    paddingTop: "20px",
                 }}
             >
-                <h3>Giỏ hàng</h3>
+                <div
+                    style={{
+                        marginBottom: "24px",
+                    }}
+                >
+                    <h2
+                        style={{
+                            fontSize: "32px",
+                            fontWeight: 700,
+                            color: "#1a1a1a",
+                            margin: 0,
+                            marginBottom: "8px",
+                        }}
+                    >
+                        🛒 Giỏ hàng của bạn
+                    </h2>
+                    <p
+                        style={{
+                            color: "#999",
+                            fontSize: "14px",
+                            margin: 0,
+                        }}
+                    >
+                        {order?.orderItems?.length || 0} sản phẩm trong giỏ
+                    </p>
+                </div>
                 <div
                     style={{
                         display: "flex",
                         justifyContent: "center",
+                        gap: "24px",
                     }}
                 >
                     <div className={cx("wrapper-left")}>
@@ -266,7 +293,11 @@ const OrderPage = () => {
                                         order?.orderItems?.length
                                     }
                                 >
-                                    <span>
+                                    <span
+                                        style={{
+                                            fontWeight: 500,
+                                        }}
+                                    >
                                         {" "}
                                         Tất cả ({order?.orderItems?.length} sản
                                         phẩm)
@@ -279,6 +310,7 @@ const OrderPage = () => {
                                     display: "flex",
                                     alignItems: "center",
                                     justifyContent: "space-between",
+                                    paddingRight: "12px",
                                 }}
                             >
                                 <span>Đơn giá</span>
@@ -287,145 +319,205 @@ const OrderPage = () => {
                                 <DeleteOutlined
                                     style={{
                                         cursor: "pointer",
+                                        color: "var(--color-red)",
+                                        fontSize: "16px",
+                                        transition: "all 0.2s ease",
                                     }}
+                                    onMouseEnter={(e) =>
+                                        (e.target.style.transform =
+                                            "scale(1.1)")
+                                    }
+                                    onMouseLeave={(e) =>
+                                        (e.target.style.transform = "scale(1)")
+                                    }
                                     onClick={() => handleAllDeletedOrder()}
                                 />
                             </div>
                         </div>
                         <div className={cx("wrapper-list-order")}>
-                            {order?.orderItems?.map((order) => {
-                                const priceProduct = convertPrice(
-                                    order?.price * order?.amount
-                                );
-                                // console.log("map", order);
-                                return (
-                                    <div
-                                        key={order.product}
-                                        className={cx("wrapper-item-order")}
-                                    >
+                            {order?.orderItems?.length > 0 ? (
+                                order?.orderItems?.map((order) => {
+                                    const priceProduct = convertPrice(
+                                        order?.price * order?.amount
+                                    );
+                                    return (
                                         <div
-                                            style={{
-                                                display: "flex",
-                                                alignItems: "center",
-                                                gap: 18,
-                                            }}
+                                            key={order.product}
+                                            className={cx("wrapper-item-order")}
                                         >
-                                            <Checkbox
-                                                onChange={onChange(
-                                                    order?.product
-                                                )}
-                                                checked={listCheck.includes(
-                                                    order?.product
-                                                )}
-                                            ></Checkbox>
-                                            <img
-                                                src={order?.image}
-                                                style={{
-                                                    width: "77px",
-                                                    height: "79px",
-                                                    objectFit: "cover",
-                                                }}
-                                            />
                                             <div
                                                 style={{
-                                                    width: 260,
-                                                    overflow: "hidden",
-                                                    textOverflow: "ellipsis",
-                                                    whiteSpace: "nowrap",
+                                                    display: "flex",
+                                                    alignItems: "center",
+                                                    gap: 18,
                                                 }}
                                             >
-                                                {order?.name}
+                                                <Checkbox
+                                                    onChange={onChange(
+                                                        order?.product
+                                                    )}
+                                                    checked={listCheck.includes(
+                                                        order?.product
+                                                    )}
+                                                ></Checkbox>
+                                                <img
+                                                    src={order?.image}
+                                                    style={{
+                                                        width: "77px",
+                                                        height: "79px",
+                                                        objectFit: "cover",
+                                                        borderRadius: "8px",
+                                                        border: "1px solid #eee",
+                                                        transition:
+                                                            "all 0.3s ease",
+                                                        cursor: "pointer",
+                                                    }}
+                                                    onMouseEnter={(e) =>
+                                                        (e.target.style.transform =
+                                                            "scale(1.05)")
+                                                    }
+                                                    onMouseLeave={(e) =>
+                                                        (e.target.style.transform =
+                                                            "scale(1)")
+                                                    }
+                                                />
+                                                <div
+                                                    style={{
+                                                        width: 260,
+                                                        overflow: "hidden",
+                                                        textOverflow:
+                                                            "ellipsis",
+                                                        whiteSpace: "nowrap",
+                                                        fontSize: "14px",
+                                                        fontWeight: 500,
+                                                        color: "#1a1a1a",
+                                                    }}
+                                                >
+                                                    {order?.name}
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div
-                                            style={{
-                                                flex: 1,
-                                                display: "flex",
-                                                alignItems: "center",
-                                                justifyContent: "space-between",
-                                            }}
-                                        >
-                                            <span>
+                                            <div
+                                                style={{
+                                                    flex: 1,
+                                                    display: "flex",
+                                                    alignItems: "center",
+                                                    justifyContent:
+                                                        "space-between",
+                                                }}
+                                            >
                                                 <span
                                                     style={{
-                                                        fontSize: "13px",
-                                                        color: "#242424",
+                                                        fontSize: "14px",
+                                                        color: "#666",
+                                                        fontWeight: 500,
                                                     }}
                                                 >
                                                     {convertPrice(order?.price)}
                                                 </span>
-                                            </span>
-                                            <div
-                                                className={cx(
-                                                    "wrapper-count-order"
-                                                )}
-                                            >
-                                                <button
+                                                <div
                                                     className={cx(
-                                                        "btn-change-count"
+                                                        "wrapper-count-order"
                                                     )}
+                                                >
+                                                    <button
+                                                        className={cx(
+                                                            "btn-change-count"
+                                                        )}
+                                                        onClick={() =>
+                                                            handleChangeCount(
+                                                                "decrease",
+                                                                order?.product
+                                                            )
+                                                        }
+                                                    >
+                                                        <MinusOutlined
+                                                            style={{
+                                                                color: "#666",
+                                                                fontSize:
+                                                                    "12px",
+                                                            }}
+                                                        />
+                                                    </button>
+                                                    <InputNumber
+                                                        className={cx("input")}
+                                                        size="small"
+                                                        value={order?.amount}
+                                                        readOnly
+                                                    />
+                                                    <button
+                                                        className={cx(
+                                                            "btn-change-count"
+                                                        )}
+                                                        onClick={() =>
+                                                            handleChangeCount(
+                                                                "increase",
+                                                                order?.product
+                                                            )
+                                                        }
+                                                    >
+                                                        <PlusOutlined
+                                                            style={{
+                                                                color: "#666",
+                                                                fontSize:
+                                                                    "12px",
+                                                            }}
+                                                        />
+                                                    </button>
+                                                </div>
+                                                <span
+                                                    style={{
+                                                        color: "var(--color-red)",
+                                                        fontSize: "15px",
+                                                        fontWeight: 600,
+                                                        minWidth: "70px",
+                                                        textAlign: "right",
+                                                    }}
+                                                >
+                                                    {priceProduct}
+                                                </span>
+                                                <DeleteOutlined
+                                                    style={{
+                                                        cursor: "pointer",
+                                                        color: "#999",
+                                                        fontSize: "16px",
+                                                        transition:
+                                                            "all 0.2s ease",
+                                                        marginLeft: "12px",
+                                                    }}
+                                                    onMouseEnter={(e) => {
+                                                        e.target.style.color =
+                                                            "var(--color-red)";
+                                                        e.target.style.transform =
+                                                            "scale(1.2)";
+                                                    }}
+                                                    onMouseLeave={(e) => {
+                                                        e.target.style.color =
+                                                            "#999";
+                                                        e.target.style.transform =
+                                                            "scale(1)";
+                                                    }}
                                                     onClick={() =>
-                                                        handleChangeCount(
-                                                            "decrease",
+                                                        handleDeletedOrder(
                                                             order?.product
                                                         )
                                                     }
-                                                >
-                                                    <MinusOutlined
-                                                        style={{
-                                                            color: "#000",
-                                                            fontSize: "10px",
-                                                        }}
-                                                    />
-                                                </button>
-                                                <InputNumber
-                                                    className={cx("input")}
-                                                    size="small"
-                                                    value={order?.amount}
-                                                    readOnly
                                                 />
-                                                <button
-                                                    className={cx(
-                                                        "btn-change-count"
-                                                    )}
-                                                    onClick={() =>
-                                                        handleChangeCount(
-                                                            "increase",
-                                                            order?.product
-                                                        )
-                                                    }
-                                                >
-                                                    <PlusOutlined
-                                                        style={{
-                                                            color: "#000",
-                                                            fontSize: "10px",
-                                                        }}
-                                                    />
-                                                </button>
                                             </div>
-                                            <span
-                                                style={{
-                                                    color: "rgb(255, 66, 78)",
-                                                    fontSize: "13px",
-                                                    fontWeight: 500,
-                                                }}
-                                            >
-                                                {priceProduct}
-                                            </span>
-                                            <DeleteOutlined
-                                                style={{
-                                                    cursor: "pointer",
-                                                }}
-                                                onClick={() =>
-                                                    handleDeletedOrder(
-                                                        order?.product
-                                                    )
-                                                }
-                                            />
                                         </div>
-                                    </div>
-                                );
-                            })}
+                                    );
+                                })
+                            ) : (
+                                <div
+                                    style={{
+                                        padding: "40px 20px",
+                                        textAlign: "center",
+                                        color: "#999",
+                                        fontSize: "16px",
+                                    }}
+                                >
+                                    📭 Giỏ hàng của bạn đang trống
+                                </div>
+                            )}
                         </div>
                     </div>
                     <div className={cx("wrapper-right")}>
@@ -436,94 +528,67 @@ const OrderPage = () => {
                         >
                             <div className={cx("wrapper-info")}>
                                 <div>
-                                    <span>Dia chi:</span>
+                                    <span>📍 Địa chỉ giao hàng</span>
+                                    <div></div>
+                                </div>
+                                <div
+                                    style={{
+                                        marginTop: "10px",
+                                        fontSize: "13px",
+                                    }}
+                                >
                                     <span
                                         style={{
-                                            fontWeight: "bold",
-                                            padding: "0 5px",
+                                            fontWeight: "600",
+                                            color: "#1a1a1a",
                                         }}
-                                    >{`${user?.address} ${user?.city}`}</span>
+                                    >
+                                        {`${user?.address || "Chưa cập nhật"} ${
+                                            user?.city || ""
+                                        }`.trim()}
+                                    </span>
                                     <span
                                         onClick={handleChangeAddress}
                                         style={{
-                                            color: "blue",
+                                            color: "var(--color-red)",
                                             cursor: "pointer",
+                                            fontWeight: 500,
+                                            marginLeft: "12px",
+                                            transition: "all 0.2s ease",
                                         }}
+                                        onMouseEnter={(e) =>
+                                            (e.target.style.textDecoration =
+                                                "underline")
+                                        }
+                                        onMouseLeave={(e) =>
+                                            (e.target.style.textDecoration =
+                                                "none")
+                                        }
                                     >
-                                        Thay doi
+                                        Thay đổi
                                     </span>
                                 </div>
                             </div>
                             <div className={cx("wrapper-info")}>
-                                <div
-                                    style={{
-                                        display: "flex",
-                                        alignItems: "center",
-                                        justifyContent: "space-between",
-                                    }}
-                                >
+                                <div>
                                     <span>Tạm tính</span>
-                                    <span
-                                        style={{
-                                            color: "#000",
-                                            fontSize: "14px",
-                                            fontWeight: "bold",
-                                        }}
-                                    >
-                                        {convertPrice(priceMemo)}
-                                    </span>
+                                    <span>{convertPrice(priceMemo)}</span>
                                 </div>
-                                <div
-                                    style={{
-                                        display: "flex",
-                                        alignItems: "center",
-                                        justifyContent: "space-between",
-                                    }}
-                                >
+                                <div>
                                     <span>Giảm giá</span>
                                     <span
                                         style={{
-                                            color: "#000",
-                                            fontSize: "14px",
-                                            fontWeight: "bold",
+                                            color: "var(--color-red)",
                                         }}
-                                    >
-                                        {`${priceDiscountMemo} %`}
-                                    </span>
+                                    >{`${priceDiscountMemo} %`}</span>
                                 </div>
-                                <div
-                                    style={{
-                                        display: "flex",
-                                        alignItems: "center",
-                                        justifyContent: "space-between",
-                                    }}
-                                >
+                                <div>
                                     <span>Thuế</span>
-                                    <span
-                                        style={{
-                                            color: "#000",
-                                            fontSize: "14px",
-                                            fontWeight: "bold",
-                                        }}
-                                    >
-                                        0
-                                    </span>
+                                    <span>0 ₫</span>
                                 </div>
-                                <div
-                                    style={{
-                                        display: "flex",
-                                        alignItems: "center",
-                                        justifyContent: "space-between",
-                                    }}
-                                >
+                                <div>
                                     <span>Phí giao hàng</span>
-                                    <span
-                                        style={{
-                                            color: "#000",
-                                            fontSize: "14px",
-                                            fontWeight: "bold",
-                                        }}
-                                    >
+                                    <span>
                                         {convertPrice(diliveryPriceMemo)}
                                     </span>
                                 </div>
@@ -534,21 +599,23 @@ const OrderPage = () => {
                                     style={{
                                         display: "flex",
                                         flexDirection: "column",
+                                        alignItems: "flex-end",
                                     }}
                                 >
                                     <span
                                         style={{
-                                            color: "rgb(254, 56, 52)",
-                                            fontSize: "24px",
-                                            fontWeight: "bold",
+                                            color: "var(--color-red)",
+                                            fontSize: "26px",
+                                            fontWeight: 700,
                                         }}
                                     >
                                         {convertPrice(totalPriceMemo)}
                                     </span>
                                     <span
                                         style={{
-                                            color: "#000",
-                                            fontSize: "11px",
+                                            color: "#999",
+                                            fontSize: "12px",
+                                            marginTop: "4px",
                                         }}
                                     >
                                         (Đã bao gồm VAT nếu có)
@@ -559,30 +626,37 @@ const OrderPage = () => {
                         <ButtonComponent
                             onClick={() => handleAddCard()}
                             size={40}
-                            textButton={"Mua hàng"}
+                            textButton={"Tiếp tục thanh toán"}
                             className={cx("button-buy")}
                         ></ButtonComponent>
                     </div>
                 </div>
             </div>
             <ModalComponent
-                title="Cap nhat thong tin nguoi dung"
+                title="Cập nhật thông tin giao hàng"
                 open={isOpenModalUpdateInfo}
                 onCancel={handleCancleUpdate}
                 onOk={handleUpdateInfoUser}
             >
                 <Form
                     form={detailForm}
-                    labelCol={{ span: 3 }}
-                    wrapperCol={{ span: 22 }}
+                    labelCol={{ span: 6 }}
+                    wrapperCol={{ span: 18 }}
                 >
                     {["name", "email", "phone", "address", "city"].map(
                         (field) => (
                             <Form.Item
                                 key={field}
                                 label={
-                                    field.charAt(0).toUpperCase() +
-                                    field.slice(1)
+                                    field === "name"
+                                        ? "Họ tên"
+                                        : field === "email"
+                                        ? "Email"
+                                        : field === "phone"
+                                        ? "Điện thoại"
+                                        : field === "address"
+                                        ? "Địa chỉ"
+                                        : "Thành phố"
                                 }
                                 name={field}
                                 rules={[
@@ -596,6 +670,9 @@ const OrderPage = () => {
                                     name={field}
                                     value={stateUserDetails[field]}
                                     onChange={handleChangeDetails}
+                                    style={{
+                                        borderRadius: "8px",
+                                    }}
                                 />
                             </Form.Item>
                         )
