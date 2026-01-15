@@ -14,7 +14,8 @@ import classNames from "classnames/bind";
 import { addOrderProduct } from "../../redux/slides/orderSlide";
 import { convertPrice } from "../../utils";
 import * as message from "../../components/Message/Message";
-import LikeButton from "../LikeButton/LikeButton";
+import LikeButton from "../LikeButtonFB/LikeButtonFB";
+import CommentFB from "../CommentFB/CommentFB";
 
 const cx = classNames.bind(styles);
 
@@ -255,6 +256,12 @@ function ProductDetailsComponent({ isProduct }) {
                             />
                         </div>
                     </Col>
+                    <CommentFB
+                        dataHref={
+                            "https://developers.facebook.com/docs/plugins/comments#configurator"
+                        }
+                        width="100%"
+                    />
                 </Row>
             </div>
         </Loading>
