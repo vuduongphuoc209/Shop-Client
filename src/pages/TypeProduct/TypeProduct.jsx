@@ -1,4 +1,4 @@
-import { use, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { useDebounce } from "../../hooks/useDebounce";
@@ -20,20 +20,26 @@ const TypeProductPage = () => {
     const [loading, setLoading] = useState(false);
     const [panigate, setPanigate] = useState({
         page: 0,
-        limit: 10,
-        total: 1,
+        limit: 3,
+        total: 0,
     });
     // console.log("location", location);
 
     const fetchProductType = async (type, page, limit) => {
         setLoading(true);
         try {
-            const res = await ProductService.getProductType(type, page, limit);
+            // Backend sử dụng page 1-indexed, nên cần gửi page + 1
+            const res = await ProductService.getProductType(
+                type,
+                page + 1,
+                limit
+            );
             if (res?.status === "SUCCESS") {
                 setProducts(res.data);
+                // Lưu tổng số sản phẩm (total) để Pagination tự tính số trang
                 setPanigate((prev) => ({
                     ...prev,
-                    total: res.totalPage,
+                    total: res.total || 0,
                 }));
                 // console.log("res", res);
             }
@@ -109,14 +115,17 @@ const TypeProductPage = () => {
                             </div>
 
                             {/* Pagination nằm giữa dưới cùng */}
-                            <div className={cx("pagination")}>
-                                <Pagination
-                                    current={panigate.page + 1}
-                                    total={panigate?.total}
-                                    showSizeChanger={false}
-                                    onChange={onChange}
-                                />
-                            </div>
+                            {panigate.total > panigate.limit && (
+                                <div className={cx("pagination")}>
+                                    <Pagination
+                                        current={panigate.page + 1}
+                                        total={panigate.total}
+                                        pageSize={panigate.limit}
+                                        showSizeChanger={false}
+                                        onChange={onChange}
+                                    />
+                                </div>
+                            )}
                         </Col>
                     </Row>
                 </div>

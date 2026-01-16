@@ -91,7 +91,7 @@ const OrderPage = () => {
     };
 
     const handleOnchangeCheckAll = (e) => {
-        console.log("checked all = ", e.target.checked);
+        // console.log("checked all = ", e.target.checked);
         if (e.target.checked) {
             const newListCheck = [];
             order.orderItems.forEach((item) => {

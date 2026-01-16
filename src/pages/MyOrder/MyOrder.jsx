@@ -27,7 +27,7 @@ const MyOrderPage = () => {
             user?.id,
             user?.access_token
         );
-        console.log("res", res);
+        // console.log("res", res);
         return res; // getOrderByUserId đã return res.data rồi
     };
 
@@ -37,7 +37,7 @@ const MyOrderPage = () => {
         enabled: !!user?.id && !!user?.access_token,
     });
 
-    console.log("My Orders:", data);
+    // console.log("My Orders:", data);
 
     const mutationCancelOrder = useMutationHooks((orderId) =>
         OrderService.cancelOrder(orderId, user?.access_token)

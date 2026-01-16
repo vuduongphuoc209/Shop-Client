@@ -1,4 +1,3 @@
-import { useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
 import classNames from "classnames/bind";
 import styles from "./OrderSuccess.module.scss";
@@ -12,7 +11,7 @@ const OrderSuccess = () => {
     const location = useLocation();
     const { state } = location;
     const orders = state?.orders || [];
-    console.log(location);
+    // console.log(location);
 
     return (
         <div className={cx("success-container")}>

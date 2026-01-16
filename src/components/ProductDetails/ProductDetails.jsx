@@ -14,8 +14,8 @@ import classNames from "classnames/bind";
 import { addOrderProduct } from "../../redux/slides/orderSlide";
 import { convertPrice } from "../../utils";
 import * as message from "../../components/Message/Message";
-import LikeButton from "../LikeButtonFB/LikeButtonFB";
-import CommentFB from "../CommentFB/CommentFB";
+// import LikeButton from "../LikeButtonFB/LikeButtonFB";
+// import CommentFB from "../CommentFB/CommentFB";
 
 const cx = classNames.bind(styles);
 
@@ -188,11 +188,11 @@ function ProductDetailsComponent({ isProduct }) {
                             </span>
                         </div>
                         {/* Plugins */}
-                        <LikeButton
+                        {/* <LikeButton
                             dataHref={
                                 "https://developers.facebook.com/docs/plugins/"
                             }
-                        />
+                        /> */}
                         <div className={cx("quantity-product")}>
                             <div className={cx("quantity-label")}>
                                 Số lượng:
@@ -256,12 +256,12 @@ function ProductDetailsComponent({ isProduct }) {
                             />
                         </div>
                     </Col>
-                    <CommentFB
+                    {/* <CommentFB
                         dataHref={
                             "https://developers.facebook.com/docs/plugins/comments#configurator"
                         }
                         width="100%"
-                    />
+                    /> */}
                 </Row>
             </div>
         </Loading>
