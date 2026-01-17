@@ -1,18 +1,37 @@
+.header-container {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* Desktop Layout - Ẩn mobile layout */
+.wrapper-mobile {
+    display: none;
+}
+
+.wrapper-desktop {
+    display: flex;
+}
+
+/* Bottom Navigation Bar - Ẩn trên desktop */
+.bottom-nav {
+    display: none;
+}
+
 .wrapper {
-    padding: 12px 120px;
+    padding: 12px 12px;
     background: linear-gradient(90deg, #0f0f0f, #1a1a1a);
     display: flex;
     align-items: center;
     flex-wrap: nowrap;
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
-    position: sticky;
-    top: 0;
-    z-index: 100;
+    justify-content: center;
 
     .wrapper-logo {
         cursor: pointer;
         display: flex;
         align-items: center;
+        justify-content: center;
 
         svg {
             height: 36px;
@@ -34,7 +53,7 @@
     .wrapper-col--account {
         display: flex;
         align-items: center;
-        justify-content: flex-end;
+        justify-content: center;
         gap: 28px;
 
         span {
@@ -151,18 +170,115 @@
 }
 
 /* ========= RESPONSIVE ========= */
+
+/* ========= RESPONSIVE ========= */
+
 @media (max-width: 1024px) {
-    .wrapper {
-        padding: 10px 40px;
+    .wrapper-logo {
+        justify-content: none !important;
+    }
+    .wrapper-desktop {
+        display: none !important;
+    }
+
+    .wrapper-mobile {
+        display: block;
+    }
+
+    .bottom-nav {
+        display: block;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        background: linear-gradient(90deg, #0a0a0a, #151515);
+        box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.4);
+        z-index: 100;
+        padding: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+        .wrapper-col--account {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            width: 100%;
+            padding: 8px 0;
+
+            .wrapper-account,
+            .wrapper-cart {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 4px;
+                padding: 4px 12px;
+                min-width: 90px; /* Tăng độ rộng tối thiểu để dễ bấm */
+                cursor: pointer;
+
+                // Cố định kích thước icon trên Tablet
+                .wrapper-account--icon {
+                    font-size: 28px !important; // Tăng kích thước lên
+                    color: #ffffff;
+                    flex-shrink: 0;
+                }
+
+                span,
+                > div {
+                    font-size: 12px;
+                    color: #e5e7eb;
+                    white-space: nowrap;
+                }
+            }
+        }
     }
 }
 
+/* Mobile */
 @media (max-width: 768px) {
-    .wrapper {
-        padding: 10px 20px;
+    .wrapper-logo {
+        justify-content: none;
+    }
+    .bottom-nav {
+        .wrapper-col--account {
+            .wrapper-account,
+            .wrapper-cart {
+                min-width: 80px;
 
-        .wrapper-text {
-            font-size: 16px;
+                .wrapper-account--icon {
+                    font-size: 26px !important; // Kích thước vừa vặn cho Mobile
+                }
+
+                span,
+                > div {
+                    font-size: 11px;
+                }
+            }
+        }
+    }
+}
+
+/* Mobile Small */
+@media (max-width: 480px) {
+    .bottom-nav {
+        .wrapper-col--account {
+            .wrapper-account,
+            .wrapper-cart {
+                min-width: 70px;
+                padding: 4px 8px;
+
+                .wrapper-account--icon {
+                    font-size: 24px !important; // Vẫn đủ lớn để nhìn thấy
+                }
+
+                span,
+                > div {
+                    font-size: 10px;
+                    max-width: 65px;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                }
+            }
         }
     }
 }

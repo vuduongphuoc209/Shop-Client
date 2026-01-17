@@ -1,4 +1,20 @@
 /* ================= TYPE PRODUCT ================= */
+.type-product-wrapper {
+    padding: 0 120px;
+
+    @media (max-width: 1200px) {
+        padding: 0 60px;
+    }
+
+    @media (max-width: 768px) {
+        padding: 0 20px;
+    }
+
+    @media (max-width: 480px) {
+        padding: 0 16px;
+    }
+}
+
 .type-product {
     display: flex;
     align-items: center;
@@ -132,12 +148,15 @@
 }
 
 /* ================= RESPONSIVE ================= */
+/* Desktop Large */
 @media (max-width: 1400px) {
     .card {
         grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
     }
 }
 
+/* Desktop */
 @media (max-width: 1200px) {
     .slider {
         padding: 24px 40px 16px;
@@ -149,30 +168,101 @@
 
     .card {
         grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .type-product {
+        padding: 12px 0;
+        gap: 20px;
+    }
+
+    .slider {
+        padding: 20px 30px 16px;
+    }
+
+    .slider :global(img) {
+        height: 320px;
+    }
+
+    .card {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-top: 24px;
     }
 }
 
 @media (max-width: 768px) {
+    .type-product {
+        padding: 10px 0;
+        gap: 16px;
+        margin-bottom: 16px;
+    }
+
+    .type-product > * {
+        padding: 6px 14px;
+        font-size: 13px;
+    }
+
     .slider {
-        padding: 16px;
+        padding: 16px 20px;
     }
 
     .slider :global(img) {
-        height: 260px;
-        border-radius: 20px;
+        height: 240px;
+        border-radius: 16px;
     }
 
     .card {
         grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-top: 20px;
     }
 
     .button {
         width: 100%;
+        max-width: 300px;
+        margin-top: 24px;
     }
 }
 
+/* Mobile */
 @media (max-width: 480px) {
+    .type-product {
+        padding: 8px 0;
+        gap: 12px;
+    }
+
+    .type-product > * {
+        padding: 5px 12px;
+        font-size: 12px;
+    }
+
+    .slider {
+        padding: 12px 16px;
+    }
+
+    .slider :global(img) {
+        height: 200px;
+        border-radius: 12px;
+    }
+
+    .slider :global(.slick-dots) {
+        bottom: 12px;
+    }
+
     .card {
         grid-template-columns: repeat(1, 1fr);
+        gap: 16px;
+        margin-top: 16px;
+    }
+
+    .button {
+        width: 100%;
+        height: 40px;
+        font-size: 14px;
+        margin-top: 20px;
     }
 }

@@ -1,68 +1,286 @@
-.wrapper-left {
-  .label {
-    font-size: 12px;
-    color: #000;
-    font-weight: bold;
-  }
+.payment-container {
+    background: #f5f5fa;
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px;
 
-  .wrapper-radio {
-    margin-top: 6px;
-    background: rgb(240, 248, 255);
-    border: 1px solid rgb(194, 225, 255);
-    width: 500px;
-    border-radius: 4px;
-    height: 100%;
-    padding: 16px;
-    font-weight: normal;
+    @media (max-width: 768px) {
+        padding: 16px;
+    }
+
+    @media (max-width: 480px) {
+        padding: 12px;
+    }
+}
+
+.payment-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.payment-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 24px;
+
+    @media (max-width: 768px) {
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    @media (max-width: 480px) {
+        font-size: 20px;
+        margin-bottom: 16px;
+    }
+}
+
+.payment-content {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
     justify-content: center;
-  }
+    gap: 20px;
+
+    @media (max-width: 1024px) {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    @media (max-width: 768px) {
+        gap: 16px;
+    }
+}
+
+.wrapper-left {
+    .label {
+        font-size: 12px;
+        color: #000;
+        font-weight: bold;
+    }
+
+    .wrapper-radio {
+        margin-top: 6px;
+        background: rgb(240, 248, 255);
+        border: 1px solid rgb(194, 225, 255);
+        width: 500px;
+        border-radius: 4px;
+        height: 100%;
+        padding: 16px;
+        font-weight: normal;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        justify-content: center;
+
+        @media (max-width: 1024px) {
+            width: 100%;
+        }
+    }
 }
 
 .wrapper-right {
-  width: 320px;
-  margin-left: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  align-items: center;
-
-  .wrapper-info {
-    padding: 17px 20px;
-    border-bottom: 1px solid var(--color-gray-1);
-    background: var(--color-white);
-    border-top-right-radius: 6px;
-    border-top-left-radius: 6px;
-    width: 100%;
-  }
-
-  .wrapper-total {
+    width: 320px;
+    margin-left: 20px;
     display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    padding: 17px 20px;
-    background: var(--color-white);
-    border-bottom-right-radius: 6px;
-    border-bottom-left-radius: 6px;
-  }
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+
+    .wrapper-info {
+        padding: 17px 20px;
+        border-bottom: 1px solid var(--color-gray-1);
+        background: var(--color-white);
+        border-top-right-radius: 6px;
+        border-top-left-radius: 6px;
+        width: 100%;
+    }
+
+    .wrapper-info-total {
+        background: var(--color-white);
+        padding: 17px 20px;
+    }
+
+    .wrapper-total {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        padding: 17px 20px;
+        background: var(--color-white);
+        border-bottom-right-radius: 6px;
+        border-bottom-left-radius: 6px;
+    }
 }
 
 .input {
-  width: 50px;
-  border: none;
-  :global(.ant-input-number-handler-wrap) {
-    opacity: 1;
-    display: none !important;
-  }
+    width: 50px;
+    border: none;
+    :global(.ant-input-number-handler-wrap) {
+        opacity: 1;
+        display: none !important;
+    }
 }
 
 .button-buy {
-  background: var(--color-red);
-  color: var(--color-white);
-  width: 100%;
-  border: "none";
-  border-radius: "4px";
-  padding: 20px;
+    background: var(--color-red);
+    color: var(--color-white);
+    width: 100%;
+    border: "none";
+    border-radius: "4px";
+    padding: 20px;
+}
+
+/* ========= RESPONSIVE ========= */
+/* Tablet */
+@media (max-width: 1024px) {
+    .wrapper-left {
+        width: 100%;
+        max-width: 100%;
+
+        .wrapper-info {
+            .label {
+                font-size: 13px;
+            }
+
+            .wrapper-radio {
+                width: 100%;
+                max-width: 100%;
+            }
+        }
+    }
+
+    .wrapper-right {
+        width: 100%;
+        margin-left: 0;
+        margin-top: 20px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .wrapper-left {
+        .wrapper-info {
+            padding: 16px;
+
+            .label {
+                font-size: 14px;
+                margin-bottom: 10px;
+            }
+
+            .wrapper-radio {
+                padding: 12px;
+                gap: 8px;
+
+                :global(.ant-radio-wrapper) {
+                    font-size: 13px;
+                    margin-bottom: 8px;
+                }
+            }
+        }
+    }
+
+    .wrapper-right {
+        .wrapper-info {
+            padding: 14px 16px;
+
+            > div {
+                font-size: 13px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+
+                span {
+                    font-size: 13px;
+                }
+            }
+        }
+
+        .wrapper-total {
+            padding: 14px 16px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+
+            > span:first-child {
+                font-size: 13px;
+            }
+
+            > span:last-child {
+                width: 100%;
+                align-items: flex-start;
+
+                span:first-child {
+                    font-size: 22px !important;
+                }
+
+                span:last-child {
+                    font-size: 11px !important;
+                }
+            }
+        }
+    }
+
+    .button-buy {
+        padding: 14px 16px;
+        font-size: 14px;
+    }
+}
+
+/* Mobile Small */
+@media (max-width: 480px) {
+    .wrapper-left {
+        .wrapper-info {
+            padding: 12px;
+
+            .label {
+                font-size: 13px;
+            }
+
+            .wrapper-radio {
+                padding: 10px;
+                gap: 6px;
+
+                :global(.ant-radio-wrapper) {
+                    font-size: 12px;
+                    margin-bottom: 6px;
+                    line-height: 1.5;
+                }
+            }
+        }
+    }
+
+    .wrapper-right {
+        .wrapper-info {
+            padding: 12px;
+
+            > div {
+                font-size: 12px;
+
+                span {
+                    font-size: 12px;
+                }
+            }
+        }
+
+        .wrapper-total {
+            padding: 12px;
+
+            > span:first-child {
+                font-size: 12px;
+            }
+
+            > span:last-child {
+                span:first-child {
+                    font-size: 20px !important;
+                }
+
+                span:last-child {
+                    font-size: 10px !important;
+                }
+            }
+        }
+    }
+
+    .button-buy {
+        padding: 12px;
+        font-size: 13px;
+    }
 }

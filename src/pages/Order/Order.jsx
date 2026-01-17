@@ -235,46 +235,16 @@ const OrderPage = () => {
                 paddingBottom: "40px",
             }}
         >
-            <div
-                style={{
-                    maxWidth: "1350px",
-                    margin: "0 auto",
-                    paddingTop: "20px",
-                }}
-            >
-                <div
-                    style={{
-                        marginBottom: "24px",
-                    }}
-                >
-                    <h2
-                        style={{
-                            fontSize: "32px",
-                            fontWeight: 700,
-                            color: "#1a1a1a",
-                            margin: 0,
-                            marginBottom: "8px",
-                        }}
-                    >
-                        🛒 Giỏ hàng của bạn
-                    </h2>
-                    <p
-                        style={{
-                            color: "#999",
-                            fontSize: "14px",
-                            margin: 0,
-                        }}
-                    >
-                        {order?.orderItems?.length || 0} sản phẩm trong giỏ
-                    </p>
-                </div>
-                <div
-                    style={{
-                        display: "flex",
-                        justifyContent: "center",
-                        gap: "24px",
-                    }}
-                >
+                <div className={cx("order-container")}>
+                    <div className={cx("order-header")}>
+                        <h2 className={cx("order-title")}>
+                            🛒 Giỏ hàng của bạn
+                        </h2>
+                        <p className={cx("order-subtitle")}>
+                            {order?.orderItems?.length || 0} sản phẩm trong giỏ
+                        </p>
+                    </div>
+                    <div className={cx("order-content")}>
                     <div className={cx("wrapper-left")}>
                         <div className={cx("wrapper-step")}>
                             <Step totalPrice={priceMemo} />

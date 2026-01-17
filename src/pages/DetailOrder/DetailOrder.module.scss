@@ -148,3 +148,214 @@
     margin: 0;
   }
 }
+
+/* ========= RESPONSIVE ========= */
+/* Tablet */
+@media (max-width: 1024px) {
+  .wrapper-container {
+    padding: 16px;
+  }
+
+  .wrapper-content {
+    max-width: 100%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .wrapper-container {
+    padding: 12px;
+  }
+
+  .wrapper-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+
+    h3 {
+      font-size: 20px;
+    }
+
+    button {
+      width: 100%;
+    }
+  }
+
+  .wrapper-info {
+    padding: 16px;
+
+    .label {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .value {
+      font-size: 14px;
+    }
+  }
+
+  .info-section {
+    padding-bottom: 10px;
+    gap: 4px;
+
+    .label {
+      font-size: 15px;
+    }
+
+    .value {
+      font-size: 13px;
+    }
+  }
+
+  .wrapper-radio {
+    padding: 12px;
+    font-size: 13px;
+
+    div {
+      font-size: 13px;
+      line-height: 1.5;
+    }
+  }
+
+  .wrapper-item-order {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+
+    > div:first-child {
+      width: 100%;
+      flex-direction: row;
+      gap: 12px;
+
+      img {
+        width: 60px !important;
+        height: 60px !important;
+      }
+
+      > div {
+        width: auto !important;
+        flex: 1;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+        font-size: 13px;
+      }
+    }
+
+    > div:last-child {
+      width: 100%;
+      align-items: flex-start;
+      gap: 6px;
+
+      span {
+        font-size: 13px !important;
+      }
+    }
+  }
+
+  .total-row {
+    font-size: 14px;
+    padding: 10px 0;
+  }
+
+  .total-final {
+    font-size: 18px;
+  }
+
+  .total-price {
+    font-size: 20px !important;
+  }
+}
+
+/* Mobile Small */
+@media (max-width: 480px) {
+  .wrapper-container {
+    padding: 8px;
+  }
+
+  .wrapper-header {
+    padding: 12px;
+
+    h3 {
+      font-size: 18px;
+    }
+  }
+
+  .wrapper-info {
+    padding: 12px;
+    gap: 10px;
+
+    .label {
+      font-size: 14px;
+    }
+
+    .value {
+      font-size: 13px;
+    }
+  }
+
+  .info-section {
+    padding-bottom: 8px;
+
+    .label {
+      font-size: 14px;
+    }
+
+    .value {
+      font-size: 12px;
+    }
+  }
+
+  .wrapper-radio {
+    padding: 10px;
+    font-size: 12px;
+
+    div {
+      font-size: 12px;
+    }
+  }
+
+  .wrapper-item-order {
+    padding: 10px;
+
+    > div:first-child {
+      img {
+        width: 50px !important;
+        height: 50px !important;
+      }
+
+      > div {
+        font-size: 12px;
+      }
+    }
+
+    > div:last-child {
+      span {
+        font-size: 12px !important;
+      }
+    }
+  }
+
+  .total-row {
+    font-size: 13px;
+    padding: 8px 0;
+  }
+
+  .total-final {
+    font-size: 16px;
+  }
+
+  .total-price {
+    font-size: 18px !important;
+  }
+
+  .wrapper-empty {
+    padding: 40px 16px;
+
+    p {
+      font-size: 16px;
+    }
+  }
+}

@@ -20,7 +20,7 @@ const cx = classNames.bind(styles);
 const HomePage = () => {
     const searchProduct = useSelector((state) => state?.product?.search);
     const searchDebounce = useDebounce(searchProduct, 500);
-    const [limit, setLimit] = useState(5);
+    const [limit, setLimit] = useState(4);
     const [typeProducts, setTypeProducts] = useState([]);
     // const arr = [
     //   "Mac",
@@ -34,7 +34,7 @@ const HomePage = () => {
     // ];
 
     const fetchProductAll = async ({ queryKey }) => {
-        const key = queryKey[0];
+        // const key = queryKey[0];
         const search = queryKey[1];
         const limit = queryKey[2];
         // console.log("FETCH:", { search, limit }); //DEBUG
@@ -62,7 +62,7 @@ const HomePage = () => {
 
     return (
         <Loading isLoading={isPending}>
-            <div style={{ padding: "0 120px" }}>
+            <div className={cx("type-product-wrapper")}>
                 <div className={cx("type-product")}>
                     {typeProducts.map((item) => {
                         return <TypeProduct name={item} key={item} />;
@@ -110,7 +110,7 @@ const HomePage = () => {
                         textButton="More..."
                         type="outline"
                         className={cx("button")}
-                        onClick={() => setLimit((prev) => prev + 5)}
+                        onClick={() => setLimit((prev) => prev + 4)}
                     />
                 </div>
             </div>

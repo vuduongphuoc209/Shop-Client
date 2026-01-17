@@ -187,6 +187,18 @@ function ProductDetailsComponent({ isProduct }) {
                                 Đổi địa chỉ
                             </span>
                         </div>
+
+                        {/* Mô tả sản phẩm */}
+                        {productDetails?.data?.description && (
+                            <div className={cx("product-description")}>
+                                <h3 className={cx("description-title")}>
+                                    Thông tin sản phẩm
+                                </h3>
+                                <div className={cx("description-content")}>
+                                    {productDetails.data.description}
+                                </div>
+                            </div>
+                        )}
                         {/* Plugins */}
                         {/* <LikeButton
                             dataHref={

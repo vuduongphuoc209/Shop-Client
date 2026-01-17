@@ -1,5 +1,13 @@
 .custom-button {
-  &:hover {
-    opacity: 0.9;
-  }
+    &:hover {
+        opacity: 0.9;
+    }
+}
+
+@media (max-width: 768px) {
+    .custom-button {
+        background-color: var(--color-gray-1);
+        width: 50px;
+        margin: 0;
+    }
 }

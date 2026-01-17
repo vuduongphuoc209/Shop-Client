@@ -9,6 +9,25 @@ body, html {
   overflow-x: hidden;
 }
 
+/* Padding cho bottom navigation bar trên mobile/tablet */
+@media (max-width: 1024px) {
+  body {
+    padding-bottom: 70px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 65px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding-bottom: 60px;
+  }
+}
+
 :root {
   --color-white: #ffffff;
   --color-black: #000000;

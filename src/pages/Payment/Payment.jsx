@@ -223,28 +223,11 @@ const PaymentPage = () => {
     const isLoading = mutationAddOrder?.isPending || mutationUpdate?.isPending;
 
     return (
-        <div
-            style={{
-                background: "#f5f5fa",
-                width: "100%",
-                height: "100vh",
-            }}
-        >
+        <div className={cx("payment-container")}>
             <Loading isLoading={isLoading}>
-                <div
-                    style={{
-                        height: "100%",
-                        width: "100%",
-                        margin: "0 auto",
-                    }}
-                >
-                    <h3>Thanh toan</h3>
-                    <div
-                        style={{
-                            display: "flex",
-                            justifyContent: "center",
-                        }}
-                    >
+                <div className={cx("payment-wrapper")}>
+                    <h3 className={cx("payment-title")}>Thanh toán</h3>
+                    <div className={cx("payment-content")}>
                         <div className={cx("wrapper-left")}>
                             <div className={cx("wrapper-info")}>
                                 <div>
@@ -389,7 +372,7 @@ const PaymentPage = () => {
                                         </span>
                                     </div>
                                 </div>
-                                <div className={cx("wrapper-info")}>
+                                <div className={cx("wrapper-info-total")}>
                                     <div
                                         style={{
                                             display: "flex",
