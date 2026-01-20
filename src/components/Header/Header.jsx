@@ -194,14 +194,14 @@ const HeaderComponent = ({ isHiddenCart = false, isHiddenSearch = false }) => {
             <div className={cx("wrapper-mobile")}>
                 <Row className={cx("wrapper", "wrapper-top")} gutter={16}>
                     <Col
-                        span={4}
+                        span={3}
                         onClick={handleHome}
                         className={cx("wrapper-logo")}
                     >
                         <Logo />
                     </Col>
                     {!isHiddenSearch && (
-                        <Col span={14}>
+                        <Col span={20}>
                             <ButtonInputSearch
                                 size="large"
                                 placeholder="Search..."

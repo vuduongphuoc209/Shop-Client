@@ -4,6 +4,7 @@ import { Menu } from "antd";
 import Header from "../../components/Header";
 import AdminUser from "../../components/AdminUser/AdminUser";
 import AdminProduct from "../../components/AdminProduct/AdminProduct";
+import OrderAdmin from "../../components/OrderAdmin/OrderAdmin";
 
 function AdminPage() {
     const [keySelected, setKeySelected] = useState("");
@@ -14,6 +15,8 @@ function AdminPage() {
                 return <AdminUser />;
             case "product":
                 return <AdminProduct />;
+            case "order":
+                return <OrderAdmin />;
             default:
                 return null;
         }
@@ -33,6 +36,11 @@ function AdminPage() {
             key: "product",
             label: "Product",
             icon: <ProductOutlined />,
+        },
+        {
+            key: "order",
+            label: "Order",
+            icon: <OrderAdmin />,
         },
     ];
     // console.log("keySelected", keySelected);

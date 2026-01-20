@@ -12,7 +12,6 @@ import * as message from "../../components/Message/Message";
 import { Button, Upload } from "antd";
 import { UploadOutlined } from "@ant-design/icons";
 import { getBase64 } from "../../utils";
-import { useNavigate } from "react-router-dom";
 
 const cx = classNames.bind(styles);
 
@@ -31,9 +30,8 @@ const Profile = () => {
     });
 
     const dispatch = useDispatch();
-    const navigate = useNavigate();
     const { data, isPending, isSuccess, isError } = mutation;
-    console.log("data", data);
+    // console.log("data", data);
 
     useEffect(() => {
         setEmail(user?.email);
@@ -50,7 +48,7 @@ const Profile = () => {
                 updateUser({
                     ...data.data,
                     access_token: user.access_token,
-                })
+                }),
             );
             message.success("Cập nhật thành công");
         }
