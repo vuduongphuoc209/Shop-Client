@@ -1,5 +1,9 @@
 import React, { useState } from "react";
-import { UserOutlined, ProductOutlined } from "@ant-design/icons";
+import {
+    UserOutlined,
+    ProductOutlined,
+    UnorderedListOutlined,
+} from "@ant-design/icons";
 import { Menu } from "antd";
 import Header from "../../components/Header";
 import AdminUser from "../../components/AdminUser/AdminUser";
@@ -40,7 +44,7 @@ function AdminPage() {
         {
             key: "order",
             label: "Order",
-            icon: <OrderAdmin />,
+            icon: <UnorderedListOutlined />,
         },
     ];
     // console.log("keySelected", keySelected);

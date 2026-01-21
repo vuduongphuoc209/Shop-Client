@@ -25,7 +25,7 @@ const MyOrderPage = () => {
     const fetchMyOrder = async () => {
         const res = await OrderService.getOrderByUserId(
             user?.id,
-            user?.access_token
+            user?.access_token,
         );
         // console.log("res", res);
         return res; // getOrderByUserId đã return res.data rồi
@@ -40,7 +40,7 @@ const MyOrderPage = () => {
     // console.log("My Orders:", data);
 
     const mutationCancelOrder = useMutationHooks((orderId) =>
-        OrderService.cancelOrder(orderId, user?.access_token)
+        OrderService.cancelOrder(orderId, user?.access_token),
     );
 
     const handleDetailsOrder = (id) => {
@@ -154,9 +154,7 @@ const MyOrderPage = () => {
                                             >
                                                 {orderConstant.delivery[
                                                     order.deliveryMethod
-                                                ] ||
-                                                    order.deliveryMethod ||
-                                                    "FAST"}
+                                                ] || order.deliveryMethod}
                                             </span>
                                         </div>
                                     </div>
@@ -170,7 +168,7 @@ const MyOrderPage = () => {
                                             >
                                                 <div
                                                     className={cx(
-                                                        "wrapper-header-item"
+                                                        "wrapper-header-item",
                                                     )}
                                                 >
                                                     <img
@@ -204,13 +202,13 @@ const MyOrderPage = () => {
                                                         }}
                                                     >
                                                         {convertPrice(
-                                                            orderItem?.price
+                                                            orderItem?.price,
                                                         )}{" "}
                                                         x {orderItem?.amount}
                                                     </span>
                                                 </div>
                                             </div>
-                                        )
+                                        ),
                                     )}
                                     <div className={cx("wrapper-footer-item")}>
                                         <div>
@@ -229,7 +227,7 @@ const MyOrderPage = () => {
                                                 }}
                                             >
                                                 {convertPrice(
-                                                    order?.totalPrice
+                                                    order?.totalPrice,
                                                 )}
                                             </span>
                                         </div>
@@ -243,7 +241,7 @@ const MyOrderPage = () => {
                                                 <ButtonComponent
                                                     onClick={() =>
                                                         handleCancelOrder(
-                                                            order?._id
+                                                            order?._id,
                                                         )
                                                     }
                                                     size={40}
@@ -263,7 +261,7 @@ const MyOrderPage = () => {
                                             <ButtonComponent
                                                 onClick={() =>
                                                     handleDetailsOrder(
-                                                        order?._id
+                                                        order?._id,
                                                     )
                                                 }
                                                 size={40}

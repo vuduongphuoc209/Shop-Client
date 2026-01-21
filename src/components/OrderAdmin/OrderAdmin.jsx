@@ -11,6 +11,9 @@ import InputComponent from "../Input";
 import ExportExcel from "../ExportExcel/ExportExcel";
 import * as OrderService from "../../services/OrderService";
 import * as message from "../Message/Message";
+import { orderConstant } from "../../constant";
+import PieChartComponent from "./PieChart/PieChart";
+import { convertPrice } from "../../utils";
 
 const cx = classNames.bind(styles);
 
@@ -25,7 +28,7 @@ function OrderAdmin() {
         // refetch,
     } = useQuery({
         queryKey: ["orders"],
-        queryFn: OrderService.getAllOrder(),
+        queryFn: OrderService.getAllOrder,
     });
 
     // ----------------- Fetch User Details -----------------
@@ -91,34 +94,13 @@ function OrderAdmin() {
     // ----------------- Table Columns -----------------
     const columns = [
         {
-            title: "Name",
-            dataIndex: "name",
+            title: "userName",
+            dataIndex: "userName",
             sorter: (a, b) =>
-                String(a.name ?? "").localeCompare(String(b.name ?? "")),
-            ...getColumnSearchProps("name"),
-        },
-        {
-            title: "Email",
-            dataIndex: "email",
-            sorter: (a, b) =>
-                String(a.email ?? "").localeCompare(String(b.email ?? "")),
-            ...getColumnSearchProps("email"),
-        },
-        {
-            title: "Address",
-            dataIndex: "address",
-            sorter: (a, b) =>
-                String(a.address ?? "").localeCompare(String(b.address ?? "")),
-            ...getColumnSearchProps("address"),
-        },
-        {
-            title: "Admin",
-            dataIndex: "isAdmin",
-            filters: [
-                { text: "True", value: "TRUE" },
-                { text: "False", value: "FALSE" },
-            ],
-            onFilter: (value, record) => record.isAdmin === value,
+                String(a.userName ?? "").localeCompare(
+                    String(b.userName ?? ""),
+                ),
+            ...getColumnSearchProps("userName"),
         },
         {
             title: "Phone",
@@ -127,30 +109,76 @@ function OrderAdmin() {
                 String(a.phone ?? "").localeCompare(String(b.phone ?? "")),
             ...getColumnSearchProps("phone"),
         },
+        {
+            title: "Address",
+            dataIndex: "address",
+            sorter: (a, b) =>
+                String(a.address ?? "").localeCompare(String(b.address ?? "")),
+            ...getColumnSearchProps("address"),
+        },
+
+        {
+            title: "Paid",
+            dataIndex: "isPaid",
+            sorter: (a, b) =>
+                String(a.isPaid ?? "").localeCompare(String(b.isPaid ?? "")),
+            ...getColumnSearchProps("isPaid"),
+        },
+        {
+            title: "Delivered",
+            dataIndex: "isDelivered",
+            sorter: (a, b) =>
+                String(a.isDelivered ?? "").localeCompare(
+                    String(b.isDelivered ?? ""),
+                ),
+            ...getColumnSearchProps("isDelivered"),
+        },
+        {
+            title: "Payment Method",
+            dataIndex: "paymentMethod",
+            sorter: (a, b) =>
+                String(a.paymentMethod ?? "").localeCompare(
+                    String(b.paymentMethod ?? ""),
+                ),
+            ...getColumnSearchProps("paymentMethod"),
+        },
+        {
+            title: "Total Price",
+            dataIndex: "totalPrice",
+            sorter: (a, b) =>
+                String(a.totalPrice ?? "").localeCompare(
+                    String(b.totalPrice ?? ""),
+                ),
+            ...getColumnSearchProps("totalPrice"),
+        },
     ];
 
     const dataTable =
-        orders?.data?.map((u) => ({
-            ...u,
-            key: u._id,
-            name: u.name ?? "",
-            email: u.email ?? "",
-            address: u.address ?? "",
-            phone: u.phone ?? "",
-            isAdmin: u.isAdmin ? "TRUE" : "FALSE",
+        orders?.data?.map((order) => ({
+            ...order,
+            key: order._id,
+            userName: order?.shippingAddress?.fullName ?? "",
+            phone: order.shippingAddress?.phone ?? "",
+            address: order.shippingAddress?.address ?? "",
+            paymentMethod: orderConstant.payment[order?.paymentMethod] ?? "",
+            totalPrice: convertPrice(order?.totalPrice),
+            isPaid: order?.isPaid ? "TRUE" : " FALSE",
+            isDelivered: order?.isDelivered ? "TRUE" : "FALSE",
         })) || [];
 
     return (
         <div>
             <h1 className={cx("wrapper-header")}>Quản lý người dùng</h1>
-
+            <div style={{ height: "250px", width: "80%" }}>
+                <PieChartComponent data={orders?.data} />
+            </div>
             <TableComponent
                 pagination={{ pageSize: 10 }}
                 isLoading={isLoadingOrders}
                 columns={columns}
                 data={dataTable}
                 onRow={(record) => ({
-                    onClick: () => setRowSelected(record._id),
+                    onClick: () => setRowSelected(record.key),
                 })}
                 extraButton={
                     <ExportExcel

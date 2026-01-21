@@ -1,3 +1,5 @@
+// import { orderConstant } from "./constant";
+
 export const isJsonString = (data) => {
     try {
         JSON.parse(data);
@@ -24,6 +26,25 @@ export const convertPrice = (price) => {
         });
         return result;
     } catch (error) {
+        console.log(error);
         return price;
     }
+};
+
+export const converDataChart = (data = [], key) => {
+    if (!Array.isArray(data)) return [];
+
+    const map = {};
+
+    data.forEach((item) => {
+        const value = item?.[key]; // later_money | paypal
+        if (!value) return;
+
+        map[value] = (map[value] || 0) + 1;
+    });
+
+    return Object.keys(map).map((item) => ({
+        name: item, // ✅ GIỮ KEY
+        value: map[item],
+    }));
 };

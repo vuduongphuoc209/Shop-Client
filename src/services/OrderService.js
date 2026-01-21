@@ -43,8 +43,8 @@ export const cancelOrder = async (orderId, access_token) => {
     return res.data;
 };
 
-export const getAllOrder = async (orderId, access_token) => {
-    const res = await axiosJWT.get(`${API}/order/get-all-order/${orderId}`, {
+export const getAllOrder = async (access_token) => {
+    const res = await axiosJWT.get(`${API}/order/get-all-order`, {
         headers: { Authorization: `Bearer ${access_token}` },
     });
     return res.data;

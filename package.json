@@ -26,6 +26,7 @@
     "react-redux": "^9.2.0",
     "react-router-dom": "^7.6.0",
     "react-slick": "^0.30.3",
+    "recharts": "^3.6.0",
     "redux-persist": "^6.0.0",
     "sass": "^1.89.0",
     "slick-carousel": "^1.8.1",

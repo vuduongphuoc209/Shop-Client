@@ -24,7 +24,7 @@ const PaymentPage = () => {
     const order = useSelector((state) => state.order);
     const user = useSelector((state) => state.user);
     const [isOpenModalUpdateInfo, setIsOpenUpdateInfo] = useState(false);
-    const [delivery, setDelivery] = useState("BEST");
+    const [delivery, setDelivery] = useState("best");
     const [payment, setPayment] = useState("later_money");
     const [sdkReady, setSdkReady] = useState(false);
     const navigate = useNavigate();
@@ -88,10 +88,12 @@ const PaymentPage = () => {
                 {
                     onSuccess: () => {
                         const arrayOrdered = order?.orderItemsSelected?.map(
-                            (item) => item.product
+                            (item) => item.product,
                         );
                         dispatch(
-                            removeAllOrderProduct({ listChecked: arrayOrdered })
+                            removeAllOrderProduct({
+                                listChecked: arrayOrdered,
+                            }),
                         );
                         // console.log("ORDER SUCCESS");
                         message.success("Đặt hàng thành công");
@@ -107,7 +109,7 @@ const PaymentPage = () => {
                     onError: (err) => {
                         console.log("ORDER ERROR", err);
                     },
-                }
+                },
             );
         }
     };
@@ -118,10 +120,10 @@ const PaymentPage = () => {
     };
 
     const mutationUpdate = useMutationHooks(({ id, token, ...data }) =>
-        UserService.updateUser(id, data, token)
+        UserService.updateUser(id, data, token),
     );
     const mutationAddOrder = useMutationHooks(({ token, ...data }) =>
-        OrderService.createOrder(data, token)
+        OrderService.createOrder(data, token),
     );
 
     const handleUpdateInfoUser = async () => {
@@ -139,7 +141,7 @@ const PaymentPage = () => {
                         detailForm.resetFields();
                         message.success("thanh cong");
                     },
-                }
+                },
             );
         } catch (error) {
             console.log("Form validation failed", error);
@@ -239,7 +241,7 @@ const PaymentPage = () => {
                                         onChange={handleDilivery}
                                         value={delivery}
                                     >
-                                        <Radio value="BEST">
+                                        <Radio value="best">
                                             <span
                                                 style={{
                                                     color: "#ea8500",
@@ -250,7 +252,7 @@ const PaymentPage = () => {
                                             </span>{" "}
                                             Giao hàng ngoại thành
                                         </Radio>
-                                        <Radio value="J&T">
+                                        <Radio value="jtex">
                                             <span
                                                 style={{
                                                     color: "#ea8500",
@@ -261,7 +263,7 @@ const PaymentPage = () => {
                                             </span>{" "}
                                             Giao hàng ngoại thành
                                         </Radio>
-                                        <Radio value="GRAB">
+                                        <Radio value="grab">
                                             <span
                                                 style={{
                                                     color: "#ea8500",
@@ -272,7 +274,7 @@ const PaymentPage = () => {
                                             </span>{" "}
                                             Giao hàng nội thành
                                         </Radio>
-                                        <Radio value="AHAMOVE">
+                                        <Radio value="ahamove">
                                             <span
                                                 style={{
                                                     color: "#ea8500",
@@ -310,21 +312,11 @@ const PaymentPage = () => {
                                                 Paypal
                                             </span>
                                         </Radio>
-                                        <Radio value="banking">
-                                            Thanh toán tiền qua{" "}
-                                            <span
-                                                style={{
-                                                    fontWeight: "bold",
-                                                }}
-                                            >
-                                                Banking
-                                            </span>
-                                        </Radio>
                                         <Radio disabled value="momo">
                                             Thanh toán tiền qua ví{" "}
                                             <span
                                                 style={{
-                                                    color: "#a50064",
+                                                    color: "#cb1181",
                                                     fontWeight: "bold",
                                                 }}
                                             >
@@ -340,6 +332,16 @@ const PaymentPage = () => {
                                                 }}
                                             >
                                                 ZaloPay
+                                            </span>
+                                        </Radio>
+                                        <Radio value="banking">
+                                            Thanh toán tiền qua{" "}
+                                            <span
+                                                style={{
+                                                    fontWeight: "bold",
+                                                }}
+                                            >
+                                                Banking
                                             </span>
                                         </Radio>
                                     </Radio.Group>
@@ -524,7 +526,7 @@ const PaymentPage = () => {
                                                         const res =
                                                             await PaymentService.createPayPalOrder(
                                                                 payload,
-                                                                user?.access_token
+                                                                user?.access_token,
                                                             );
 
                                                         if (
@@ -533,25 +535,25 @@ const PaymentPage = () => {
                                                             const arrayOrdered =
                                                                 order?.orderItemsSelected?.map(
                                                                     (item) =>
-                                                                        item.product
+                                                                        item.product,
                                                                 );
                                                             dispatch(
                                                                 removeAllOrderProduct(
                                                                     {
                                                                         listChecked:
                                                                             arrayOrdered,
-                                                                    }
-                                                                )
+                                                                    },
+                                                                ),
                                                             );
                                                             // Refresh user's orders so MyOrder shows paid status
                                                             queryClient.invalidateQueries(
                                                                 [
                                                                     "my-orders",
                                                                     user?.id,
-                                                                ]
+                                                                ],
                                                             );
                                                             message.success(
-                                                                "Đặt hàng thành công"
+                                                                "Đặt hàng thành công",
                                                             );
                                                             navigate(
                                                                 "/orderSuccess",
@@ -564,20 +566,20 @@ const PaymentPage = () => {
                                                                         totalPriceMemo:
                                                                             totalPriceMemo,
                                                                     },
-                                                                }
+                                                                },
                                                             );
                                                         } else {
                                                             message.error(
-                                                                "Tạo đơn hàng thất bại"
+                                                                "Tạo đơn hàng thất bại",
                                                             );
                                                         }
                                                     } catch (err) {
                                                         console.error(
                                                             "PayPal onApprove error",
-                                                            err
+                                                            err,
                                                         );
                                                         message.error(
-                                                            "Lỗi xử lý thanh toán"
+                                                            "Lỗi xử lý thanh toán",
                                                         );
                                                     }
                                                 });
@@ -585,12 +587,12 @@ const PaymentPage = () => {
                                         onError={(err) => {
                                             console.error("PayPal error:", err);
                                             message.error(
-                                                "Lỗi thanh toán PayPal. Vui lòng thử lại"
+                                                "Lỗi thanh toán PayPal. Vui lòng thử lại",
                                             );
                                         }}
                                         onCancel={() => {
                                             message.warning(
-                                                "Bạn đã hủy thanh toán"
+                                                "Bạn đã hủy thanh toán",
                                             );
                                         }}
                                     />
@@ -641,7 +643,7 @@ const PaymentPage = () => {
                                         onChange={handleChangeDetails}
                                     />
                                 </Form.Item>
-                            )
+                            ),
                         )}
                     </Form>
                 </ModalComponent>
