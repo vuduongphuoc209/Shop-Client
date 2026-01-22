@@ -20,21 +20,18 @@ export const getBase64 = (file) =>
 export const convertPrice = (price) => {
     // console.log("Converting price:", price);
     try {
-        // Xử lý trường hợp price là undefined, null, hoặc không phải số
-        if (price === undefined || price === null || isNaN(price)) {
+        // Kiểm tra nếu price là undefined, null, hoặc không phải số
+        if (price === undefined || price === null || isNaN(Number(price))) {
             return "0 ₫";
         }
         const numPrice = Number(price);
-        if (isNaN(numPrice)) {
-            return "0 ₫";
-        }
         const result = numPrice.toLocaleString("vi-VN", {
             style: "currency",
             currency: "VND",
         });
         return result;
     } catch (error) {
-        console.log(error);
+        console.log("Error converting price:", error);
         return "0 ₫";
     }
 };
