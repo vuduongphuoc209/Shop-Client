@@ -97,7 +97,14 @@ function ProductDetailsComponent({ isProduct }) {
         <Loading isLoading={isPending}>
             <div className={cx("container-product")}>
                 <Row className={cx("row-product")}>
-                    <Col span={10} className={cx("col-10__product")}>
+                    <Col 
+                        xs={24} 
+                        sm={24} 
+                        md={24} 
+                        lg={10} 
+                        xl={10} 
+                        className={cx("col-10__product")}
+                    >
                         {/* Image large */}
                         <Image
                             src={productDetails?.data?.image || imgProduct}
@@ -107,7 +114,7 @@ function ProductDetailsComponent({ isProduct }) {
                         />
                         {/* image small */}
                         <Row className={cx("row-small__img")}>
-                            <Col span={4} className={cx("col-small__img")}>
+                            <Col xs={4} sm={4} md={4} lg={4} xl={4} className={cx("col-small__img")}>
                                 <Image
                                     src={imgProduct}
                                     alt="image small"
@@ -115,7 +122,7 @@ function ProductDetailsComponent({ isProduct }) {
                                     className={cx("img-small__img")}
                                 ></Image>
                             </Col>
-                            <Col span={4} className={cx("col-small__img")}>
+                            <Col xs={4} sm={4} md={4} lg={4} xl={4} className={cx("col-small__img")}>
                                 <Image
                                     src={imgProduct}
                                     alt="image small"
@@ -123,7 +130,7 @@ function ProductDetailsComponent({ isProduct }) {
                                     className={cx("img-small__img")}
                                 ></Image>
                             </Col>
-                            <Col span={4} className={cx("col-small__img")}>
+                            <Col xs={4} sm={4} md={4} lg={4} xl={4} className={cx("col-small__img")}>
                                 <Image
                                     src={imgProduct}
                                     alt="image small"
@@ -131,7 +138,7 @@ function ProductDetailsComponent({ isProduct }) {
                                     className={cx("img-small__img")}
                                 ></Image>
                             </Col>
-                            <Col span={4} className={cx("col-small__img")}>
+                            <Col xs={4} sm={4} md={4} lg={4} xl={4} className={cx("col-small__img")}>
                                 <Image
                                     src={imgProduct}
                                     alt="image small"
@@ -139,7 +146,7 @@ function ProductDetailsComponent({ isProduct }) {
                                     className={cx("img-small__img")}
                                 ></Image>
                             </Col>
-                            <Col span={4} className={cx("col-small__img")}>
+                            <Col xs={4} sm={4} md={4} lg={4} xl={4} className={cx("col-small__img")}>
                                 <Image
                                     src={imgProduct}
                                     alt="image small"
@@ -147,7 +154,7 @@ function ProductDetailsComponent({ isProduct }) {
                                     className={cx("img-small__img")}
                                 ></Image>
                             </Col>
-                            <Col span={4} className={cx("col-small__img")}>
+                            <Col xs={4} sm={4} md={4} lg={4} xl={4} className={cx("col-small__img")}>
                                 <Image
                                     src={imgProduct}
                                     alt="image small"
@@ -157,7 +164,14 @@ function ProductDetailsComponent({ isProduct }) {
                             </Col>
                         </Row>
                     </Col>
-                    <Col span={14} className={cx("col-14__product")}>
+                    <Col 
+                        xs={24} 
+                        sm={24} 
+                        md={24} 
+                        lg={14} 
+                        xl={14} 
+                        className={cx("col-14__product")}
+                    >
                         <h1 className={cx("title-product")}>
                             {productDetails?.data?.name || "Product Name"}
                         </h1>
