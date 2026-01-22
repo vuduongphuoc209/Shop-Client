@@ -35,7 +35,7 @@ export const getAllUser = async (access_token) => {
 // REFRESH TOKEN: withCredentials đặt ở config (không phải body)
 export const refreshToken = async () => {
     const res = await axios.post(
-        `${API}/user/refresh-token`,
+        `${API}/api/user/refresh-token`,
         {},
         { withCredentials: true },
     );
