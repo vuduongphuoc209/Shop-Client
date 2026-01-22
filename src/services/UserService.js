@@ -8,82 +8,84 @@ export const axiosJWT = axios.create({
 
 // Đăng nhập: PHẢI có withCredentials để nhận cookie từ server
 export const loginUser = async (data) => {
-    const res = await axios.post(`${API}/user/sign-in`, data, {
+    const res = await axios.post(`${API}/api/user/sign-in`, data, {
         withCredentials: true,
     });
     return res.data;
 };
 // Đăng ký (không bắt buộc cookie)
 export const signupUser = async (data) => {
-    const res = await axios.post(`${API}/user/sign-up`, data);
+    const res = await axios.post(`${API}/api/user/sign-up`, data);
     return res.data;
 };
 // Gọi API cần access token
 export const getDetailsUser = async (id, access_token) => {
-    const res = await axiosJWT.get(`/user/get-details/${id}`, {
+    const res = await axiosJWT.get(`/api/user/get-details/${id}`, {
         headers: { Authorization: `Bearer ${access_token}` },
     });
     return res.data;
 };
 //  Get all users
 export const getAllUser = async (access_token) => {
-    const res = await axiosJWT.get(`/user/getAll/`, {
+    const res = await axiosJWT.get(`/api/user/getAll/`, {
         headers: { Authorization: `Bearer ${access_token}` },
     });
     return res.data;
 };
 // REFRESH TOKEN: withCredentials đặt ở config (không phải body)
 export const refreshToken = async () => {
-    const res = await axios.post(`${API}/user/refresh-token`, null, {
-        withCredentials: true,
-    });
-    return res.data; // mong đợi { status, access_token }
+    const res = await axios.post(
+        `${API}/user/refresh-token`,
+        {},
+        { withCredentials: true },
+    );
+    return res.data;
 };
 // Logout
 export const logoutUser = async () => {
     const res = await axios.post(
-        `${API}/user/log-out`,
+        `${API}/api/user/log-out`,
         {},
-        { withCredentials: true }
+        { withCredentials: true },
     );
     return res.data;
 };
 // UPdate
 export const updateUser = async (id, data, access_token) => {
     const res = await axiosJWT.put(
-        `${API}/user/update-user/${id}`,
+        `${API}/api/user/update-user/${id}`,
         data,
         {
             headers: { Authorization: `Bearer ${access_token}` },
         },
         {},
-        { withCredentials: true }
+        { withCredentials: true },
     );
     return res.data;
 };
 // Deleted
 export const deleteUser = async (id, data, access_token) => {
     const res = await axiosJWT.delete(
-        `${API}/user/delete-user/${id}`,
+        `${API}/api/user/delete-user/${id}`,
         data,
         {
             headers: { Authorization: `Bearer ${access_token}` },
         },
         {},
-        { withCredentials: true }
+        { withCredentials: true },
     );
     return res.data;
 };
 // Delete many
 export const deleteManyUser = async (ids, access_token) => {
     const res = await axiosJWT.post(
-        `${API}/user/delete-many`,
+        `${API}/api/user/delete-many`,
         ids,
         {
             headers: { Authorization: `Bearer ${access_token}` },
         },
         {},
-        { withCredentials: true }
+        { withCredentials: true },
     );
     return res.data;
 };
@@ -116,7 +118,7 @@ axiosJWT.interceptors.response.use(
         if (
             (status === 401 || status === 403) &&
             !original._retry &&
-            !original.url?.endsWith("/user/refresh-token")
+            !original.url?.endsWith("/api/user/refresh-token")
         ) {
             original._retry = true;
 
@@ -154,5 +156,5 @@ axiosJWT.interceptors.response.use(
         }
 
         return Promise.reject(error);
-    }
+    },
 );

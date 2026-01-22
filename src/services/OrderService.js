@@ -16,35 +16,35 @@ export const createOrder = async (data, access_token) => {
     // console.log("ID:", id);
     //  console.log("Token:", access_token);
     //  console.log("data:", data);
-    const res = await axiosJWT.post(`${API}/order/create`, data, {
+    const res = await axiosJWT.post(`${API}/api/order/create`, data, {
         headers: { Authorization: `Bearer ${access_token}` },
     });
     return res.data;
 };
 
 export const getOrderByUserId = async (id, access_token) => {
-    const res = await axiosJWT.get(`${API}/order/get-order-details/${id}`, {
+    const res = await axiosJWT.get(`${API}/api/order/get-order-details/${id}`, {
         headers: { Authorization: `Bearer ${access_token}` },
     });
     return res.data;
 };
 
 export const getOrderById = async (orderId, access_token) => {
-    const res = await axiosJWT.get(`${API}/order/get-order-by-id/${orderId}`, {
+    const res = await axiosJWT.get(`${API}/api/order/get-order-by-id/${orderId}`, {
         headers: { Authorization: `Bearer ${access_token}` },
     });
     return res.data;
 };
 
 export const cancelOrder = async (orderId, access_token) => {
-    const res = await axiosJWT.delete(`${API}/order/cancel-order/${orderId}`, {
+    const res = await axiosJWT.delete(`${API}/api/order/cancel-order/${orderId}`, {
         headers: { Authorization: `Bearer ${access_token}` },
     });
     return res.data;
 };
 
 export const getAllOrder = async (access_token) => {
-    const res = await axiosJWT.get(`${API}/order/get-all-order`, {
+    const res = await axiosJWT.get(`${API}/api/order/get-all-order`, {
         headers: { Authorization: `Bearer ${access_token}` },
     });
     return res.data;

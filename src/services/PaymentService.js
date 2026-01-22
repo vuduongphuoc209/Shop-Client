@@ -6,7 +6,7 @@ import { axiosJWT } from "./UserService";
  */
 const getConfig = async () => {
     try {
-        const { data } = await axiosJWT.get("/payment/config");
+        const { data } = await axiosJWT.get("/api/payment/config");
         return data; // { status: 'OK', data: CLIENT_ID }
     } catch (error) {
         console.warn(
@@ -26,7 +26,7 @@ const getConfig = async () => {
  * Authorization handled by axiosJWT interceptor
  */
 const createPayPalOrder = async (payload) => {
-    const { data } = await axiosJWT.post("/payment/create-paypal", payload);
+    const { data } = await axiosJWT.post("/api/payment/create-paypal", payload);
     return data;
 };
 
