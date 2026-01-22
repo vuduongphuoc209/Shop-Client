@@ -181,31 +181,39 @@ const PaymentPage = () => {
 
     //  func calculate
     const priceMemo = useMemo(() => {
-        const result = order?.orderItemsSelected?.reduce((total, cur) => {
-            return total + cur.price * cur.amount;
+        if (!order?.orderItemsSelected || order.orderItemsSelected.length === 0) {
+            return 0;
+        }
+        const result = order.orderItemsSelected.reduce((total, cur) => {
+            const price = Number(cur?.price) || 0;
+            const amount = Number(cur?.amount) || 0;
+            return total + price * amount;
         }, 0);
-        return result;
+        return result || 0;
     }, [order]);
 
     const priceDiscountMemo = useMemo(() => {
-        const result = order?.orderItemsSelected?.reduce((total, cur) => {
-            return total + cur.discount * cur.amount;
-        }, 0);
-        if (Number(result)) {
-            return result;
+        if (!order?.orderItemsSelected || order.orderItemsSelected.length === 0) {
+            return 0;
         }
-        return 0;
+        const result = order.orderItemsSelected.reduce((total, cur) => {
+            const discount = Number(cur?.discount) || 0;
+            const amount = Number(cur?.amount) || 0;
+            return total + discount * amount;
+        }, 0);
+        return Number(result) || 0;
     }, [order]);
 
     const diliveryPriceMemo = useMemo(() => {
-        if (priceMemo === 0) return 0;
-        if (priceMemo < 1_000_000) {
+        const price = Number(priceMemo) || 0;
+        if (price === 0) return 0;
+        if (price < 1_000_000) {
             return 100_000;
         }
-        if (priceMemo >= 5_000_000 && priceMemo <= 10_000_000) {
+        if (price >= 5_000_000 && price <= 10_000_000) {
             return 300_000;
         }
-        if (priceMemo > 10_000_000) {
+        if (price > 10_000_000) {
             return 500_000;
         }
         // khoảng 1tr – dưới 5tr (chưa định nghĩa rõ)
@@ -213,11 +221,11 @@ const PaymentPage = () => {
     }, [priceMemo]);
 
     const totalPriceMemo = useMemo(() => {
-        const result =
-            priceMemo -
-            (priceMemo * priceDiscountMemo) / 100 +
-            diliveryPriceMemo;
-        return result;
+        const price = Number(priceMemo) || 0;
+        const discount = Number(priceDiscountMemo) || 0;
+        const shipping = Number(diliveryPriceMemo) || 0;
+        const result = price - (price * discount) / 100 + shipping;
+        return result || 0;
     }, [priceMemo, priceDiscountMemo, diliveryPriceMemo]);
 
     //   console.log("order:", order);
