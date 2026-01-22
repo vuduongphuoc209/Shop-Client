@@ -7,7 +7,6 @@ const ProductDetailPage = () => {
     return (
         <div
             style={{
-               
                 background: "#efefef",
             }}
         >

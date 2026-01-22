@@ -1,5 +1,5 @@
 .container-product {
-    padding: 24px;
+    padding: 24px 120px;
     background-color: var(--color-gray-1);
 
     @media (max-width: 768px) {
@@ -365,6 +365,7 @@
 
         @media (max-width: 768px) {
             height: 44px;
+            padding: 10px 0;
             font-size: 15px;
             border-radius: 8px;
         }
@@ -424,6 +425,7 @@
         @media (max-width: 768px) {
             height: 44px;
             font-size: 15px;
+            padding: 8px 0;
             border-radius: 8px;
         }
 
