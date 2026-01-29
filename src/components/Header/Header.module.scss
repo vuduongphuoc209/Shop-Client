@@ -1,7 +1,8 @@
 .header-container {
-    position: sticky;
+    position: fixed;
     top: 0;
     z-index: 100;
+    width: -webkit-fill-available;
 }
 
 /* Desktop Layout - Ẩn mobile layout */
