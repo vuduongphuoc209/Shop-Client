@@ -51,7 +51,7 @@ function AdminPage() {
     return (
         <>
             <Header isHiddenCart isHiddenSearch />
-            <div style={{ display: "flex" }}>
+            <div style={{ display: "flex", marginTop: "66px" }}>
                 <Menu
                     onClick={onClick}
                     style={{
