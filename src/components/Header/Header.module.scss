@@ -1,8 +1,15 @@
 .header-container {
     position: fixed;
     top: 0;
-    z-index: 100;
-    width: -webkit-fill-available;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    width: 100%;
+}
+
+/* Spacer để tránh header che mất nội dung khi dùng fixed */
+.header-spacer {
+    height: 72px; /* chỉnh cho khớp chiều cao header thực tế nếu cần */
 }
 
 /* Desktop Layout - Ẩn mobile layout */
