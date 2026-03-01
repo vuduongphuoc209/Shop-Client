@@ -1,15 +1,14 @@
 .card {
-    position: relative;
-    border-radius: 12px !important;
+     position: relative;
+    border-radius: 20px !important;
     overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-    width: auto;
-    background: var(--color-white);
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    transition: all 0.35s cubic-bezier(.4,0,.2,1);
 
     &:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        transform: translateY(-8px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
     }
 
     /* ===== DISABLED ===== */
@@ -35,17 +34,19 @@
     /* ===== IMAGE ===== */
     .image-container {
         position: relative;
-        width: 100%;
-        height: 250px;
-        overflow: hidden;
-        background: #fafafa;
+        height: 260px;
+        background: linear-gradient(180deg, #f9fafb, #ffffff);
 
         .card-image {
             width: 100%;
             height: 100%;
             object-fit: contain;
-            transition: transform 0.3s ease;
+            transition: transform 0.5s ease;
         }
+    }
+
+    &:hover .card-image {
+        transform: scale(1.08);
     }
 
     /* ===== BADGE ===== */
@@ -69,13 +70,10 @@
 
     /* ===== PRODUCT NAME ===== */
     .product-name {
-        font-size: 16px;
+         font-size: 15px;
         font-weight: 600;
-        color: var(--color-black);
-        margin: 4px 0 6px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
+        color: #111827;
+        margin-bottom: 6px;
     }
 
     /* ===== RATING ===== */
@@ -103,24 +101,22 @@
     }
 
     /* ===== PRICE ===== */
-    .price-row {
-        display: flex;
-        align-items: center;
-        gap: 10px;
+   .price-row {
+        margin-top: 8px;
 
         .current-price {
-            font-size: 16px;
-            font-weight: 600;
-            color: var(--color-red);
+            font-size: 17px;
+            font-weight: 700;
+            color: #111827;
         }
 
         .discount {
-            font-size: 13px;
-            background-color: #fdecea;
-            color: var(--color-red);
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-weight: 500;
+            margin-left: 8px;
+            background: #111827;
+            color: #fff;
+            border-radius: 6px;
+            padding: 3px 8px;
+            font-size: 11px;
         }
     }
 }

@@ -18,13 +18,14 @@
 .type-product {
     display: flex;
     align-items: center;
-    gap: 28px;
-    padding: 16px 0;
-    margin-bottom: 20px;
+    gap: 20px;
+    padding: 18px 24px;
+    margin-bottom: 32px;
 
-    background: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
 
     overflow-x: auto;
     scrollbar-width: none;
@@ -36,26 +37,26 @@
 
 /* Mỗi TypeProduct (nên có class bên trong component) */
 .type-product > * {
-    padding: 8px 18px;
+    padding: 10px 20px;
     border-radius: 999px;
-    background-color: #f5f5f5;
+    background: linear-gradient(135deg, #f3f4f6, #ffffff);
     font-weight: 500;
-    color: #333;
+    color: #111827;
     cursor: pointer;
-    white-space: nowrap;
-    transition: all 0.25s ease;
+    transition: all 0.3s ease;
 
     &:hover {
-        background-color: #000;
+        background: #111827;
         color: #fff;
-        transform: translateY(-2px);
+        transform: translateY(-3px);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
     }
 }
 
 /* ================= SLIDER ================= */
 .slider {
-    padding: 32px 120px 20px;
-    background: linear-gradient(180deg, #f5f5f7 0%, #ffffff 60%);
+    padding: 48px 120px 40px;
+    background: radial-gradient(circle at top, #f8fafc 0%, #ffffff 60%);
 }
 
 /* Wrapper carousel */
@@ -117,33 +118,24 @@
 
 /* ================= LOAD MORE BUTTON ================= */
 .button {
-    width: 260px;
-    height: 42px;
-    margin-top: 32px;
+    width: 240px;
+    height: 46px;
+    margin-top: 40px;
 
     border-radius: 999px;
-    border: 1px solid #000;
+    border: none;
 
-    background-color: transparent;
-    color: #000;
+    background: #111827;
+    color: #fff;
     font-weight: 600;
     letter-spacing: 0.5px;
 
-    transition: all 0.25s ease;
+    transition: all 0.3s ease;
 
     &:hover {
-        background-color: #000;
-        color: #fff;
-    }
-
-    &:disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
-
-        &:hover {
-            background-color: transparent;
-            color: #000;
-        }
+        background: #000;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.25);
     }
 }
 

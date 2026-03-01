@@ -43,7 +43,7 @@ const AuthForm = ({ mode = "signIn", onSubmit, mutation }) => {
   // console.log("mutation.data", mutation.data);
   // console.log("mutation.error", mutation.error);
 
-  const { data, isPending, isSuccess } = mutation;
+  const { data, isPending, isSuccess, isError, error } = mutation;
 
   useEffect(() => {
     // console.log("location state:", location.state);
@@ -74,7 +74,12 @@ const AuthForm = ({ mode = "signIn", onSubmit, mutation }) => {
     if (isSuccess && (data?.status === "ERR" || data?.status === "ERROR")) {
       message.error(data?.message || "Thao tác thất bại");
     }
-  }, [isSuccess, data]);
+    if (isError) {
+      const serverMessage =
+        error?.response?.data?.message || error?.message || "Thao tác thất bại";
+      message.error(serverMessage);
+    }
+  }, [isSuccess, data, isError, error]);
 
   // ========= //
   const handleGetDetailsUser = async (id, token) => {
@@ -185,8 +190,13 @@ const AuthForm = ({ mode = "signIn", onSubmit, mutation }) => {
 
         {/* Nút Submit */}
         {/* Error message */}
-        {(data?.status === "ERR" || data?.status === "ERROR") && (
-          <span style={{ color: "red" }}>{data?.message}</span>
+        {(data?.status === "ERR" ||
+          data?.status === "ERROR" ||
+          (isError &&
+            (error?.response?.data?.message || error?.message))) && (
+          <span style={{ color: "red" }}>
+            {data?.message || error?.response?.data?.message || error?.message}
+          </span>
         )}
 
         <Loading isLoading={isPending}>

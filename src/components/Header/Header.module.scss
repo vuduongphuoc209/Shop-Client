@@ -27,8 +27,10 @@
 }
 
 .wrapper {
-    padding: 12px 12px;
-    background: linear-gradient(90deg, #0f0f0f, #1a1a1a);
+    padding: 14px 24px;
+    background: rgba(15, 15, 15, 0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
     display: flex;
     align-items: center;
     flex-wrap: nowrap;
@@ -94,14 +96,15 @@
         }
 
         .wrapper-account--icon {
-            font-size: 26px;
-            color: #ffffff;
-            transition: color 0.2s ease;
+    font-size: 24px;
+    color: #ffffff;
+    transition: all 0.3s ease;
 
-            &:hover {
-                color: var(--color-blue);
-            }
-        }
+    &:hover {
+        color: #60a5fa;
+        transform: translateY(-2px);
+    }
+}
     }
 }
 
@@ -220,9 +223,22 @@
                 align-items: center;
                 justify-content: center;
                 gap: 4px;
-                padding: 4px 12px;
-                min-width: 90px; /* Tăng độ rộng tối thiểu để dễ bấm */
+                padding: 8px 16px;
+                min-width: 100px; /* Tăng độ rộng tối thiểu để dễ bấm */
+                min-height: 60px; /* Tăng chiều cao để dễ bấm */
                 cursor: pointer;
+                border-radius: 12px; /* Thêm border-radius để dễ nhìn */
+                transition: all 0.2s ease; /* Thêm transition cho mượt mà */
+
+                &:hover {
+                    background: rgba(255, 255, 255, 0.08); /* Thêm hover effect */
+                    transform: scale(1.02); /* Thêm hiệu ứng scale nhẹ */
+                }
+
+                &:active {
+                    background: rgba(255, 255, 255, 0.12); /* Thêm active effect */
+                    transform: scale(0.98); /* Thêm hiệu ứng press */
+                }
 
                 // Cố định kích thước icon trên Tablet
                 .wrapper-account--icon {
@@ -251,7 +267,9 @@
         .wrapper-col--account {
             .wrapper-account,
             .wrapper-cart {
-                min-width: 80px;
+                min-width: 85px;
+                min-height: 55px;
+                padding: 6px 12px;
 
                 .wrapper-account--icon {
                     font-size: 26px !important; // Kích thước vừa vặn cho Mobile
@@ -272,8 +290,9 @@
         .wrapper-col--account {
             .wrapper-account,
             .wrapper-cart {
-                min-width: 70px;
-                padding: 4px 8px;
+                min-width: 75px;
+                min-height: 50px;
+                padding: 6px 10px;
 
                 .wrapper-account--icon {
                     font-size: 24px !important; // Vẫn đủ lớn để nhìn thấy
@@ -283,7 +302,7 @@
                 > div {
                     font-size: 10px;
                     max-width: 65px;
-                    overflow: hidden;
+                    // overflow: hidden;
                     text-overflow: ellipsis;
                 }
             }
