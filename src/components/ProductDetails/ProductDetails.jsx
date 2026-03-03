@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useLocation, useNavigate } from "react-router-dom";
+import { createStaticHandler, useLocation, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { MinusOutlined, PlusOutlined } from "@ant-design/icons";
 import { Row, Col, Image, InputNumber, Rate } from "antd";
@@ -79,6 +79,15 @@ function ProductDetailsComponent({ isProduct }) {
         }
     };
     // console.log("productDetails", productDetails, user);
+    
+
+    const handleChangeAddress = () => {
+        message.warning("Hãy chọn mua và vào giỏ hàng để đổi địa chỉ !!!")
+    }
+
+    const handlePayLater = () => {
+        message.info("Chức năng chưa được phát triển , hãy đọi thêm nhé!")
+    }
 
     const isOutOfStock = useMemo(() => {
         const stock = productDetails?.data?.countInStock || 0;
@@ -197,7 +206,7 @@ function ProductDetailsComponent({ isProduct }) {
                             <span className={cx("address-text")}>
                                 {user?.address}
                             </span>
-                            <span className={cx("change-address")}>
+                            <span onClick={handleChangeAddress} className={cx("change-address")}>
                                 Đổi địa chỉ
                             </span>
                         </div>
@@ -275,6 +284,7 @@ function ProductDetailsComponent({ isProduct }) {
                                 disabled={isOutOfStock}
                             />
                             <ButtonComponent
+                                onClick={handlePayLater}
                                 className={cx("button-product__style_add")}
                                 size={40}
                                 textButton={"Tra Sau"}

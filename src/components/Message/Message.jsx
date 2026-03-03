@@ -8,8 +8,12 @@ const error = (mes = "Error") => {
     message.error(mes);
 };
 
+const info = (mes = 'Info') => {
+    message.info(mes)
+}
+
 const warning = (mes = "Warning") => {
     message.warning(mes);
 };
 
-export { success, error, warning };
+export { success, error, warning , info}; 

@@ -50,7 +50,14 @@
         padding: 0 40px;
     }
 
+     .col-navbar {
+        display: none;
+        
+    }
+
     .product {
+        flex: 100%;
+        max-width: 100%;
         .card-container {
             grid-template-columns: repeat(2, 1fr);
         }
@@ -64,6 +71,7 @@
 
     .col-navbar {
         display: none;
+        
     }
 
     .product {
