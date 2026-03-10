@@ -1,5 +1,6 @@
 import React from "react";
 import HeaderComponent from "@/components/Header";
+import FooterComponent from "@/components/Footer";
 
 const DefaultComponent = ({ children }) => {
     return (
@@ -11,6 +12,7 @@ const DefaultComponent = ({ children }) => {
             <div style={{ height: "72px" }} />
 
             {children}
+            <FooterComponent />
         </>
     );
 };

@@ -20,7 +20,7 @@ const cx = classNames.bind(styles);
 const HomePage = () => {
     const searchProduct = useSelector((state) => state?.product?.search);
     const searchDebounce = useDebounce(searchProduct, 500);
-    const [limit, setLimit] = useState(4);
+    const [limit, setLimit] = useState(8);
     const [typeProducts, setTypeProducts] = useState([]);
     // const arr = [
     //   "Mac",
@@ -110,10 +110,11 @@ const HomePage = () => {
                         textButton="More..."
                         type="outline"
                         className={cx("button")}
-                        onClick={() => setLimit((prev) => prev + 4)}
+                        onClick={() => setLimit((prev) => prev + 8)}
                     />
                 </div>
             </div>
+            
         </Loading>
     );
 };

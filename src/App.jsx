@@ -81,6 +81,7 @@ const App = () => {
                         {routes.map((route, index) => {
                             const Page = route.page;
                             const Layout = route.isShowHeader
+                                && route.isShowFooter
                                 ? DefaultComponent
                                 : React.Fragment;
                             const isCheckAuth =

@@ -13,71 +13,85 @@ import OrderSuccess from "../pages/OrderSuccess/OrderSuccess";
 import MyOrderPage from "../pages/MyOrder/MyOrder";
 import DetailsOrderPage from "../pages/DetailOrder/DetailOrder";
 
+
 export const routes = [
   {
     path: "/",
     page: HomePage,
     isShowHeader: true,
+    isShowFooter: true,
   },
   {
     path: "/order",
     page: OrderPage,
     isShowHeader: true,
+    isShowFooter: true,
   },
   {
     path: "/my-order",
     page: MyOrderPage,
     isShowHeader: true,
+    isShowFooter: true,
   },
   {
     path: "/details-order/:id",
     page: DetailsOrderPage,
     isShowHeader: true,
+    isShowFooter: true,
   },
   {
     path: "/payment",
     page: PaymentPage,
     isShowHeader: true,
+    isShowFooter: true,
   },
   {
     path: "/orderSuccess",
     page: OrderSuccess,
     isShowHeader: true,
+    isShowFooter: true,
   },
   {
     path: "/products",
     page: ProductsPage,
     isShowHeader: true,
+    isShowFooter: true,
   },
   {
     path: "/product/:type",
     page: TypeProductPage,
     isShowHeader: true,
+    isShowFooter: true,
   },
   {
     path: "/sign-in",
     page: SignInPage,
     isShowHeader: false,
+    isShowFooter: false,
   },
   {
     path: "/sign-up",
     page: SignUpPage,
     isShowHeader: false,
+    isShowFooter: false,
   },
   {
     path: "/product-detail/:id",
     page: ProductDetailPage,
     isShowHeader: true,
+    isShowFooter: true,
   },
   {
     path: "/profile-user",
     page: Profile,
     isShowHeader: true,
+    isShowFooter: false,
   },
   {
     path: "*",
     page: NotFoundPage,
     isShowHeader: false,
+    isShowFooter: false,
   },
   // admin
   {

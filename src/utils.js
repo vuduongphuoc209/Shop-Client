@@ -49,7 +49,7 @@ export const converDataChart = (data = [], key) => {
     });
 
     return Object.keys(map).map((item) => ({
-        name: item, // ✅ GIỮ KEY
+        name: item, //  GIỮ KEY
         value: map[item],
     }));
 };
