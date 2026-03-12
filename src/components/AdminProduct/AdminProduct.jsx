@@ -83,7 +83,9 @@ function AdminProduct() {
     const queryClient = useQueryClient();
 
     // ----------------- Mutations -----------------
-    const mutationCreate = useMutationHooks(ProductService.createProduct);
+    const mutationCreate = useMutationHooks((data) =>
+        ProductService.createProduct(data, user?.access_token)
+    );
     const mutationUpdate = useMutationHooks(({ id, token, ...data }) =>
         ProductService.updateProduct(id, data, token)
     );
@@ -237,7 +239,14 @@ function AdminProduct() {
                     }
                 })();
             },
-            onError: () => message.error("Tạo sản phẩm thất bại"),
+            onError: (err) => {
+                const status = err?.response?.status;
+                if (status === 401 || status === 403) {
+                    message.error("Bạn cần đăng nhập tài khoản Admin để tạo sản phẩm");
+                    return;
+                }
+                message.error("Tạo sản phẩm thất bại");
+            },
         });
     };
 

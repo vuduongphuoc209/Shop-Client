@@ -37,9 +37,11 @@ export const getProductType = async (type, page, limit) => {
     return res.data;
 };
 //  create new product
-export const createProduct = async (data) => {
+export const createProduct = async (data, access_token) => {
     // console.log("API createProduct payload:", data);
-    const res = await axios.post(`${BASE_URL}/api/product/create`, data, {
+    const token = access_token || localStorage.getItem("access_token");
+    const res = await axiosJWT.post(`/api/product/create`, data, {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
         withCredentials: true,
     });
     // console.log("API createProduct response:", res.data);

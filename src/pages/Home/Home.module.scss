@@ -55,7 +55,7 @@
 
 /* ================= SLIDER ================= */
 .slider {
-    padding: 48px 120px 40px;
+    padding: 0px 120px 40px;
     background: radial-gradient(circle at top, #f8fafc 0%, #ffffff 60%);
 }
 
@@ -100,7 +100,6 @@
 /* ================= CARD GRID ================= */
 .card {
     margin-top: 32px;
-
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 24px;
@@ -142,6 +141,37 @@
 /* ================= RESPONSIVE ================= */
 /* Desktop Large */
 @media (max-width: 1400px) {
+    .product-text {
+    font-size: 16px;
+    margin-top: 30px;
+
+    background: var(--gradient);
+    background-size: 200% auto;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: textGradient 2s linear infinite;
+}
+
+/* từng loại màu */
+
+.product-title {
+    --gradient: linear-gradient(90deg, #d7e0dc, #6d6e6e, #00ff8800);
+}
+
+.product-bestselling {
+    --gradient: linear-gradient(90deg, #73e2b0, #62dddd, #45cbe200);
+}
+
+.product-discount {
+    --gradient: linear-gradient(90deg, #e0902f, #f03f3f, #c2191900);
+}
+
+.product-new {
+    --gradient: linear-gradient(90deg, #74a0e3, #8460e8, #98429e00);
+}
     .card {
         grid-template-columns: repeat(4, 1fr);
         gap: 20px;
@@ -256,5 +286,14 @@
         height: 40px;
         font-size: 14px;
         margin-top: 20px;
+    }
+}
+
+@keyframes textGradient {
+    0% {
+        background-position: 0% center;
+    }
+    100% {
+        background-position: 200% center;
     }
 }

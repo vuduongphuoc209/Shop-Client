@@ -3,7 +3,8 @@ import classNames from "classnames/bind";
 import styles from "./Home.module.scss";
 import TypeProduct from "@/components/TypeProduct";
 import SliderComponent from "@/components/Slider";
-import CardComponent from "@/components/Card";
+// import CardComponent from "@/components/Card";
+import ProductSection from "@/components/ProductSection";
 // Image Slider
 import SlideIphone from "@/assets/images/slider/iphone.jpg";
 import SlideAppWatch from "@/assets/images/slider/appwatch.jpg";
@@ -21,6 +22,7 @@ const HomePage = () => {
     const searchProduct = useSelector((state) => state?.product?.search);
     const searchDebounce = useDebounce(searchProduct, 500);
     const [limit, setLimit] = useState(8);
+    const sectionLimit = 50;
     const [typeProducts, setTypeProducts] = useState([]);
     // const arr = [
     //   "Mac",
@@ -47,8 +49,14 @@ const HomePage = () => {
         // console.log("All Type Product:", res); // DEBUG
     };
 
-    const { data: products, isPending } = useQuery({
+    const { data: productsMain, isPending: isPendingMain } = useQuery({
         queryKey: ["products", searchDebounce, limit],
+        queryFn: fetchProductAll,
+        gcTime: 0,
+    });
+
+    const { data: productsSection, isPending: isPendingSection } = useQuery({
+        queryKey: ["products-section", searchDebounce, sectionLimit],
         queryFn: fetchProductAll,
         gcTime: 0,
     });
@@ -60,8 +68,20 @@ const HomePage = () => {
         fetchAllTypeProduct();
     }, []);
 
+   const allProducts = productsSection?.data || [];
+
+    // sản phẩm bán chạy
+    const bestSellingProducts = allProducts.filter(
+    (product) => product.sellCount > 3
+    );
+
+    // sản phẩm khuyến mãi
+    const discountProducts = allProducts.filter(
+    (product) => Number(product.discount) > 20
+    );
+
     return (
-        <Loading isLoading={isPending}>
+        <Loading isLoading={isPendingMain || isPendingSection}>
             <div className={cx("type-product-wrapper")}>
                 <div className={cx("type-product")}>
                     {typeProducts.map((item) => {
@@ -76,25 +96,24 @@ const HomePage = () => {
                     effect="fade"
                     arrImages={[SlideIphone, SlideAppWatch, SlideMacBook]}
                 />
-                <div className={cx("card")}>
-                    {products?.data?.map((product) => {
-                        return (
-                            <CardComponent
-                                key={product._id}
-                                countInStock={product.countInStock}
-                                description={product.description}
-                                image={product.image}
-                                name={product.name}
-                                price={product.price}
-                                rating={product.rating}
-                                type={product.type}
-                                discount={product.discount}
-                                sellCount={product.sellCount}
-                                id={product._id}
-                            />
-                        );
-                    })}
-                </div>
+                    <ProductSection
+                    title="🔥 Bán Chạy Nhất"
+                    products={bestSellingProducts}
+                    variant="carousel"
+                    />
+
+                    <ProductSection
+                    title="💸 Sản Phẩm Khuyến Mãi"
+                    products={discountProducts}
+                    variant="carousel"
+                    />
+
+                    <ProductSection
+                    title="🛍 Sản Phẩm"
+                    products={productsMain?.data}
+                    />
+
+                {/* Button */}
                 <div
                     style={{
                         width: "100%",
@@ -104,8 +123,8 @@ const HomePage = () => {
                 >
                     <ButtonComponent
                         disabled={
-                            products?.total === products?.data?.length ||
-                            products?.totalPage === 1
+                            productsMain?.total === productsMain?.data?.length ||
+                            productsMain?.totalPage === 1
                         }
                         textButton="More..."
                         type="outline"

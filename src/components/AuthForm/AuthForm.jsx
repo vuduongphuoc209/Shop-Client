@@ -208,17 +208,11 @@ const AuthForm = ({ mode = "signIn", onSubmit, mutation }) => {
             {isSignUp ? "Sign Up" : "Sign In"}
           </button>
         </Loading>
-        <div className={cx("divider")}>
+        {/* <div className={cx("divider")}>
           <span>or continue with</span>
-        </div>
+        </div> */}
         {/* Google button */}
-        <div className={cx("social-buttons")}>
-          <button type="button" className={cx("btn", "google")}>
-            <IconGoogle />
-            Google
-          </button>
-        </div>
-
+       
         <p className={cx("signup-text")}>
           {isSignUp ? "Already have an account?" : "Don't have an account?"}{" "}
           <span onClick={handNavigate} className={cx("signup-link")}>
