@@ -72,12 +72,12 @@ const HomePage = () => {
 
     // sản phẩm bán chạy
     const bestSellingProducts = allProducts.filter(
-    (product) => product.sellCount > 3
+    (product) => product.sellCount > 5
     );
 
     // sản phẩm khuyến mãi
     const discountProducts = allProducts.filter(
-    (product) => Number(product.discount) > 20
+    (product) => Number(product.discount) > 10
     );
 
     return (

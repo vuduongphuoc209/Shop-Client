@@ -440,6 +440,20 @@ function AdminProduct() {
             {
                 title: "Description",
                 dataIndex: "description",
+                key: "description",
+  width: 300,   
+   render: (text) => (
+    <div
+      style={{
+        maxWidth: 300,
+        overflow: "hidden",
+        textOverflow: "ellipsis",
+        whiteSpace: "nowrap",
+      }}
+    >
+      {text}
+    </div>
+  ),
                 //  ...getColumnSearchProps("description"),
             },
             {
@@ -652,7 +666,7 @@ function AdminProduct() {
                                 rows={4}
                                 placeholder="Nhập mô tả chi tiết về sản phẩm (tính năng, thông số kỹ thuật, ưu điểm...)"
                                 showCount
-                                maxLength={500}
+                                maxLength={1000}
                             />
                         </Form.Item>
 
@@ -889,7 +903,9 @@ function AdminProduct() {
                                 rows={5}
                                 placeholder="Nhập mô tả chi tiết về sản phẩm (tính năng, thông số kỹ thuật, ưu điểm...)"
                                 showCount
-                                maxLength={500}
+                                maxLength={10000}
+                                autoSize={{ minRows: 5, maxRows: 10 }}
+  style={{ maxWidth: 500 }}
                             />
                         </Form.Item>
 
