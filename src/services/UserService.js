@@ -4,6 +4,11 @@ const API = import.meta.env.VITE_API_URL_BACKEND;
 
 // Helper function to normalize base URL - remove trailing /api if exists
 const getBaseURL = () => {
+    const host = typeof window !== "undefined" ? window.location.hostname : "";
+    if (host === "localhost" || host === "127.0.0.1") {
+        return "http://localhost:8001";
+    }
+
     const base = API || "";
     // Remove trailing /api if it exists
     return base.endsWith("/api") ? base.slice(0, -4) : base;
@@ -20,6 +25,15 @@ export const loginUser = async (data) => {
     const res = await axios.post(`${BASE_URL}/api/user/sign-in`, data, {
         withCredentials: true,
     });
+    return res.data;
+};
+
+export const googleSignIn = async (credential) => {
+    const res = await axios.post(
+        `${BASE_URL}/api/user/google-sign-in`,
+        { credential },
+        { withCredentials: true },
+    );
     return res.data;
 };
 // Đăng ký (không bắt buộc cookie)

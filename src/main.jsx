@@ -12,6 +12,7 @@ import "slick-carousel/slick/slick-theme.css";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { PayPalScriptProvider } from "@paypal/react-paypal-js";
+import { GoogleOAuthProvider } from "@react-oauth/google";
 import PaymentService from "./services/PaymentService";
 import { useState, useEffect } from "react";
 
@@ -40,9 +41,11 @@ const RootApp = () => {
         <QueryClientProvider client={queryClient}>
             <Provider store={store}>
                 <PersistGate loading={null} persistor={persistor}>
-                    <PayPalScriptProvider options={{ "client-id": clientId }}>
-                        <App />
-                    </PayPalScriptProvider>
+                    <GoogleOAuthProvider clientId="263079252814-ks9lccnjrf34d2rvmt59eai1l8966iln.apps.googleusercontent.com">
+                        <PayPalScriptProvider options={{ "client-id": clientId }}>
+                            <App />
+                        </PayPalScriptProvider>
+                    </GoogleOAuthProvider>
                 </PersistGate>
             </Provider>
             <ReactQueryDevtools initialIsOpen={false} />

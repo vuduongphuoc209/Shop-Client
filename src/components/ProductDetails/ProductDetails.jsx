@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { createStaticHandler, useLocation, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { MinusOutlined, PlusOutlined } from "@ant-design/icons";
-import { Row, Col, Image, InputNumber, Rate } from "antd";
+import { Row, Col, Image, InputNumber, Rate , Tabs } from "antd";
 import imgProduct from "@/assets/images/product/img1.jpeg";
 import ButtonComponent from "@/components/Button";
 import * as ProductService from "../../services/ProductService";
@@ -212,16 +212,31 @@ function ProductDetailsComponent({ isProduct }) {
                         </div>
 
                         {/* Mô tả sản phẩm */}
-                        {productDetails?.data?.description && (
-                            <div className={cx("product-description")}>
-                                <h3 className={cx("description-title")}>
-                                    Thông tin sản phẩm
-                                </h3>
-                                <div className={cx("description-content")}>
-                                    {productDetails.data.description}
-                                </div>
-                            </div>
-                        )}
+                        <Tabs
+                            defaultActiveKey="description"
+                            className={cx("product-tabs")}
+                            items={[
+                                {
+                                    key: "description",
+                                    label: "Mô tả",
+                                    children: (
+                                        <div className={cx("description-content")}> 
+                                            {productDetails?.data?.description}
+                                        </div>
+                                    ),
+                                },
+                                {
+                                    key: "specifications",
+                                    label: "Thông số kỹ thuật",
+                                    children: (
+                                        <div className={cx("description-content")}>
+                                            {productDetails?.data?.specifications ||
+                                                "Chưa có thông số kỹ thuật"}
+                                        </div>
+                                    ),
+                                },
+                            ]}
+                        />
                         {/* Plugins */}
                         {/* <LikeButton
                             dataHref={

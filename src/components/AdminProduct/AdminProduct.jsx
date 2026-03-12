@@ -46,6 +46,8 @@ function AdminProduct() {
         name: "",
         price: "",
         description: "",
+        specifications: "", 
+        reviewContent: "",
         image: "",
         type: "",
         countInStock: "",
@@ -59,6 +61,8 @@ function AdminProduct() {
         countInStock: "",
         price: "",
         description: "",
+        specifications: "",  
+        reviewContent: "", 
         rating: "",
         discount: "",
         image: "",
@@ -124,6 +128,7 @@ function AdminProduct() {
         // console.log("discount type:", typeof values.discount, values.discount);
         const payload = {
             ...values,
+            specifications: values.specifications,
             image: stateProduct.image,
             price: Number(values.price),
             countInStock: Number(values.countInStock),
@@ -441,21 +446,39 @@ function AdminProduct() {
                 title: "Description",
                 dataIndex: "description",
                 key: "description",
-  width: 300,   
-   render: (text) => (
-    <div
-      style={{
-        maxWidth: 300,
-        overflow: "hidden",
-        textOverflow: "ellipsis",
-        whiteSpace: "nowrap",
-      }}
-    >
-      {text}
-    </div>
-  ),
+                width: 300,   
+                render: (text) => (
+                    <div
+                    style={{
+                        maxWidth: 80,
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                        whiteSpace: "nowrap",
+                    }}
+                    >
+                    {text}
+                    </div>
+                ),
                 //  ...getColumnSearchProps("description"),
             },
+            {
+    title: "Specifications",
+    dataIndex: "specifications",
+    width: 200,
+    render: (text) => (
+        <div
+            style={{
+                maxWidth: 80,
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                whiteSpace: "nowrap",
+            }}
+        >
+            {text}
+        </div>
+    ),
+},
+
             {
                 title: "Discount (%)",
                 dataIndex: "discount",
@@ -571,6 +594,7 @@ function AdminProduct() {
                         className={cx("product-form")}
                     >
                         <div className={cx("form-row")}>
+                            {/* Name */}
                             <Form.Item
                                 label="Tên sản phẩm"
                                 name="name"
@@ -584,7 +608,7 @@ function AdminProduct() {
                             >
                                 <InputComponent placeholder="Nhập tên sản phẩm" />
                             </Form.Item>
-
+                            {/* Type */}
                             <Form.Item
                                 label="Loại sản phẩm"
                                 name="type"
@@ -601,6 +625,7 @@ function AdminProduct() {
                         </div>
 
                         <div className={cx("form-row")}>
+                            {/* Price */}
                             <Form.Item
                                 label="Giá (VNĐ)"
                                 name="price"
@@ -627,7 +652,7 @@ function AdminProduct() {
                                     }
                                 />
                             </Form.Item>
-
+                            {/* Count in stock */}
                             <Form.Item
                                 label="Số lượng tồn kho"
                                 name="countInStock"
@@ -646,7 +671,7 @@ function AdminProduct() {
                                 />
                             </Form.Item>
                         </div>
-
+                        {/* Description */}
                         <Form.Item
                             label="Mô tả sản phẩm"
                             name="description"
@@ -671,6 +696,7 @@ function AdminProduct() {
                         </Form.Item>
 
                         <div className={cx("form-row")}>
+                            {/* Rating */}
                             <Form.Item
                                 label="Đánh giá (1-5)"
                                 name="rating"
@@ -690,7 +716,7 @@ function AdminProduct() {
                                     placeholder="1.0 - 5.0"
                                 />
                             </Form.Item>
-
+                            {/* Discount */}
                             <Form.Item
                                 label="Giảm giá (%)"
                                 name="discount"
@@ -710,8 +736,29 @@ function AdminProduct() {
                                     placeholder="0 - 100"
                                 />
                             </Form.Item>
-                        </div>
+                            {/* specifications */}
+                            <Form.Item
+                                label="Thông số kỹ thuật"
+                                name="specifications"
+                                rules={[
+                                    {
+                                        required: true,
+                                        message: "Vui lòng nhập thông số kỹ thuật",
+                                    },
+                                ]}
+                            >
+                                <TextArea
+                                    rows={4}
+                                    placeholder="Ví dụ:
+                            - Màn hình: OLED
+                            - Chip: Apple S11
+                            - Pin: 24h
+                            - Chống nước: IP68"
+                                />
+                            </Form.Item>
 
+                        </div>
+                        {/* Image */}
                         <Form.Item
                             label="Hình ảnh sản phẩm"
                             name="image"
@@ -752,7 +799,7 @@ function AdminProduct() {
                                 )}
                             </div>
                         </Form.Item>
-
+                        {/* Actions */}
                         <Form.Item className={cx("form-actions")}>
                             <Space>
                                 <Button
@@ -907,6 +954,13 @@ function AdminProduct() {
                                 autoSize={{ minRows: 5, maxRows: 10 }}
   style={{ maxWidth: 500 }}
                             />
+                        </Form.Item>
+
+                        <Form.Item
+                            label="Thông số kỹ thuật"
+                            name="specifications"
+                        >
+                            <TextArea rows={4} />
                         </Form.Item>
 
                         <div className={cx("form-row")}>

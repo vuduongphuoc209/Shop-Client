@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import styles from "./AuthForm.module.scss";
 import classNames from "classnames/bind";
-import { IconGoogle } from "@/assets/images/svg/index.jsx";
 import { useLocation, useNavigate } from "react-router-dom";
 import { EyeOutlined, EyeInvisibleOutlined } from "@ant-design/icons";
 import Loading from "../../components/Loading/Loading";
@@ -10,6 +9,7 @@ import * as message from "../../components/Message/Message";
 import { jwtDecode } from "jwt-decode";
 import { useDispatch } from "react-redux";
 import { updateUser } from "../../redux/slides/userSlide";
+import { GoogleLogin } from "@react-oauth/google";
 
 const cx = classNames.bind(styles);
 
@@ -94,6 +94,38 @@ const AuthForm = ({ mode = "signIn", onSubmit, mutation }) => {
 
   const handNavigate = () => {
     navigate(isSignUp ? "/sign-in" : "/sign-up");
+  };
+
+  const handleGoogleSuccess = async (credentialResponse) => {
+    try {
+      const credential = credentialResponse?.credential;
+      if (!credential) {
+        message.error("Đăng nhập Google thất bại");
+        return;
+      }
+
+      const data = await UserService.googleSignIn(credential);
+      if (data?.status !== "SUCCESS") {
+        message.error(data?.message || "Đăng nhập Google thất bại");
+        return;
+      }
+
+      const decoded = jwtDecode(data.access_token);
+      if (decoded?.id) {
+        await handleGetDetailsUser(decoded.id, data.access_token);
+      }
+      localStorage.setItem("access_token", data.access_token);
+      message.success("Đăng nhập Google thành công");
+
+      if (location?.state) {
+        navigate(location.state, { replace: true });
+        return;
+      }
+      navigate("/", { replace: true });
+    } catch (e) {
+      console.error(e);
+      message.error("Đăng nhập Google thất bại");
+    }
   };
 
   // console.log("isLoading", mutation.isLoading);
@@ -208,11 +240,18 @@ const AuthForm = ({ mode = "signIn", onSubmit, mutation }) => {
             {isSignUp ? "Sign Up" : "Sign In"}
           </button>
         </Loading>
-        {/* <div className={cx("divider")}>
+        <div className={cx("divider")}>
           <span>or continue with</span>
-        </div> */}
+        </div>
         {/* Google button */}
-       
+        {!isSignUp && (
+          <div className={cx("button-google")}>
+            <GoogleLogin
+              onSuccess={handleGoogleSuccess}
+              onError={() => message.error("Đăng nhập Google thất bại")}
+            />
+          </div>
+        )}
         <p className={cx("signup-text")}>
           {isSignUp ? "Already have an account?" : "Don't have an account?"}{" "}
           <span onClick={handNavigate} className={cx("signup-link")}>
