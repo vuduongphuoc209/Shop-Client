@@ -10,12 +10,14 @@ import { useMutationHooks } from "../../hooks/userMutationHook";
 import Loading from "../../components/Loading/Loading";
 import * as message from "../../components/Message/Message";
 import { Button, Upload } from "antd";
-import { UploadOutlined } from "@ant-design/icons";
+import { LeftOutlined, UploadOutlined } from "@ant-design/icons";
 import { getBase64 } from "../../utils";
+import { useNavigate } from "react-router-dom";
 
 const cx = classNames.bind(styles);
 
 const Profile = () => {
+    const navigate = useNavigate();
     const user = useSelector((state) => state.user);
     const [email, setEmail] = useState("");
     const [name, setName] = useState("");
@@ -87,7 +89,14 @@ const Profile = () => {
 
     return (
         <div className={cx("wrapper")}>
-            <h1 className={cx("wrapper_header")}>Thong tin nguoi dung</h1>
+            <div className={cx("wrapper_header-container")}>
+                <h1 className={cx("wrapper_header")}>
+                    <span onClick={() => navigate("/")}>
+                        <LeftOutlined />
+                    </span>
+                    Thông tin người dùng
+                </h1>
+            </div>
             <Loading isLoading={isPending}>
                 <div className={cx("wrapper_content-profile")}>
                     {/* Name */}

@@ -12,6 +12,7 @@ import ModalComponent from "../../components/Modal";
 import { useMutationHooks } from "../../hooks/userMutationHook";
 import * as message from "../../components/Message/Message";
 import { orderConstant } from "../../constant";
+import { LeftOutlined } from "@ant-design/icons";
 
 const cx = classNames.bind(styles);
 
@@ -82,7 +83,13 @@ const MyOrderPage = () => {
                         margin: "0 auto",
                     }}
                 >
-                    <h4>Đơn hàng của tôi</h4>
+                    <h4 className={cx("my-order-title")}>
+                        <span onClick={() => navigate("/")}>
+                            <LeftOutlined />
+                        </span>
+                        <p>📦</p>
+                        Đơn hàng của tôi
+                    </h4>
                     <div className={cx("wrapper-list-order")}>
                         {data?.data?.map((order) => {
                             return (

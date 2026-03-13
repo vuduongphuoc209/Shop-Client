@@ -9,10 +9,13 @@ import CardComponent from "@/components/Card";
 import styles from "./TypeProduct.module.scss";
 import * as ProductService from "@/services/ProductService";
 import Loading from "@/components/Loading/Loading";
+import { LeftOutlined } from "@ant-design/icons";
+import { useNavigate } from "react-router-dom";
 
 const cx = classNames.bind(styles);
 
 const TypeProductPage = () => {
+    const navigate = useNavigate();
     const searchProduct = useSelector((state) => state?.product?.search);
     const searchDebounce = useDebounce(searchProduct, 500);
     const { type } = useParams();
@@ -65,6 +68,12 @@ const TypeProductPage = () => {
     return (
         <Loading isLoading={loading}>
             <div className={cx("container")}>
+                <h2 className={cx("type-product-title")}>
+                    <span onClick={() => navigate('/')} className={cx("back-icon")}>
+                        <LeftOutlined />
+                    </span>
+                    Danh mục sản phẩm
+                </h2>
                 <div style={{ margin: "0 auto" }}>
                     <Row
                         gutter={[24, 24]}
@@ -73,12 +82,12 @@ const TypeProductPage = () => {
                         }}
                     >
                         {/* Navbar bên trái */}
-                        <Col span={4} className={cx("col-navbar")}>
+                        <Col span={6} className={cx("col-navbar")}>
                             <NavbarComponent />
                         </Col>
 
                         {/* Vùng sản phẩm và phân trang */}
-                        <Col span={20} className={cx("product")}>
+                        <Col span={18} className={cx("product")}>
                             {/* Vùng hiển thị các Card */}
                             <div className={cx("card-container")}>
                                 {/* Danh sách sản phẩm */}

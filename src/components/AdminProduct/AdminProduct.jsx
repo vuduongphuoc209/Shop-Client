@@ -121,6 +121,13 @@ function AdminProduct() {
         }
     }, [isOpenDrawer, stateProductDetails, detailForm]);
 
+    const formatType = (value) => {
+        if (typeof value !== "string") return value;
+        const v = value.trim();
+        if (!v) return v;
+        return v.charAt(0).toUpperCase() + v.slice(1).toLowerCase();
+    };
+
     // ----------------- Handlers -----------------
     const handleCreateProduct = (values) => {
         // console.log("onFinish values:", values);
@@ -129,6 +136,7 @@ function AdminProduct() {
         const payload = {
             ...values,
             specifications: values.specifications,
+            type: formatType(values.type),
             image: stateProduct.image,
             price: Number(values.price),
             countInStock: Number(values.countInStock),
@@ -260,6 +268,7 @@ function AdminProduct() {
             id: rowSelected,
             token: user.access_token,
             ...values,
+            type: formatType(values.type),
             price: Number(values.price),
             countInStock: Number(values.countInStock),
             rating: Number(values.rating),

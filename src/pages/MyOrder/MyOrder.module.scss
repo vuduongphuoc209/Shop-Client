@@ -16,11 +16,37 @@
     max-width: 1200px;
     margin: 0 auto;
 
-    h4 {
-      font-size: 24px;
-      font-weight: 700;
-      color: #1a1a1a;
-      margin-bottom: 20px;
+    .my-order-title {
+      display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  font-size: 22px;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0;
+
+  span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: #cde2e2;
+    color: #2563eb;
+
+    font-size: 18px;
+    transition: all 0.2s ease;
+  }
+
+  span:hover {
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+  }
 
       @media (max-width: 768px) {
         font-size: 20px;

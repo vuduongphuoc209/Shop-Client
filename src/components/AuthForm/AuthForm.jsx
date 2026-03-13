@@ -244,14 +244,12 @@ const AuthForm = ({ mode = "signIn", onSubmit, mutation }) => {
           <span>or continue with</span>
         </div>
         {/* Google button */}
-        {!isSignUp && (
           <div className={cx("button-google")}>
             <GoogleLogin
               onSuccess={handleGoogleSuccess}
               onError={() => message.error("Đăng nhập Google thất bại")}
             />
           </div>
-        )}
         <p className={cx("signup-text")}>
           {isSignUp ? "Already have an account?" : "Don't have an account?"}{" "}
           <span onClick={handNavigate} className={cx("signup-link")}>

@@ -11,10 +11,40 @@
 }
 
 .order-title {
-  font-size: 28px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  font-size: 26px;
   font-weight: 700;
-  margin-bottom: 6px;
-  color: #111;
+  color: #1f2937;
+
+  padding: 15px 0;
+}
+
+.back-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  border-radius: 8px;
+  background: #c3d8ed;
+
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.back-icon:hover {
+  background: #2563eb;
+  color: white;
+}
+
+.cart-icon {
+  font-size: 24px;
 }
 
 .order-subtitle {

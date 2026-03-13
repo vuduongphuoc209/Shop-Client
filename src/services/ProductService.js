@@ -33,10 +33,7 @@ export const getAllProduct = async (search, limit) => {
 };
 //  get product by type
 export const getProductType = async (type, page, limit) => {
-    let url = `${BASE_URL}/api/product/get-all?type=${type}&page=${page}&limit=${limit}`;
-    if (type && type.trim() !== "") {
-        url += `&filter=name:${type}`;
-    }
+    const url = `${BASE_URL}/api/product/get-all?type=${type}&page=${page}&limit=${limit}`;
     const res = await axios.get(url, { withCredentials: true });
     // console.log("getAllProduct response:", res.data); // DEBUG
     return res.data;

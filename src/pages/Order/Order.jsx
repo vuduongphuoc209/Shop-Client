@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { Button, Checkbox, Form, InputNumber } from "antd";
 import classNames from "classnames/bind";
 import styles from "./Order.module.scss";
-import { DeleteOutlined, MinusOutlined, PlusOutlined } from "@ant-design/icons";
+import { DeleteOutlined, LeftOutlined, MinusOutlined, PlusOutlined } from "@ant-design/icons";
 import ButtonComponent from "../../components/Button/Button";
 import { convertPrice } from "../../utils";
 import ModalComponent from "../../components/Modal";
@@ -238,7 +238,13 @@ const OrderPage = () => {
                 <div className={cx("order-container")}>
                     <div className={cx("order-header")}>
                         <h2 className={cx("order-title")}>
-                            🛒 Giỏ hàng của bạn
+                            <span onClick={() => navigate('/')} className={cx("back-icon")}>
+                                <LeftOutlined />
+                            </span>
+
+                            <span className={cx("cart-icon")}>🛒</span>
+
+                            Giỏ hàng của bạn
                         </h2>
                         <p className={cx("order-subtitle")}>
                             {order?.orderItems?.length || 0} sản phẩm trong giỏ

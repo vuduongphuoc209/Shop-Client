@@ -1,26 +1,73 @@
-h4 {
-    color: var(--color-black);
-    font-size: 20px;
-    padding: 10px 0;
+
+.filterSection {
+  margin-bottom: 26px;
+  border-bottom: 1px solid #f1f1f1;
+  padding-bottom: 18px;
+
+  &:last-child {
+    border-bottom: none;
+  }
 }
 
-.text-value {
-    color: var(--color-black);
-    font-size: 14px;
-    font-weight: 300;
+.title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #242424;
+  margin-bottom: 14px;
 }
 
 .content {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    margin: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.text-price {
-    padding: 4px;
-    color: var(--color-black);
-    border-radius: 10px;
-    background-color: var(--color-gray);
-    width: fit-content;
+.textValue {
+  font-size: 14px;
+  color: #333;
+  cursor: pointer;
+  transition: 0.2s;
+
+  &:hover {
+    color: #1677ff;
+    transform: translateX(3px);
+  }
+}
+
+.checkboxGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  :global(.ant-checkbox-wrapper) {
+    margin-left: 0;
+    font-size: 14px;
+  }
+}
+
+.ratingItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+
+  span {
+    font-size: 13px;
+    color: #666;
+  }
+}
+
+.priceItem {
+  padding: 6px 10px;
+  font-size: 13px;
+  border-radius: 6px;
+  background: #f5f5f5;
+  cursor: pointer;
+  width: fit-content;
+  transition: 0.2s;
+
+  &:hover {
+    background: #1677ff;
+    color: white;
+  }
 }

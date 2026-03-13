@@ -4,12 +4,49 @@
     padding: 0 20px;
 }
 
+.wrapper_header-container {
+  width: 100%;
+  padding: 16px 20px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  margin-bottom: 20px;
+
+  display: flex;
+   justify-content: center;
+  align-items: center; 
+}
+
 .wrapper_header {
-    font-size: 22px;
-    font-weight: 700;
-    color: #111827;
-    margin-bottom: 20px;
-    text-align: center;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  font-size: 22px;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0;
+
+  span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #2563eb;
+
+    font-size: 18px;
+    transition: all 0.2s ease;
+  }
+
+  span:hover {
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+  }
 }
 
 /* ===== CARD PROFILE ===== */
