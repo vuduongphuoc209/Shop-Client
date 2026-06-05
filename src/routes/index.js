@@ -12,7 +12,8 @@ import PaymentPage from "../pages/Payment/Payment";
 import OrderSuccess from "../pages/OrderSuccess/OrderSuccess";
 import MyOrderPage from "../pages/MyOrder/MyOrder";
 import DetailsOrderPage from "../pages/DetailOrder/DetailOrder";
-
+import GuaranteePage from "../pages/Guarantee/Guarantee";
+import TrackingPage from "../pages/Tracking/Tracking";
 
 export const routes = [
   {
@@ -92,6 +93,18 @@ export const routes = [
     page: NotFoundPage,
     isShowHeader: false,
     isShowFooter: false,
+  },
+  {
+    path: "/guarantee",
+    page: GuaranteePage,
+    isShowHeader: true,
+    isShowFooter: true,
+  },
+  {
+    path: "/tracking",
+    page: TrackingPage,
+    isShowHeader: true,
+    isShowFooter: true,
   },
   // admin
   {

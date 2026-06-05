@@ -1,311 +1,375 @@
+/* ================= VARIABLES ================= */
+:root {
+  --header-height-desktop: 80px;
+  --header-height-mobile: 64px; /* Top logo + Search bar */
+  --color-primary: #d70018; /* Màu nhấn (đỏ Cellphones hoặc đổi tùy ý) */
+  --color-text: #111827;
+  --color-text-sub: #6b7280;
+  --bg-white: #ffffff;
+  --bg-gray: #f3f4f6;
+}
+
+/* ================= CONTAINER ================= */
 .header-container {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 1000;
-    width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  width: 100%;
+  background-color: var(--bg-white);
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
 }
 
-/* Spacer để tránh header che mất nội dung khi dùng fixed */
 .header-spacer {
-    height: 72px; /* chỉnh cho khớp chiều cao header thực tế nếu cần */
+  height: var(--header-height-desktop);
+
+  @media (max-width: 1024px) {
+    height: var(--header-height-mobile);
+  }
 }
 
-/* Desktop Layout - Ẩn mobile layout */
-.wrapper-mobile {
-    display: none;
-}
-
+/* ================= DESKTOP LAYOUT ================= */
 .wrapper-desktop {
-    display: flex;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: var(--header-height-desktop);
+  border-bottom: 1px solid #f0f0f0;
 }
 
-/* Bottom Navigation Bar - Ẩn trên desktop */
-.bottom-nav {
-    display: none;
+.container-inner {
+  width: 100%;
+  max-width: 1200px; /* Khớp với độ rộng container trang Product Details */
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
 }
 
-.wrapper {
-    padding: 14px 24px;
-    background: rgba(15, 15, 15, 0.85);
-    backdrop-filter: blur(14px);
-    border-bottom: 1px solid rgba(255,255,255,0.08);
-    display: flex;
-    align-items: center;
-    flex-wrap: nowrap;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
-    justify-content: space-around;
+.wrapper-logo {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
 
-    .wrapper-logo {
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+  svg {
+    height: 40px;
+    width: auto;
+    transition: transform 0.3s ease;
+  }
 
-        svg {
-            height: 36px;
-            transition: transform 0.3s ease;
-        }
-
-        &:hover svg {
-            transform: scale(1.05);
-        }
-    }
-
-    .wrapper-text {
-        font-size: 20px;
-        font-weight: 700;
-        color: #ffffff;
-        letter-spacing: 0.5px;
-    }
-
-    .wrapper-col--account {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 28px;
-
-        span {
-            font-size: 13px;
-            color: #e5e7eb;
-        }
-
-        .wrapper-account {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 6px 10px;
-            border-radius: 10px;
-            transition: all 0.25s ease;
-            cursor: pointer;
-            color: var(--color-white);
-
-            &:hover {
-                background: rgba(255, 255, 255, 0.08);
-            }
-
-            img {
-                border: 2px solid #3b82f6;
-                transition: transform 0.25s ease;
-            }
-
-            &:hover img {
-                transform: scale(1.1);
-            }
-        }
-
-        .wrapper-account--icon {
-    font-size: 24px;
-    color: #ffffff;
-    transition: all 0.3s ease;
-
-    &:hover {
-        color: #60a5fa;
-        transform: translateY(-2px);
-    }
-}
-    }
+  &:hover svg {
+    transform: scale(1.05);
+  }
 }
 
-/* ========= SEARCH ========= */
-.ant-input-affix-wrapper {
-    border-radius: 12px !important;
-    padding: 8px 14px !important;
-    background-color: #111827 !important;
-    border: 1px solid #374151 !important;
-    color: #fff;
+/* Search Bar - Phong cách Pill shape */
+.wrapper-search {
+  flex: 1;
+  max-width: 600px;
 
-    &:hover {
-        border-color: #3b82f6 !important;
+  :global(.ant-input-affix-wrapper),
+  :global(.ant-input-search-button) {
+    border-radius: 99px !important; /* Bo cong hoàn toàn */
+  }
+
+  :global(.ant-input-affix-wrapper) {
+    padding: 8px 20px !important;
+    background-color: var(--bg-gray) !important;
+    border: 1px solid transparent !important;
+    box-shadow: none !important;
+
+    &:hover,
+    &:focus-within {
+      background-color: #fff !important;
+      border-color: var(--color-primary) !important;
+      box-shadow: 0 0 0 2px rgba(215, 0, 24, 0.1) !important;
     }
 
     input {
-        background: transparent;
-        color: #fff;
+      background: transparent;
+      color: var(--color-text);
+      font-size: 14px;
 
-        &::placeholder {
-            color: #9ca3af;
-        }
+      &::placeholder {
+        color: #9ca3af;
+      }
     }
+  }
+}
+
+/* Actions (Account & Cart) */
+.wrapper-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+
+  .action-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: var(--bg-gray);
+
+      .icon-circle {
+        background-color: var(--color-primary);
+        color: #fff;
+      }
+    }
+
+    .icon-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--bg-gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: var(--color-text);
+      transition: all 0.3s ease;
+    }
+
+    .avatar-img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--color-primary);
+    }
+
+    .action-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+
+      .text-title {
+        font-size: 13px;
+        color: var(--color-text-sub);
+        line-height: 1.2;
+      }
+
+      .text-sub {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--color-text);
+        line-height: 1.2;
+        margin-top: 2px;
+        max-width: 120px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+  }
 }
 
 /* ========= POPOVER ========= */
 .wrapper-content {
-    min-width: 180px;
-    padding: 8px 0;
+  min-width: 200px;
+  padding: 4px 0;
+
+  p {
+    margin: 0;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text);
     cursor: pointer;
-
-    p {
-        margin: 0;
-        padding: 10px 16px;
-        font-size: 14px;
-        color: #1f2937;
-        transition: all 0.2s ease;
-        border-radius: 6px;
-
-        &:hover {
-            background-color: #f3f4f6;
-        }
-    }
-
-    .wrapper-content-text:hover {
-        color: #2563eb;
-    }
-
-    .wrapper-content-logout {
-        color: #dc2626;
-
-        &:hover {
-            background-color: #fee2e2;
-            color: #b91c1c;
-        }
-    }
-}
-
-/* ========= CART ========= */
-.ant-badge-count {
-    background-color: #ef4444 !important;
-    box-shadow: 0 0 0 1px #000;
-    font-size: 11px;
-}
-
-.anticon-shopping-cart {
-    font-size: 26px;
-    color: #ffffff;
-    transition: color 0.2s ease;
+    transition: all 0.2s ease;
 
     &:hover {
-        color: #f59e0b;
+      border-radius: 16px;
     }
+  }
+
+  .text-profile:hover {
+    background-color: #eff6ff;
+    color: #2563eb;
+  }
+
+  .text-admin:hover {
+    background-color: #f3e8ff;
+    color: #9333ea;
+  }
+
+  .text-order:hover {
+    background-color: #f0fdf4;
+    color: #16a34a;
+  }
+
+  .text-support:hover {
+    background-color: #eedec7;
+    color: #d0861e;
+  }
+
+  .wrapper-content-logout {
+    border-top: 1px solid #f0f0f0;
+    color: #dc2626;
+
+    &:hover {
+      background-color: #fee2e2;
+      color: #b91c1c;
+    }
+  }
 }
 
-/* ========= RESPONSIVE ========= */
+/* ================= MOBILE LAYOUT ================= */
+.wrapper-mobile {
+  display: none; /* Mặc định ẩn trên Desktop */
+}
 
-/* ========= RESPONSIVE ========= */
+.mobile-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background-color: var(--bg-white);
+}
 
+.mobile-search-bar {
+  padding: 0 16px 12px 16px;
+  background-color: var(--bg-white);
+
+  :global(.ant-input-affix-wrapper),
+  :global(.ant-input-search-button) {
+    border-radius: 99px !important;
+  }
+}
+
+.bottom-nav {
+  display: none;
+}
+
+/* ========= RESPONSIVE QUERIES ========= */
 @media (max-width: 1024px) {
-    .wrapper-logo {
-        justify-content: none !important;
+  .wrapper-desktop {
+    display: none !important;
+  }
+
+  .wrapper-mobile {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px; /* Khoảng cách giữa Logo và thanh Search */
+    padding: 0 16px;
+    height: var(--header-height-mobile);
+    background-color: var(--bg-white);
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .wrapper-logo-mobile {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0; /* Không cho phép logo bị bóp méo */
+
+    svg {
+      height: 28px;
+      width: auto;
     }
-    .wrapper-desktop {
-        display: none !important;
+  }
+
+  .mobile-search-bar {
+    flex: 1;
+    padding: 0;
+    display: flex;
+    align-items: center;
+
+    :global(.ant-input-affix-wrapper) {
+      padding: 6px 14px !important; /* Thu nhỏ padding tí cho vừa vặn hàng ngang */
+    }
+  }
+
+  /* Phong cách Bottom Navigation iOS */
+  .bottom-nav {
+    display: block;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px); /* Hiệu ứng kính mờ */
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.05);
+    z-index: 1000;
+    padding-bottom: env(safe-area-inset-bottom); /* Hỗ trợ tai thỏ iPhone */
+  }
+
+  .bottom-nav-inner {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    height: 60px;
+    width: 100%;
+
+    /* Sử dụng wrapper để đảm bảo Loading component không làm vỡ Flexbox */
+    .nav-item-wrapper {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
     }
 
-    .wrapper-mobile {
-        display: block;
-    }
+    .nav-item {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--color-text-sub);
+      transition: all 0.2s ease;
 
-    .bottom-nav {
-        display: block;
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
+      &:active {
+        transform: scale(0.95);
+      }
+
+      .nav-item-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
         width: 100%;
-        background: linear-gradient(90deg, #0a0a0a, #151515);
-        box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.4);
-        z-index: 100;
-        padding: 0;
-        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        height: 100%;
+      }
 
-        .wrapper-col--account {
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            width: 100%;
-            padding: 8px 0;
+      .nav-icon {
+        font-size: 22px;
+        color: var(--color-text);
+      }
 
-            .wrapper-account,
-            .wrapper-cart {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                gap: 4px;
-                padding: 8px 16px;
-                min-width: 100px; /* Tăng độ rộng tối thiểu để dễ bấm */
-                min-height: 60px; /* Tăng chiều cao để dễ bấm */
-                cursor: pointer;
-                border-radius: 12px; /* Thêm border-radius để dễ nhìn */
-                transition: all 0.2s ease; /* Thêm transition cho mượt mà */
+      .nav-avatar {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 1px solid #ddd;
+      }
 
-                &:hover {
-                    background: rgba(255, 255, 255, 0.08); /* Thêm hover effect */
-                    transform: scale(1.02); /* Thêm hiệu ứng scale nhẹ */
-                }
+      span {
+        font-size: 11px;
+        font-weight: 500;
+      }
 
-                &:active {
-                    background: rgba(255, 255, 255, 0.12); /* Thêm active effect */
-                    transform: scale(0.98); /* Thêm hiệu ứng press */
-                }
-
-                // Cố định kích thước icon trên Tablet
-                .wrapper-account--icon {
-                    font-size: 28px !important; // Tăng kích thước lên
-                    color: #ffffff;
-                    flex-shrink: 0;
-                }
-
-                span,
-                > div {
-                    font-size: 12px;
-                    color: #e5e7eb;
-                    white-space: nowrap;
-                }
-            }
-        }
+      /* Hover / Active State */
+      &:hover .nav-icon,
+      &:hover span {
+        color: var(--color-primary);
+      }
     }
-}
-
-/* Mobile */
-@media (max-width: 768px) {
-    .wrapper-logo {
-        justify-content: none;
-    }
-    .bottom-nav {
-        .wrapper-col--account {
-            .wrapper-account,
-            .wrapper-cart {
-                min-width: 85px;
-                min-height: 55px;
-                padding: 6px 12px;
-
-                .wrapper-account--icon {
-                    font-size: 26px !important; // Kích thước vừa vặn cho Mobile
-                }
-
-                span,
-                > div {
-                    font-size: 11px;
-                }
-            }
-        }
-    }
-}
-
-/* Mobile Small */
-@media (max-width: 480px) {
-    .bottom-nav {
-        .wrapper-col--account {
-            .wrapper-account,
-            .wrapper-cart {
-                min-width: 75px;
-                min-height: 50px;
-                padding: 6px 10px;
-
-                .wrapper-account--icon {
-                    font-size: 24px !important; // Vẫn đủ lớn để nhìn thấy
-                }
-
-                span,
-                > div {
-                    font-size: 10px;
-                    max-width: 65px;
-                    // overflow: hidden;
-                    text-overflow: ellipsis;
-                }
-            }
-        }
-    }
+  }
 }

@@ -1,147 +1,197 @@
 /* ================= TYPE PRODUCT ================= */
 .type-product-wrapper {
-    padding: 0 120px;
+  padding: 0 120px;
 
-    @media (max-width: 1200px) {
-        padding: 0 60px;
-    }
+  @media (max-width: 1200px) {
+    padding: 0 60px;
+  }
 
-    @media (max-width: 768px) {
-        padding: 0 20px;
-    }
+  @media (max-width: 768px) {
+    padding: 0 20px;
+  }
 
-    @media (max-width: 480px) {
-        padding: 0 16px;
-    }
+  @media (max-width: 480px) {
+    padding: 0 16px;
+  }
 }
 
 .type-product {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    padding: 18px 24px;
-    margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 24px;
+  margin-bottom: 32px;
 
-    background: rgba(255, 255, 255, 0.8);
-    backdrop-filter: blur(12px);
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
 
-    overflow-x: auto;
-    scrollbar-width: none;
+  overflow-x: auto;
+  scrollbar-width: none;
 
-    &::-webkit-scrollbar {
-        display: none;
-    }
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 /* Mỗi TypeProduct (nên có class bên trong component) */
 .type-product > * {
-    padding: 10px 20px;
-    border-radius: 999px;
-    background: linear-gradient(135deg, #f3f4f6, #ffffff);
-    font-weight: 500;
-    color: #111827;
-    cursor: pointer;
-    transition: all 0.3s ease;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f3f4f6, #ffffff);
+  font-weight: 500;
+  color: #111827;
+  cursor: pointer;
+  transition: all 0.3s ease;
 
-    &:hover {
-        background: #111827;
-        color: #fff;
-        transform: translateY(-3px);
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
-    }
+  &:hover {
+    background: #111827;
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  }
 }
 
 /* ================= SLIDER ================= */
 .slider {
-    padding: 0px 120px 40px;
-    background: radial-gradient(circle at top, #f8fafc 0%, #ffffff 60%);
+  padding: 0px 120px 40px;
+  // background: radial-gradient(circle at top, #f8fafc 0%, #ffffff 60%);
 }
 
 /* Wrapper carousel */
 .slider :global(.ant-carousel),
 .slider :global(.slick-slider) {
-    border-radius: 28px;
-    overflow: hidden;
+  border-radius: 28px;
+  overflow: hidden;
 }
 
 /* Image slider */
 .slider :global(img) {
-    width: 100%;
-    height: 460px;
-    object-fit: cover;
-    border-radius: 28px;
+  width: 100%;
+  height: 460px;
+  object-fit: cover;
+  border-radius: 28px;
 }
 
 /* Dot pagination kiểu Apple */
 .slider :global(.slick-dots) {
-    bottom: 18px;
+  bottom: 18px;
 }
 
 .slider :global(.slick-dots li button) {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.6);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
 }
 
 .slider :global(.slick-dots li.slick-active button) {
-    width: 22px;
-    border-radius: 999px;
-    background: #ffffff;
+  width: 22px;
+  border-radius: 999px;
+  background: #ffffff;
 }
 
 /* Mượt hơn khi chuyển slide */
 .slider :global(.slick-slide) {
-    transition: opacity 0.5s ease;
+  transition: opacity 0.5s ease;
+}
+/* ================= PRODUCT SECTIONS (MARKETING LAYOUT) ================= */
+
+.product-section-wrapper {
+  margin-top: 30px;
+  margin-bottom: 30px;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+  transition: all 0.3s ease;
+
+  @media (max-width: 768px) {
+    padding: 16px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+  }
+
+  /* Hiệu ứng nổi nhẹ khi di chuột vào toàn bộ khu vực */
+  &:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    transform: translateY(-2px);
+  }
+}
+
+/* --- Theme 1: Sản phẩm mới (Màu xanh dương mượt mà của công nghệ) --- */
+.highlight-new {
+  background: linear-gradient(180deg, #f0f7ff 0%, #ffffff 100%);
+  border: 1px solid #e0f2fe;
+}
+
+/* --- Theme 2: Bán chạy nhất (Màu đỏ/cam rực lửa kích cầu) --- */
+.highlight-hot {
+  background: linear-gradient(180deg, #fff5f5 0%, #ffffff 100%);
+  border: 1px solid #fee2e2;
+}
+
+/* --- Theme 3: Khuyến mãi / Flash Sale (Màu vàng rực rỡ thu hút) --- */
+.highlight-discount {
+  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+  border: 1px solid #fef3c7;
+}
+
+/* --- Theme 4: Tất cả sản phẩm (Màu trắng sạch sẽ, tập trung vào sản phẩm) --- */
+.highlight-all {
+  background: #ffffff;
+  border: 1px solid #f3f4f6;
+
+  /* Khung này để padding mỏng hơn một chút vì list dài */
+  padding-bottom: 30px;
 }
 
 /* ================= CARD GRID ================= */
 .card {
-    margin-top: 32px;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 24px;
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
 }
 
 /* Card hover effect */
 .card > * {
-    transition: all 0.25s ease;
+  transition: all 0.25s ease;
 
-    &:hover {
-        transform: translateY(-6px);
-        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
-    }
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  }
 }
 
 /* ================= LOAD MORE BUTTON ================= */
 .button {
-    width: 240px;
-    height: 46px;
-    margin-top: 40px;
+  width: 240px;
+  height: 46px;
+  margin: 40px 0;
 
-    border-radius: 999px;
-    border: none;
+  border-radius: 999px;
+  border: none;
 
-    background: #111827;
-    color: #fff;
-    font-weight: 600;
-    letter-spacing: 0.5px;
+  background: #111827;
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.5px;
 
-    transition: all 0.3s ease;
+  transition: all 0.3s ease;
 
-    &:hover {
-        background: #000;
-        transform: translateY(-3px);
-        box-shadow: 0 8px 24px rgba(0,0,0,0.25);
-    }
+  &:hover {
+    background: #000;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
 }
 
 /* ================= RESPONSIVE ================= */
 /* Desktop Large */
 @media (max-width: 1400px) {
-    .product-text {
+  .product-text {
     font-size: 16px;
     margin-top: 30px;
 
@@ -153,147 +203,147 @@
     -webkit-text-fill-color: transparent;
 
     animation: textGradient 2s linear infinite;
-}
+  }
 
-/* từng loại màu */
+  /* từng loại màu */
 
-.product-title {
+  .product-title {
     --gradient: linear-gradient(90deg, #d7e0dc, #6d6e6e, #00ff8800);
-}
+  }
 
-.product-bestselling {
+  .product-bestselling {
     --gradient: linear-gradient(90deg, #73e2b0, #62dddd, #45cbe200);
-}
+  }
 
-.product-discount {
+  .product-discount {
     --gradient: linear-gradient(90deg, #e0902f, #f03f3f, #c2191900);
-}
+  }
 
-.product-new {
+  .product-new {
     --gradient: linear-gradient(90deg, #74a0e3, #8460e8, #98429e00);
-}
-    .card {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 20px;
-    }
+  }
+  .card {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
 }
 
 /* Desktop */
 @media (max-width: 1200px) {
-    .slider {
-        padding: 24px 40px 16px;
-    }
+  .slider {
+    padding: 24px 40px 16px;
+  }
 
-    .slider :global(img) {
-        height: 360px;
-    }
+  .slider :global(img) {
+    height: 360px;
+  }
 
-    .card {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 20px;
-    }
+  .card {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
 }
 
 /* Tablet */
 @media (max-width: 1024px) {
-    .type-product {
-        padding: 12px 0;
-        gap: 20px;
-    }
+  .type-product {
+    padding: 12px 0;
+    gap: 20px;
+  }
 
-    .slider {
-        padding: 20px 30px 16px;
-    }
+  .slider {
+    padding: 20px 30px 16px;
+  }
 
-    .slider :global(img) {
-        height: 320px;
-    }
+  .slider :global(img) {
+    height: 320px;
+  }
 
-    .card {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
-        margin-top: 24px;
-    }
+  .card {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+  }
 }
 
 @media (max-width: 768px) {
-    .type-product {
-        padding: 10px 0;
-        gap: 16px;
-        margin-bottom: 16px;
-    }
+  .type-product {
+    padding: 10px 0;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
 
-    .type-product > * {
-        padding: 6px 14px;
-        font-size: 13px;
-    }
+  .type-product > * {
+    padding: 6px 14px;
+    font-size: 13px;
+  }
 
-    .slider {
-        padding: 16px 20px;
-    }
+  .slider {
+    padding: 16px 20px;
+  }
 
-    .slider :global(img) {
-        height: 240px;
-        border-radius: 16px;
-    }
+  .slider :global(img) {
+    height: 240px;
+    border-radius: 16px;
+  }
 
-    .card {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-        margin-top: 20px;
-    }
+  .card {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+  }
 
-    .button {
-        width: 100%;
-        max-width: 300px;
-        margin-top: 24px;
-    }
+  .button {
+    width: 100%;
+    max-width: 300px;
+    margin-top: 24px;
+  }
 }
 
 /* Mobile */
 @media (max-width: 480px) {
-    .type-product {
-        padding: 8px 0;
-        gap: 12px;
-    }
+  .type-product {
+    padding: 8px 0;
+    gap: 12px;
+  }
 
-    .type-product > * {
-        padding: 5px 12px;
-        font-size: 12px;
-    }
+  .type-product > * {
+    padding: 5px 12px;
+    font-size: 12px;
+  }
 
-    .slider {
-        padding: 12px 16px;
-    }
+  .slider {
+    padding: 12px 16px;
+  }
 
-    .slider :global(img) {
-        height: 200px;
-        border-radius: 12px;
-    }
+  .slider :global(img) {
+    height: 200px;
+    border-radius: 12px;
+  }
 
-    .slider :global(.slick-dots) {
-        bottom: 12px;
-    }
+  .slider :global(.slick-dots) {
+    bottom: 12px;
+  }
 
-    .card {
-        grid-template-columns: repeat(1, 1fr);
-        gap: 16px;
-        margin-top: 16px;
-    }
+  .card {
+    grid-template-columns: repeat(1, 1fr);
+    gap: 16px;
+    margin-top: 16px;
+  }
 
-    .button {
-        width: 100%;
-        height: 40px;
-        font-size: 14px;
-        margin-top: 20px;
-    }
+  .button {
+    width: 100%;
+    height: 40px;
+    font-size: 14px;
+    margin-top: 20px;
+  }
 }
 
 @keyframes textGradient {
-    0% {
-        background-position: 0% center;
-    }
-    100% {
-        background-position: 200% center;
-    }
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
 }

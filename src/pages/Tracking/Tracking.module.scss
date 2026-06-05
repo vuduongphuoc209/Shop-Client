@@ -1,0 +1,398 @@
+/* ================= VARIABLES ================= */
+$color-primary: #d70018; /* Đỏ đặc trưng hệ thống */
+$color-blue: #0066cc; /* Xanh Apple */
+$text-main: #1d1d1f;
+$text-sub: #86868b;
+$bg-gray: #f5f5f7;
+$border-color: #e8e8ed;
+
+.tracking-wrapper {
+  background-color: #ffffff;
+  color: $text-main;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  padding-bottom: 80px;
+}
+
+/* ================= HERO & SEARCH ================= */
+.hero-section {
+  text-align: center;
+  padding: 80px 24px 50px 24px;
+  background: linear-gradient(180deg, #f5f5f7 0%, #ffffff 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  .hero-icon-box {
+    font-size: 32px;
+    color: $color-blue;
+    background-color: #ffffff;
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    margin-bottom: 24px;
+  }
+
+  .hero-title {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+    @media (max-width: 768px) {
+      font-size: 26px;
+    }
+  }
+
+  .hero-subtitle {
+    font-size: 15px;
+    color: $text-sub;
+    max-width: 540px;
+    line-height: 1.5;
+    margin-bottom: 40px;
+  }
+}
+
+/* --- SEARCH BAR (Phong cách lai Apple Pill Shape) --- */
+.search-card {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #d2d2d7;
+  border-radius: 99px; // Viên thuốc bo tròn tuyệt đối
+  padding: 6px 8px 6px 24px;
+  width: 100%;
+  max-width: 720px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    border-radius: 20px;
+    padding: 16px;
+    gap: 16px;
+  }
+
+  &:focus-within {
+    border-color: $color-primary;
+    box-shadow: 0 0 0 4px rgba(215, 0, 24, 0.08);
+  }
+
+  .input-group {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    width: 100%;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      gap: 12px;
+    }
+  }
+
+  .input-field {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+    width: 100%;
+
+    label {
+      font-size: 11px;
+      font-weight: 600;
+      color: $text-sub;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    input {
+      border: none;
+      outline: none;
+      font-size: 14px;
+      color: $text-main;
+      width: 100%;
+      background: transparent;
+      padding: 4px 0;
+
+      &::placeholder {
+        color: #c1c1c7;
+      }
+    }
+  }
+
+  .divider-line {
+    width: 1px;
+    height: 32px;
+    background-color: $border-color;
+    margin: 0 20px;
+
+    @media (max-width: 768px) {
+      display: none; // Ẩn vạch chia khi lên mobile dọc
+    }
+  }
+
+  .btn-submit {
+    background-color: $color-primary;
+    color: #ffffff;
+    border: none;
+    border-radius: 99px;
+    padding: 12px 28px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+
+    @media (max-width: 768px) {
+      width: 100%;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    &:hover {
+      background-color: #b50014;
+      transform: scale(1.01);
+    }
+  }
+}
+
+/* ================= RESULTS CONTENT ================= */
+.result-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: 4fr 6fr; /* 40% Thông tin - 60% Hành trình */
+  gap: 32px;
+
+  @media (max-width: 992px) {
+    grid-template-columns: 1fr; /* Xếp dọc hoàn toàn trên tablet/mobile */
+    gap: 24px;
+  }
+}
+
+.info-card,
+.timeline-card {
+  background-color: #ffffff;
+  border: 1px solid $border-color;
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.01);
+
+  @media (max-width: 768px) {
+    padding: 20px;
+  }
+
+  .card-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    border-bottom: 1px solid $bg-gray;
+    padding-bottom: 12px;
+  }
+}
+
+/* --- THÔNG TIN CHI TIẾT --- */
+.info-card {
+  height: fit-content;
+
+  .info-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    font-size: 14px;
+
+    .label {
+      color: $text-sub;
+    }
+    .value {
+      font-weight: 500;
+      color: $text-main;
+    }
+    .highlight {
+      color: $color-blue;
+      font-weight: 600;
+    }
+
+    &.address {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px dashed $border-color;
+      justify-content: flex-start;
+      gap: 12px;
+
+      .icon {
+        font-size: 18px;
+        color: $color-primary;
+        margin-top: 2px;
+      }
+      .address-text h5 {
+        margin: 0 0 4px 0;
+        color: $text-sub;
+      }
+      p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.5;
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+/* --- HÀNH TRÌNH VẬN CHUYỂN (TIMELINE UI) --- */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding-left: 8px;
+
+  .timeline-item {
+    display: flex;
+    gap: 24px;
+    position: relative;
+    padding-bottom: 32px;
+
+    /* Cột dọc mờ kết nối các node */
+    &:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 11px;
+      top: 24px;
+      bottom: 0;
+      width: 2px;
+      background-color: $border-color;
+    }
+
+    .timeline-node {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      border: 2px solid #d2d2d7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #9ca3af;
+      z-index: 2;
+      transition: all 0.3s ease;
+    }
+
+    .timeline-content {
+      flex: 1;
+
+      .timeline-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 6px;
+        gap: 12px;
+
+        @media (max-width: 576px) {
+          flex-direction: column;
+          gap: 2px;
+        }
+
+        h4 {
+          font-size: 15px;
+          font-weight: 600;
+          margin: 0;
+          color: $text-sub;
+        }
+        .time {
+          font-size: 12px;
+          color: #9ca3af;
+        }
+      }
+
+      .desc {
+        margin: 0;
+        font-size: 13.5px;
+        color: $text-sub;
+        line-height: 1.5;
+      }
+    }
+
+    /* Đèn xanh bật sáng ở các node đã đi qua */
+    &.active {
+      .timeline-node {
+        border-color: #4caf50;
+        color: #4caf50;
+        background-color: rgba(76, 175, 80, 0.05);
+      }
+      .timeline-content .timeline-header h4 {
+        color: $text-main;
+      }
+      .timeline-content .desc {
+        color: #4b5563;
+      }
+    }
+
+    /* Node Đang giao hàng (Current) sẽ có màu đỏ nhấp nháy/đậm nhấn mạnh */
+    &.current {
+      .timeline-node {
+        border-color: $color-primary;
+        color: $color-primary;
+        background-color: rgba(215, 0, 24, 0.05);
+        box-shadow: 0 0 0 4px rgba(215, 0, 24, 0.15);
+      }
+      .timeline-content .timeline-header h4 {
+        color: $color-primary;
+        font-weight: 700;
+      }
+      .timeline-content .desc {
+        color: $text-main;
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+/* ================= BOTTOM SUPPORT BAR ================= */
+.support-bar {
+  text-align: center;
+  margin-top: 60px;
+  padding: 0 24px;
+
+  p {
+    font-size: 14px;
+    color: $text-sub;
+
+    a {
+      color: $color-primary;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 4px;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+/* Hiệu ứng chuyển động xuất hiện */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

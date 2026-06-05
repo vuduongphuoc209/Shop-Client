@@ -14,32 +14,23 @@ const ButtonInputSearch = (props) => {
     backgroundColorInput,
     backgroundColorButton,
     colorButton,
-    ...inputProps // Tất cả prop dành cho input
+    className, // Nhận className từ component cha (Header) truyền vào
+    ...inputProps
   } = props;
 
   return (
-    <div style={{ display: "flex", backgroundColor: "var(--color-white)" }}>
+    <div className={cx("search-wrapper", className)}>
       <InputComponent
         size={size}
         placeholder={placeholder}
-        style={{
-          backgroundColor: backgroundColorInput,
-          border: "none",
-        }}
+        className={cx("search-input")}
         {...inputProps}
       />
 
       <ButtonComponent
         size={size}
-        icon={<SearchOutlined style={{ color: colorButton }} />}
-        className={cx("custom-button")}
-        styleButton={{
-          backgroundColor: backgroundColorButton,
-          borderRadius: 0,
-          border: "none",
-          color: colorButton,
-        }}
-        styleTextButton={{ color: colorButton }}
+        icon={<SearchOutlined />}
+        className={cx("search-button")}
         textButton={textButton}
       />
     </div>

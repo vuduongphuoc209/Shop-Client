@@ -1,87 +1,207 @@
+/* ================= VARIABLES ================= */
+:root {
+  --footer-bg: #111827;
+  --footer-text: #9ca3af;
+  --footer-heading: #ffffff;
+  --color-primary: #35c7da;
+}
+
+/* ================= FOOTER ================= */
 .footer {
-  background: #111;
-  color: #fff;
-  margin-top: 40px;
+  background: var(--footer-bg);
+  color: var(--footer-text);
+  margin-top: 60px;
+  border-top: 4px solid var(--color-primary);
 }
 
 .container {
   max-width: 1200px;
   margin: auto;
-  padding: 40px 20px;
-
+  padding: 60px 24px 40px;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 30px;
+  grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+  gap: 40px;
+}
+
+/* --- Cột Thương hiệu --- */
+.brand-col {
+  padding-right: 20px;
 }
 
 .logo {
-  font-size: 22px;
-  font-weight: bold;
-  margin-bottom: 10px;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--footer-heading);
+  margin-bottom: 16px;
+  letter-spacing: -0.5px;
+
+  span {
+    color: var(--color-primary); /* Đổi màu chữ "Shop" */
+  }
 }
 
 .desc {
   font-size: 14px;
-  color: #ccc;
   line-height: 1.6;
+  margin-bottom: 24px;
 }
 
-.column {
-  p {
-    color: #ccc;
+.social-links {
+  display: flex;
+  gap: 16px;
+
+  .social-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--footer-heading);
+    font-size: 16px;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: var(--color-primary);
+      transform: translateY(-3px);
+      box-shadow: 0 4px 12px rgba(215, 0, 24, 0.4);
+    }
   }
-  ul {
-    list-style: none;
-    padding: 0;
-    margin-top: 10px;
+}
+
+/* --- Các Cột Tiêu đề & Links --- */
+.title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--footer-heading);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 24px;
+  position: relative;
+
+  /* Đường gạch chân tra    ng trí tiêu đề */
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 40px;
+    height: 2px;
+    background-color: var(--color-primary);
   }
+}
+
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
 
   li {
-    margin-bottom: 8px;
+    margin-bottom: 12px;
   }
 
   a {
     text-decoration: none;
-    color: #ccc;
+    color: var(--footer-text);
     font-size: 14px;
-    transition: 0.2s;
-  }
+    display: inline-block;
+    transition: all 0.3s ease;
 
-  a:hover {
-    color: #fff;
-  }
-  p:hover {
-    color: #fff;
-    cursor: pointer;
+    /* Hiệu ứng trượt sang phải khi hover */
+    &:hover {
+      color: var(--color-primary);
+      transform: translateX(6px);
+    }
   }
 }
 
-.title {
-  font-size: 16px;
-  font-weight: 600;
-  padding-bottom: 10px;
+/* --- Cột Liên hệ --- */
+.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
 
-  
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    line-height: 1.5;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: var(--footer-heading);
+    }
+  }
+
+  .contact-icon {
+    color: var(--color-primary);
+    font-size: 18px;
+    margin-top: 2px;
+  }
 }
 
-.bottom {
-  border-top: 1px solid #333;
-  text-align: center;
-  padding: 15px;
+/* ================= BOTTOM AREA ================= */
+.bottom-wrapper {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.bottom-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.copyright {
   font-size: 13px;
-  color: #aaa;
+  color: #888;
 }
 
-/* Responsive */
+.payment-methods {
+  display: flex;
+  gap: 12px;
+  align-items: center;
 
-@media (max-width: 900px) {
+  img {
+    height: 24px;
+    width: auto;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1024px) {
   .container {
     grid-template-columns: repeat(2, 1fr);
+    gap: 40px 30px;
   }
 }
 
-@media (max-width: 500px) {
+@media (max-width: 768px) {
+  .bottom-container {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 576px) {
   .container {
     grid-template-columns: 1fr;
+  }
+
+  .title::after {
+    width: 60px;
   }
 }

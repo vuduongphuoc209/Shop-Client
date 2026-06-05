@@ -6,10 +6,10 @@ const API = import.meta.env.VITE_API_URL_BACKEND;
 const getBaseURL = () => {
     const host = typeof window !== "undefined" ? window.location.hostname : "";
     if (host === "localhost" || host === "127.0.0.1") {
-        return "http://localhost:8001";
+        return API; // Default to localhost if API env variable is not set
     }
 
-    const base = API || "";
+    const base = API || "http://localhost:8001";
     // Remove trailing /api if it exists
     return base.endsWith("/api") ? base.slice(0, -4) : base;
 };
@@ -75,38 +75,27 @@ export const logoutUser = async () => {
 };
 // UPdate
 export const updateUser = async (id, data, access_token) => {
-    const res = await axiosJWT.put(
-        `/api/user/update-user/${id}`,
-        data,
-        {
-            headers: { Authorization: `Bearer ${access_token}` },
-            withCredentials: true,
-        },
-    );
+    const res = await axiosJWT.put(`/api/user/update-user/${id}`, data, {
+        headers: { Authorization: `Bearer ${access_token}` },
+        withCredentials: true,
+    });
     return res.data;
 };
 // Deleted
 export const deleteUser = async (id, data, access_token) => {
-    const res = await axiosJWT.delete(
-        `/api/user/delete-user/${id}`,
-        {
-            headers: { Authorization: `Bearer ${access_token}` },
-            withCredentials: true,
-            data,
-        },
-    );
+    const res = await axiosJWT.delete(`/api/user/delete-user/${id}`, {
+        headers: { Authorization: `Bearer ${access_token}` },
+        withCredentials: true,
+        data,
+    });
     return res.data;
 };
 // Delete many
 export const deleteManyUser = async (ids, access_token) => {
-    const res = await axiosJWT.post(
-        `/api/user/delete-many`,
-        ids,
-        {
-            headers: { Authorization: `Bearer ${access_token}` },
-            withCredentials: true,
-        },
-    );
+    const res = await axiosJWT.post(`/api/user/delete-many`, ids, {
+        headers: { Authorization: `Bearer ${access_token}` },
+        withCredentials: true,
+    });
     return res.data;
 };
 // --- Interceptors --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
