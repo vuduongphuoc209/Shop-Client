@@ -19,6 +19,69 @@ export function Logo() {
     );
 }
 
+export function Logo1() {
+    return (
+        <svg
+            style={{
+                backgroundColor: "transparent",
+                textAlign: "center",
+                display: "block",
+            }}
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 500 500"
+            width="100%"
+            height="100%"
+        >
+            <rect width="100%" height="100%" fill="transparent" />
+
+            <g transform="translate(0, 10)">
+                <g
+                    fill="none"
+                    stroke="#9A744C"
+                    stroke-width="4.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+                    <path d="M 160,135 L 192,215 C 195,222 201,225 208,225 L 295,222" />
+
+                    <path d="M 202,162 L 315,162 C 319,162 321,165 320,169 L 302,212 C 301,215 298,217 294,217 L 210,217 C 205,217 202,213 201,208 L 195,175" />
+
+                    <path d="M 203,225 C 203,238 215,238 225,238 L 290,238" />
+
+                    <circle cx="225" cy="252" r="11" stroke-width="4.5" />
+                    <circle cx="280" cy="252" r="11" stroke-width="4.5" />
+                </g>
+
+                <g
+                    font-family="Georgia, 'Times New Roman', serif"
+                    text-anchor="middle"
+                    fill="#000000"
+                >
+                    <text
+                        x="250"
+                        y="345"
+                        font-size="40"
+                        font-weight="normal"
+                        letter-spacing="1.5"
+                    >
+                        PVI STORE
+                    </text>
+                    <text
+                        x="250"
+                        y="382"
+                        font-size="19"
+                        font-weight="normal"
+                        letter-spacing="0.8"
+                        fill="#222222"
+                    >
+                        Tech Store
+                    </text>
+                </g>
+            </g>
+        </svg>
+    );
+}
+
 export function IconGoogle() {
     return (
         <svg
