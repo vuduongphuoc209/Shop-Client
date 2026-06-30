@@ -5,7 +5,7 @@ import React, {
     useMemo,
     useCallback,
 } from "react"; // Thêm useMemo, useCallback
-import { Button, Form, Upload, Space, InputNumber, Input } from "antd";
+import { Button, Form, Upload, Space, InputNumber, Input, Select } from "antd";
 import {
     PlusOutlined,
     DeleteOutlined,
@@ -54,6 +54,8 @@ function AdminProduct() {
         countInStock: "",
         rating: "",
         discount: "",
+        memoryOptions: [],
+        colors: [],
     });
 
     const [stateProductDetails, setStateProductDetails] = useState({
@@ -67,6 +69,8 @@ function AdminProduct() {
         rating: "",
         discount: "",
         image: "",
+        memoryOptions: [],
+        colors: [],
     });
 
     const [createForm] = Form.useForm();
@@ -129,11 +133,73 @@ function AdminProduct() {
         return v.charAt(0).toUpperCase() + v.slice(1).toLowerCase();
     };
 
+    const normalizeMemoryOptions = (value = "") => {
+        if (Array.isArray(value)) {
+            return value.map((item) => String(item).trim()).filter(Boolean);
+        }
+        if (typeof value === "string") {
+            const v = value.trim();
+            if (!v) return [];
+            // comma separated
+            if (v.includes(","))
+                return v
+                    .split(",")
+                    .map((s) => s.trim())
+                    .filter(Boolean);
+            // space separated
+            if (/\s+/.test(v))
+                return v
+                    .split(/\s+/)
+                    .map((s) => s.trim())
+                    .filter(Boolean);
+
+            // try to extract common memory tokens like 128GB, 256GB, 1TB etc.
+            const re = /(\d+\s*(GB|TB|MB|G|B))/gi;
+            const matches = Array.from(v.matchAll(re)).map((m) =>
+                m[0].replace(/\s+/g, ""),
+            );
+            if (matches.length)
+                return matches.map((s) => s.trim()).filter(Boolean);
+
+            // fallback: return raw string as single option
+            return [v];
+        }
+        return [];
+    };
+
+    const addColorVariant = (setter) => {
+        setter((prev) => ({
+            ...prev,
+            colors: [
+                ...(prev.colors || []),
+                { name: "", code: "#ffffff", image: "", images: [] },
+            ],
+        }));
+    };
+
+    const updateColorVariant = (setter, index, patch) => {
+        setter((prev) => {
+            const nextColors = [...(prev.colors || [])];
+            nextColors[index] = {
+                ...(nextColors[index] || {}),
+                ...patch,
+            };
+            return { ...prev, colors: nextColors };
+        });
+    };
+
+    const handleColorImageChange = async (fileList, setter, index) => {
+        const file = fileList[0]?.originFileObj;
+        if (!file) return;
+        const preview = await getBase64(file);
+        updateColorVariant(setter, index, {
+            image: preview,
+            images: [preview],
+        });
+    };
+
     // ----------------- Handlers -----------------
     const handleCreateProduct = (values) => {
-        // console.log("onFinish values:", values);
-        // console.log("createForm fields:", createForm.getFieldsValue());
-        // console.log("discount type:", typeof values.discount, values.discount);
         const payload = {
             ...values,
             specifications: values.specifications,
@@ -143,6 +209,8 @@ function AdminProduct() {
             countInStock: Number(values.countInStock),
             rating: Number(values.rating),
             discount: Number(values.discount) || 0,
+            memoryOptions: stateProduct.memoryOptions || [],
+            colors: stateProduct.colors || [],
         };
         // console.log("Create product payload:", payload);
         mutationCreate.mutate(payload, {
@@ -276,6 +344,8 @@ function AdminProduct() {
             countInStock: Number(values.countInStock),
             rating: Number(values.rating),
             discount: Number(values.discount) || 0,
+            memoryOptions: stateProductDetails.memoryOptions || [],
+            colors: stateProductDetails.colors || [],
         };
 
         mutationUpdate.mutate(payload, {
@@ -504,7 +574,7 @@ function AdminProduct() {
 
     const dataTable =
         products?.map((p) => {
-            // console.log("PRODUCT:", p); // 👈 THÊM DÒNG NÀY
+            // console.log("PRODUCT:", p);
             return {
                 ...p,
                 key: p._id,
@@ -614,7 +684,6 @@ function AdminProduct() {
                                 <InputComponent placeholder="Ví dụ: Điện thoại, Laptop..." />
                             </Form.Item>
                         </div>
-
                         <div className={cx("form-row")}>
                             {/* Price */}
                             <Form.Item
@@ -685,7 +754,6 @@ function AdminProduct() {
                                 maxLength={1000}
                             />
                         </Form.Item>
-
                         <div className={cx("form-row")}>
                             {/* Rating */}
                             <Form.Item
@@ -749,6 +817,136 @@ function AdminProduct() {
                                 />
                             </Form.Item>
                         </div>
+                        // Memory Options "bộ nhớ khả dụng"
+                        <Form.Item
+                            label="Bộ nhớ khả dụng"
+                            className={cx("form-item")}
+                        >
+                            <Select
+                                mode="tags"
+                                tokenSeparators={[",", " "]}
+                                placeholder="Nhập và nhấn Enter hoặc , để thêm"
+                                value={stateProduct.memoryOptions || []}
+                                onChange={(values) =>
+                                    setStateProduct((prev) => ({
+                                        ...prev,
+                                        memoryOptions:
+                                            normalizeMemoryOptions(values),
+                                    }))
+                                }
+                                style={{ width: "100%" }}
+                            />
+                        </Form.Item>
+                        // Color Variants
+                        <Form.Item
+                            label="Màu sắc sản phẩm"
+                            className={cx("form-item")}
+                        >
+                            <div className={cx("variant-list")}>
+                                {(stateProduct.colors || []).map(
+                                    (color, index) => (
+                                        <div
+                                            key={index}
+                                            className={cx("variant-card")}
+                                        >
+                                            <Input
+                                                placeholder="Tên màu"
+                                                value={color.name}
+                                                onChange={(e) =>
+                                                    updateColorVariant(
+                                                        setStateProduct,
+                                                        index,
+                                                        {
+                                                            name: e.target
+                                                                .value,
+                                                        },
+                                                    )
+                                                }
+                                                style={{ marginBottom: 8 }}
+                                            />
+                                            <div className={cx("variant-row")}>
+                                                <Input
+                                                    type="color"
+                                                    value={
+                                                        color.code || "#ffffff"
+                                                    }
+                                                    onChange={(e) =>
+                                                        updateColorVariant(
+                                                            setStateProduct,
+                                                            index,
+                                                            {
+                                                                code: e.target
+                                                                    .value,
+                                                            },
+                                                        )
+                                                    }
+                                                    style={{
+                                                        width: 56,
+                                                        padding: 2,
+                                                    }}
+                                                />
+                                                <Upload
+                                                    onChange={({ fileList }) =>
+                                                        handleColorImageChange(
+                                                            fileList,
+                                                            setStateProduct,
+                                                            index,
+                                                        )
+                                                    }
+                                                    maxCount={1}
+                                                    showUploadList={false}
+                                                    beforeUpload={() => false}
+                                                >
+                                                    <Button
+                                                        icon={
+                                                            <UploadOutlined />
+                                                        }
+                                                    >
+                                                        Ảnh màu
+                                                    </Button>
+                                                </Upload>
+                                                <Button
+                                                    danger
+                                                    onClick={() =>
+                                                        setStateProduct(
+                                                            (prev) => ({
+                                                                ...prev,
+                                                                colors: prev.colors.filter(
+                                                                    (_, idx) =>
+                                                                        idx !==
+                                                                        index,
+                                                                ),
+                                                            }),
+                                                        )
+                                                    }
+                                                >
+                                                    Xóa
+                                                </Button>
+                                            </div>
+                                            {color.image && (
+                                                <img
+                                                    src={color.image}
+                                                    alt={
+                                                        color.name ||
+                                                        `color-${index}`
+                                                    }
+                                                    className={cx(
+                                                        "variant-preview",
+                                                    )}
+                                                />
+                                            )}
+                                        </div>
+                                    ),
+                                )}
+                                <Button
+                                    onClick={() =>
+                                        addColorVariant(setStateProduct)
+                                    }
+                                >
+                                    + Thêm màu
+                                </Button>
+                            </div>
+                        </Form.Item>
                         {/* Image */}
                         <Form.Item
                             label="Hình ảnh sản phẩm"
@@ -806,6 +1004,8 @@ function AdminProduct() {
                                             countInStock: "",
                                             rating: "",
                                             discount: "",
+                                            memoryOptions: [],
+                                            colors: [],
                                         });
                                     }}
                                 >
@@ -995,6 +1195,136 @@ function AdminProduct() {
                                 />
                             </Form.Item>
                         </div>
+
+                        <Form.Item
+                            label="Bộ nhớ khả dụng"
+                            className={cx("form-item")}
+                        >
+                            <Select
+                                mode="tags"
+                                tokenSeparators={[",", " "]}
+                                placeholder="Nhập và nhấn Enter hoặc , để thêm"
+                                value={stateProductDetails.memoryOptions || []}
+                                onChange={(values) =>
+                                    setStateProductDetails((prev) => ({
+                                        ...prev,
+                                        memoryOptions:
+                                            normalizeMemoryOptions(values),
+                                    }))
+                                }
+                                style={{ width: "100%" }}
+                            />
+                        </Form.Item>
+
+                        <Form.Item
+                            label="Màu sắc sản phẩm"
+                            className={cx("form-item")}
+                        >
+                            <div className={cx("variant-list")}>
+                                {(stateProductDetails.colors || []).map(
+                                    (color, index) => (
+                                        <div
+                                            key={index}
+                                            className={cx("variant-card")}
+                                        >
+                                            <Input
+                                                placeholder="Tên màu"
+                                                value={color.name}
+                                                onChange={(e) =>
+                                                    updateColorVariant(
+                                                        setStateProductDetails,
+                                                        index,
+                                                        {
+                                                            name: e.target
+                                                                .value,
+                                                        },
+                                                    )
+                                                }
+                                                style={{ marginBottom: 8 }}
+                                            />
+                                            <div className={cx("variant-row")}>
+                                                <Input
+                                                    type="color"
+                                                    value={
+                                                        color.code || "#ffffff"
+                                                    }
+                                                    onChange={(e) =>
+                                                        updateColorVariant(
+                                                            setStateProductDetails,
+                                                            index,
+                                                            {
+                                                                code: e.target
+                                                                    .value,
+                                                            },
+                                                        )
+                                                    }
+                                                    style={{
+                                                        width: 56,
+                                                        padding: 2,
+                                                    }}
+                                                />
+                                                <Upload
+                                                    onChange={({ fileList }) =>
+                                                        handleColorImageChange(
+                                                            fileList,
+                                                            setStateProductDetails,
+                                                            index,
+                                                        )
+                                                    }
+                                                    maxCount={1}
+                                                    showUploadList={false}
+                                                    beforeUpload={() => false}
+                                                >
+                                                    <Button
+                                                        icon={
+                                                            <UploadOutlined />
+                                                        }
+                                                    >
+                                                        Ảnh màu
+                                                    </Button>
+                                                </Upload>
+                                                <Button
+                                                    danger
+                                                    onClick={() =>
+                                                        setStateProductDetails(
+                                                            (prev) => ({
+                                                                ...prev,
+                                                                colors: prev.colors.filter(
+                                                                    (_, idx) =>
+                                                                        idx !==
+                                                                        index,
+                                                                ),
+                                                            }),
+                                                        )
+                                                    }
+                                                >
+                                                    Xóa
+                                                </Button>
+                                            </div>
+                                            {color.image && (
+                                                <img
+                                                    src={color.image}
+                                                    alt={
+                                                        color.name ||
+                                                        `color-${index}`
+                                                    }
+                                                    className={cx(
+                                                        "variant-preview",
+                                                    )}
+                                                />
+                                            )}
+                                        </div>
+                                    ),
+                                )}
+                                <Button
+                                    onClick={() =>
+                                        addColorVariant(setStateProductDetails)
+                                    }
+                                >
+                                    + Thêm màu
+                                </Button>
+                            </div>
+                        </Form.Item>
 
                         <Form.Item
                             label="Hình ảnh sản phẩm"

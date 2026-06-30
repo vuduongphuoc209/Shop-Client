@@ -225,3 +225,10 @@
         }
     }
 }
+
+.variant-preview {
+    width: 50%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}

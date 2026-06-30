@@ -42,6 +42,9 @@ function ProductDetailsComponent({ isProduct }) {
     // GIỮ NGUYÊN TOÀN BỘ LOGIC CỦA BẠN BÊN DƯỚI
     // ==========================================
     const [numProduct, setNumProduct] = useState(1);
+    const [selectedMemory, setSelectedMemory] = useState("");
+    const [selectedColor, setSelectedColor] = useState("");
+    const [selectedImage, setSelectedImage] = useState("");
     const user = useSelector((state) => state.user);
     const navigate = useNavigate();
     const location = useLocation();
@@ -102,6 +105,70 @@ function ProductDetailsComponent({ isProduct }) {
         message.info("Chức năng chưa được phát triển , hãy đọi thêm nhé!");
     };
 
+    const productData = productDetails?.data;
+
+    const normalizeMemoryOptions = (value) => {
+        if (Array.isArray(value)) {
+            return value.map((item) => String(item).trim()).filter(Boolean);
+        }
+        if (typeof value === "string") {
+            return value
+                .split(",")
+                .map((item) => item.trim())
+                .filter(Boolean);
+        }
+        return [];
+    };
+
+    const memoryOptions = useMemo(() => {
+        return normalizeMemoryOptions(productData?.memoryOptions);
+    }, [productData?.memoryOptions]);
+
+    const colorOptions = useMemo(() => {
+        return productData?.colors?.filter((item) => item?.name) || [];
+    }, [productData?.colors]);
+
+    useMemo(() => {
+        if (!colorOptions.length) {
+            setSelectedColor("");
+            setSelectedImage(productData?.image || imgProduct);
+            return;
+        }
+
+        if (!selectedColor) {
+            const firstColor = colorOptions[0];
+            setSelectedColor(firstColor.name);
+            const firstImage =
+                firstColor.images?.[0] ||
+                firstColor.image ||
+                productData?.image ||
+                imgProduct;
+            setSelectedImage(firstImage);
+            return;
+        }
+
+        const matchedColor = colorOptions.find(
+            (item) => item.name === selectedColor,
+        );
+        if (matchedColor) {
+            const colorImage =
+                matchedColor.images?.[0] ||
+                matchedColor.image ||
+                productData?.image ||
+                imgProduct;
+            setSelectedImage(colorImage);
+        }
+    }, [colorOptions, productData?.image, selectedColor]);
+
+    useMemo(() => {
+        if (!memoryOptions.length && selectedMemory) {
+            setSelectedMemory("");
+        }
+        if (memoryOptions.length && !selectedMemory) {
+            setSelectedMemory(memoryOptions[0]);
+        }
+    }, [memoryOptions, selectedMemory]);
+
     const isOutOfStock = useMemo(() => {
         const stock = productDetails?.data?.countInStock || 0;
         const outOfStock = numProduct > stock || stock === 0;
@@ -141,7 +208,11 @@ function ProductDetailsComponent({ isProduct }) {
                         {/* Image large */}
                         <div style={{ position: "relative" }}>
                             <Image
-                                src={productDetails?.data?.image || imgProduct}
+                                src={
+                                    selectedImage ||
+                                    productData?.image ||
+                                    imgProduct
+                                }
                                 alt="product"
                                 preview={false}
                                 className={cx("img-product")}
@@ -171,29 +242,55 @@ function ProductDetailsComponent({ isProduct }) {
                             gutter={[8, 8]}
                         >
                             {/* Dùng Array map để render ảnh nhỏ cho code sạch hơn */}
-                            {[1, 2, 3, 4, 5, 6].map((item) => (
-                                <Col
-                                    xs={4}
-                                    sm={4}
-                                    md={4}
-                                    lg={4}
-                                    xl={4}
-                                    className={cx("col-small__img")}
-                                    key={item}
-                                >
-                                    <Image
-                                        src={imgProduct}
-                                        alt={`image small ${item}`}
-                                        preview={false}
-                                        className={cx("img-small__img")}
-                                        style={{
-                                            border: "1px solid #d9d9d9",
-                                            borderRadius: "4px",
-                                            cursor: "pointer",
-                                        }}
-                                    ></Image>
-                                </Col>
-                            ))}
+                            {(colorOptions.length
+                                ? colorOptions
+                                : [
+                                      {
+                                          name: "Mặc định",
+                                          image:
+                                              productData?.image || imgProduct,
+                                          images: [
+                                              productData?.image || imgProduct,
+                                          ],
+                                      },
+                                  ]
+                            ).map((color) => {
+                                const thumb =
+                                    color.images?.[0] ||
+                                    color.image ||
+                                    productData?.image ||
+                                    imgProduct;
+                                return (
+                                    <Col
+                                        xs={4}
+                                        sm={4}
+                                        md={4}
+                                        lg={4}
+                                        xl={4}
+                                        className={cx("col-small__img")}
+                                        key={color.name}
+                                    >
+                                        <Image
+                                            src={thumb}
+                                            alt={`image ${color.name}`}
+                                            preview={false}
+                                            onClick={() => {
+                                                setSelectedColor(color.name);
+                                                setSelectedImage(thumb);
+                                            }}
+                                            className={cx("img-small__img")}
+                                            style={{
+                                                border:
+                                                    selectedColor === color.name
+                                                        ? "1px solid #d70018"
+                                                        : "1px solid #d9d9d9",
+                                                borderRadius: "4px",
+                                                cursor: "pointer",
+                                            }}
+                                        />
+                                    </Col>
+                                );
+                            })}
                         </Row>
 
                         {/* 2. THÊM BOX TÍNH NĂNG NỔI BẬT HOẶC CHÍNH SÁCH DƯỚI ẢNH */}
@@ -344,97 +441,96 @@ function ProductDetailsComponent({ isProduct }) {
                             </Tag>
                         </div>
 
-                        {/* 3. THÊM OPTIONS BỘ NHỚ / MÀU SẮC (MOCK UI) */}
-                        <div style={{ marginBottom: "20px" }}>
-                            <h4 style={{ marginBottom: "10px" }}>
-                                Chọn phiên bản bộ nhớ:
-                            </h4>
-                            <div
-                                style={{
-                                    display: "flex",
-                                    gap: "10px",
-                                    flexWrap: "wrap",
-                                }}
-                            >
-                                {/* Bạn có thể viết thêm CSS cho các nút này để nó highlight khi active */}
-                                <ButtonComponent
-                                    textButton="128GB"
+                        {/* 3. THÊM OPTIONS BỘ NHỚ / MÀU SẮC */}
+                        {memoryOptions.length > 0 && (
+                            <div style={{ marginBottom: "20px" }}>
+                                <h4 style={{ marginBottom: "10px" }}>
+                                    Chọn phiên bản bộ nhớ:
+                                </h4>
+                                <div
                                     style={{
-                                        borderRadius: "8px",
-                                        border: "1px solid #d70018",
-                                        color: "#d70018",
-                                        fontWeight: "bold",
-                                        padding: "5px 15px",
-                                        height: "auto",
+                                        display: "flex",
+                                        gap: "10px",
+                                        flexWrap: "wrap",
                                     }}
-                                />
-                                <ButtonComponent
-                                    textButton="256GB"
-                                    style={{
-                                        borderRadius: "8px",
-                                        border: "1px solid #d9d9d9",
-                                        color: "#333",
-                                        padding: "5px 15px",
-                                        height: "auto",
-                                    }}
-                                />
-                                <ButtonComponent
-                                    textButton="512GB"
-                                    style={{
-                                        borderRadius: "8px",
-                                        border: "1px solid #d9d9d9",
-                                        color: "#333",
-                                        padding: "5px 15px",
-                                        height: "auto",
-                                    }}
-                                />
+                                >
+                                    {memoryOptions.map((memory) => (
+                                        <ButtonComponent
+                                            key={memory}
+                                            onClick={() =>
+                                                setSelectedMemory(memory)
+                                            }
+                                            textButton={memory}
+                                            style={{
+                                                borderRadius: "8px",
+                                                border:
+                                                    selectedMemory === memory
+                                                        ? "1px solid #d70018"
+                                                        : "1px solid #d9d9d9",
+                                                color:
+                                                    selectedMemory === memory
+                                                        ? "#d70018"
+                                                        : "#333",
+                                                fontWeight:
+                                                    selectedMemory === memory
+                                                        ? "bold"
+                                                        : "normal",
+                                                padding: "5px 15px",
+                                                height: "auto",
+                                            }}
+                                        />
+                                    ))}
+                                </div>
                             </div>
-                        </div>
+                        )}
 
-                        <div style={{ marginBottom: "20px" }}>
-                            <h4 style={{ marginBottom: "10px" }}>
-                                Chọn màu sắc:
-                            </h4>
-                            <div
-                                style={{
-                                    display: "flex",
-                                    gap: "10px",
-                                    flexWrap: "wrap",
-                                }}
-                            >
-                                <ButtonComponent
-                                    textButton="Titan Tự nhiên"
+                        {colorOptions.length > 0 && (
+                            <div style={{ marginBottom: "20px" }}>
+                                <h4 style={{ marginBottom: "10px" }}>
+                                    Chọn màu sắc:
+                                </h4>
+                                <div
                                     style={{
-                                        borderRadius: "8px",
-                                        border: "1px solid #d70018",
-                                        color: "#d70018",
-                                        fontWeight: "bold",
-                                        padding: "5px 15px",
-                                        height: "auto",
+                                        display: "flex",
+                                        gap: "10px",
+                                        flexWrap: "wrap",
                                     }}
-                                />
-                                <ButtonComponent
-                                    textButton="Titan Xanh"
-                                    style={{
-                                        borderRadius: "8px",
-                                        border: "1px solid #d9d9d9",
-                                        color: "#333",
-                                        padding: "5px 15px",
-                                        height: "auto",
-                                    }}
-                                />
-                                <ButtonComponent
-                                    textButton="Titan Đen"
-                                    style={{
-                                        borderRadius: "8px",
-                                        border: "1px solid #d9d9d9",
-                                        color: "#333",
-                                        padding: "5px 15px",
-                                        height: "auto",
-                                    }}
-                                />
+                                >
+                                    {colorOptions.map((color) => (
+                                        <ButtonComponent
+                                            key={color.name}
+                                            onClick={() => {
+                                                setSelectedColor(color.name);
+                                                setSelectedImage(
+                                                    color.images?.[0] ||
+                                                        color.image ||
+                                                        productData?.image ||
+                                                        imgProduct,
+                                                );
+                                            }}
+                                            textButton={color.name}
+                                            style={{
+                                                borderRadius: "8px",
+                                                border:
+                                                    selectedColor === color.name
+                                                        ? "1px solid #d70018"
+                                                        : "1px solid #d9d9d9",
+                                                color:
+                                                    selectedColor === color.name
+                                                        ? "#d70018"
+                                                        : "#333",
+                                                fontWeight:
+                                                    selectedColor === color.name
+                                                        ? "bold"
+                                                        : "normal",
+                                                padding: "5px 15px",
+                                                height: "auto",
+                                            }}
+                                        />
+                                    ))}
+                                </div>
                             </div>
-                        </div>
+                        )}
 
                         {/* 4. THÊM BOX KHUYẾN MÃI */}
                         <Card
