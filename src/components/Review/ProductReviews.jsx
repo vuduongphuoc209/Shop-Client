@@ -15,7 +15,8 @@ import axios from "axios";
 
 const cx = classNames.bind(styles);
 
-const API_BASE = import.meta.env.VITE_API_URL_BACKEND;
+const API_BASE =
+    import.meta.env.VITE_API_URL_BACKEND || "http://localhost:8001";
 
 const normalizeReviews = (items = []) =>
     items.map((item) => ({
