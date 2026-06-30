@@ -26,6 +26,7 @@ import ModalComponent from "../Modal";
 import DrawerComponent from "../Drawer/Drawer";
 import Loading from "../Loading/Loading";
 import ExportExcel from "../ExportExcel/ExportExcel";
+import EllipsisText from "../EllipsisText/EllipsisText";
 
 import * as ProductService from "../../services/ProductService";
 import { useMutationHooks } from "../../hooks/userMutationHook";
@@ -46,7 +47,7 @@ function AdminProduct() {
         name: "",
         price: "",
         description: "",
-        specifications: "", 
+        specifications: "",
         reviewContent: "",
         image: "",
         type: "",
@@ -61,8 +62,8 @@ function AdminProduct() {
         countInStock: "",
         price: "",
         description: "",
-        specifications: "",  
-        reviewContent: "", 
+        specifications: "",
+        reviewContent: "",
         rating: "",
         discount: "",
         image: "",
@@ -88,16 +89,16 @@ function AdminProduct() {
 
     // ----------------- Mutations -----------------
     const mutationCreate = useMutationHooks((data) =>
-        ProductService.createProduct(data, user?.access_token)
+        ProductService.createProduct(data, user?.access_token),
     );
     const mutationUpdate = useMutationHooks(({ id, token, ...data }) =>
-        ProductService.updateProduct(id, data, token)
+        ProductService.updateProduct(id, data, token),
     );
     const mutationDelete = useMutationHooks(({ id, token }) =>
-        ProductService.deleteProduct(id, token)
+        ProductService.deleteProduct(id, token),
     );
     const mutationDeleteMany = useMutationHooks(({ token, ...ids }) =>
-        ProductService.deleteManyProduct(ids, token)
+        ProductService.deleteManyProduct(ids, token),
     );
 
     // ----------------- Fetch Product Details -----------------
@@ -169,12 +170,12 @@ function AdminProduct() {
                             discount: sentDiscount,
                         };
                         const idx = data.findIndex(
-                            (p) => p._id === patched._id
+                            (p) => p._id === patched._id,
                         );
                         const newArr =
                             idx >= 0
                                 ? data.map((p) =>
-                                      p._id === patched._id ? patched : p
+                                      p._id === patched._id ? patched : p,
                                   )
                                 : [patched, ...data];
                         queryClient.setQueryData(key, newArr);
@@ -211,7 +212,7 @@ function AdminProduct() {
                             const resp = await ProductService.updateProduct(
                                 created._id,
                                 { discount: sentDiscount },
-                                user.access_token
+                                user.access_token,
                             );
                             // console.log("Patch discount response:", resp);
 
@@ -227,14 +228,14 @@ function AdminProduct() {
                                 if (!data) return;
                                 if (Array.isArray(data)) {
                                     const newArr = data.map((p) =>
-                                        p._id === corrected._id ? corrected : p
+                                        p._id === corrected._id ? corrected : p,
                                     );
                                     queryClient.setQueryData(key, newArr);
                                     return;
                                 }
                                 if (data && Array.isArray(data.data)) {
                                     const arr = data.data.map((p) =>
-                                        p._id === corrected._id ? corrected : p
+                                        p._id === corrected._id ? corrected : p,
                                     );
                                     queryClient.setQueryData(key, {
                                         ...data,
@@ -247,7 +248,7 @@ function AdminProduct() {
                     } catch (err) {
                         console.error(
                             "Failed to patch discount on server:",
-                            err
+                            err,
                         );
                     }
                 })();
@@ -255,7 +256,9 @@ function AdminProduct() {
             onError: (err) => {
                 const status = err?.response?.status;
                 if (status === 401 || status === 403) {
-                    message.error("Bạn cần đăng nhập tài khoản Admin để tạo sản phẩm");
+                    message.error(
+                        "Bạn cần đăng nhập tài khoản Admin để tạo sản phẩm",
+                    );
                     return;
                 }
                 message.error("Tạo sản phẩm thất bại");
@@ -299,7 +302,7 @@ function AdminProduct() {
                     refetch();
                 },
                 onError: () => message.error("Xóa thất bại"),
-            }
+            },
         );
     };
 
@@ -313,7 +316,7 @@ function AdminProduct() {
                     refetch();
                 },
                 onError: () => message.error("Xóa thất bại"),
-            }
+            },
         );
     };
 
@@ -359,7 +362,7 @@ function AdminProduct() {
                 />
             </div>
         ),
-        []
+        [],
     );
 
     // ----------------- Search & Filter -----------------
@@ -379,7 +382,7 @@ function AdminProduct() {
                         value={selectedKeys[0]}
                         onChange={(e) =>
                             setSelectedKeys(
-                                e.target.value ? [e.target.value] : []
+                                e.target.value ? [e.target.value] : [],
                             )
                         }
                         onPressEnter={() => confirm()}
@@ -411,7 +414,7 @@ function AdminProduct() {
                     .toLowerCase()
                     .includes(value.toLowerCase()),
         }),
-        []
+        [],
     );
 
     // --- FIX: Sử dụng useMemo cho columns ---
@@ -424,6 +427,7 @@ function AdminProduct() {
                 sorter: (a, b) =>
                     String(a.name ?? "").localeCompare(String(b.name ?? "")),
                 ...getColumnSearchProps("name"),
+                render: (text) => <EllipsisText text={text} />,
             },
             {
                 title: "Type",
@@ -455,38 +459,16 @@ function AdminProduct() {
                 title: "Description",
                 dataIndex: "description",
                 key: "description",
-                width: 300,   
-                render: (text) => (
-                    <div
-                    style={{
-                        maxWidth: 80,
-                        overflow: "hidden",
-                        textOverflow: "ellipsis",
-                        whiteSpace: "nowrap",
-                    }}
-                    >
-                    {text}
-                    </div>
-                ),
+                width: 300,
+                render: (text) => <EllipsisText text={text} />,
                 //  ...getColumnSearchProps("description"),
             },
             {
-    title: "Specifications",
-    dataIndex: "specifications",
-    width: 200,
-    render: (text) => (
-        <div
-            style={{
-                maxWidth: 80,
-                overflow: "hidden",
-                textOverflow: "ellipsis",
-                whiteSpace: "nowrap",
-            }}
-        >
-            {text}
-        </div>
-    ),
-},
+                title: "Specifications",
+                dataIndex: "specifications",
+                width: 200,
+                render: (text) => <EllipsisText text={text} />,
+            },
 
             {
                 title: "Discount (%)",
@@ -517,7 +499,7 @@ function AdminProduct() {
 
             { title: "Action", dataIndex: "action", render: renderAction },
         ],
-        [getColumnSearchProps, renderAction]
+        [getColumnSearchProps, renderAction],
     );
 
     const dataTable =
@@ -653,7 +635,7 @@ function AdminProduct() {
                                     formatter={(value) =>
                                         `${value}`.replace(
                                             /\B(?=(\d{3})+(?!\d))/g,
-                                            ","
+                                            ",",
                                         )
                                     }
                                     parser={(value) =>
@@ -752,7 +734,8 @@ function AdminProduct() {
                                 rules={[
                                     {
                                         required: true,
-                                        message: "Vui lòng nhập thông số kỹ thuật",
+                                        message:
+                                            "Vui lòng nhập thông số kỹ thuật",
                                     },
                                 ]}
                             >
@@ -765,7 +748,6 @@ function AdminProduct() {
                             - Chống nước: IP68"
                                 />
                             </Form.Item>
-
                         </div>
                         {/* Image */}
                         <Form.Item
@@ -912,7 +894,7 @@ function AdminProduct() {
                                     formatter={(value) =>
                                         `${value}`.replace(
                                             /\B(?=(\d{3})+(?!\d))/g,
-                                            ","
+                                            ",",
                                         )
                                     }
                                     parser={(value) =>
@@ -961,7 +943,7 @@ function AdminProduct() {
                                 showCount
                                 maxLength={10000}
                                 autoSize={{ minRows: 5, maxRows: 10 }}
-  style={{ maxWidth: 500 }}
+                                style={{ maxWidth: 500 }}
                             />
                         </Form.Item>
 

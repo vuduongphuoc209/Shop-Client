@@ -1,34 +1,141 @@
+.order-admin {
+    padding: 8px 4px 24px;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 16px;
+
+    @media (max-width: 768px) {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
 .wrapper-header {
-  color: #000;
-  font-size: 14px;
-  margin-bottom: 16px;
+    color: #111827;
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+.page-subtitle {
+    margin: 0;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 16px 18px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+
+    &.accent {
+        background: linear-gradient(135deg, #fef2f2 0%, #fff7ed 100%);
+        border-color: #fecaca;
+    }
+
+    &.revenue {
+        background: linear-gradient(135deg, #ecfeff 0%, #f0fdf4 100%);
+        border-color: #a7f3d0;
+    }
+}
+
+.stat-label {
+    display: block;
+    color: #6b7280;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.stat-value {
+    display: block;
+    color: #111827;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 16px;
+
+    @media (max-width: 1100px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.panel {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+}
+
+.panel-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 12px;
+}
+
+.chart-wrap {
+    height: 250px;
+    width: 100%;
+}
+
+.panel-table {
+    min-width: 0;
+    overflow-x: auto;
+}
+
+.price-cell {
+    font-weight: 600;
+    color: #dc2626;
 }
 
 .upload_file :global(.ant-upload) {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
 }
 
-/* nút tròn bằng kích thước ảnh */
 .avatarBtn {
-  width: 60px;
-  height: 60px;
-  padding: 0;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    width: 60px;
+    height: 60px;
+    padding: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .button_user {
-  margin-left: 60%;
+    margin-left: 60%;
 }
 
-/* ảnh preview */
 .avatarPreview {
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  object-fit: cover;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
 }
