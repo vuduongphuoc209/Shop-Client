@@ -15,8 +15,19 @@ import axios from "axios";
 
 const cx = classNames.bind(styles);
 
-const API_BASE =
-    import.meta.env.VITE_API_URL_BACKEND || "http://localhost:8001";
+const normalizeApiBase = (value = "") => {
+    if (!value) return "http://localhost:8001";
+    return value.replace(/\/api\/?$/, "");
+};
+
+const API_BASE = normalizeApiBase(
+    import.meta.env.VITE_API_URL_BACKEND || "http://localhost:8001",
+);
+
+const buildApiUrl = (path) => {
+    const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+    return `${API_BASE}/api${normalizedPath}`;
+};
 
 const normalizeReviews = (items = []) =>
     items.map((item) => ({
@@ -45,7 +56,7 @@ const ProductReviews = ({ productId, productName }) => {
 
             try {
                 const response = await axios.get(
-                    `${API_BASE}/api/review/product/${productId}`,
+                    buildApiUrl(`/review/product/${productId}`),
                     { withCredentials: true },
                 );
 
@@ -102,7 +113,7 @@ const ProductReviews = ({ productId, productName }) => {
             };
 
             axios
-                .post(`${API_BASE}/api/review/create`, payload, {
+                .post(buildApiUrl(`/review/create`), payload, {
                     headers: {
                         Authorization: `Bearer ${user?.access_token}`,
                     },
@@ -155,7 +166,7 @@ const ProductReviews = ({ productId, productName }) => {
     const handleHelpful = useCallback((commentId, type) => {
         axios
             .put(
-                `${API_BASE}/api/review/reaction/${commentId}`,
+                buildApiUrl(`/review/reaction/${commentId}`),
                 { type },
                 { withCredentials: true },
             )
@@ -183,7 +194,7 @@ const ProductReviews = ({ productId, productName }) => {
             if (!isAdmin) return;
 
             axios
-                .delete(`${API_BASE}/api/review/delete/${commentId}`, {
+                .delete(buildApiUrl(`/review/delete/${commentId}`), {
                     headers: {
                         Authorization: `Bearer ${user?.access_token}`,
                     },

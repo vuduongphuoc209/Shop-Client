@@ -7,8 +7,20 @@ import classNames from "classnames/bind";
 import styles from "./AdminReview.module.scss";
 
 const cx = classNames.bind(styles);
-const API_BASE =
-    import.meta.env.VITE_API_URL_BACKEND || "http://localhost:8001";
+
+const normalizeApiBase = (value = "") => {
+    if (!value) return "http://localhost:8001";
+    return value.replace(/\/api\/?$/, "");
+};
+
+const API_BASE = normalizeApiBase(
+    import.meta.env.VITE_API_URL_BACKEND || "http://localhost:8001",
+);
+
+const buildApiUrl = (path) => {
+    const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+    return `${API_BASE}/api${normalizedPath}`;
+};
 
 const normalizeReviews = (items = []) =>
     items.map((item) => ({
@@ -35,15 +47,12 @@ function AdminReview() {
 
         setLoading(true);
         try {
-            const response = await axios.get(
-                `${API_BASE}/api/review/admin/all`,
-                {
-                    headers: {
-                        Authorization: `Bearer ${user.access_token}`,
-                    },
-                    withCredentials: true,
+            const response = await axios.get(buildApiUrl(`/review/admin/all`), {
+                headers: {
+                    Authorization: `Bearer ${user.access_token}`,
                 },
-            );
+                withCredentials: true,
+            });
 
             if (response?.data?.status === "SUCCESS") {
                 setReviews(normalizeReviews(response.data.data));
@@ -62,7 +71,7 @@ function AdminReview() {
     const handleDelete = async (reviewId) => {
         try {
             const response = await axios.delete(
-                `${API_BASE}/api/review/delete/${reviewId}`,
+                buildApiUrl(`/review/delete/${reviewId}`),
                 {
                     headers: {
                         Authorization: `Bearer ${user.access_token}`,
