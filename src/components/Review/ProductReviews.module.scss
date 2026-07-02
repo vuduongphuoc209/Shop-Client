@@ -1,3 +1,5 @@
+@use "sass:color";
+
 $color-primary: #d70018;
 $color-star: #f59e0b;
 $color-text-main: #222222;
@@ -6,355 +8,355 @@ $color-border: #eeeeee;
 $color-bg-light: #fafafa;
 
 .reviews-container {
-    max-width: 100%;
-    margin: 30px auto 0;
-    padding: 24px;
-    background-color: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
-    font-family:
-        -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  max-width: 100%;
+  margin: 30px auto 0;
+  padding: 24px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 .reviews-header {
-    margin-bottom: 20px;
+  margin-bottom: 20px;
 
-    .title {
-        font-size: 20px;
-        font-weight: 700;
-        color: $color-text-main;
-        margin: 0 0 6px;
+  .title {
+    font-size: 20px;
+    font-weight: 700;
+    color: $color-text-main;
+    margin: 0 0 6px;
+  }
+
+  .product-name-text {
+    margin: 0 0 4px;
+    font-size: 14px;
+    color: $color-text-sub;
+
+    span {
+      color: $color-primary;
+      font-weight: 600;
     }
+  }
 
-    .product-name-text {
-        margin: 0 0 4px;
-        font-size: 14px;
-        color: $color-text-sub;
-
-        span {
-            color: $color-primary;
-            font-weight: 600;
-        }
-    }
-
-    .subtitle {
-        margin: 0;
-        font-size: 14px;
-        color: $color-text-sub;
-    }
+  .subtitle {
+    margin: 0;
+    font-size: 14px;
+    color: $color-text-sub;
+  }
 }
 
 .overview-box {
+  display: flex;
+  align-items: center;
+  background-color: $color-bg-light;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 24px;
+  gap: 40px;
+
+  @media (max-width: 600px) {
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .average-score {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    background-color: $color-bg-light;
-    padding: 20px;
-    border-radius: 10px;
-    margin-bottom: 24px;
-    gap: 40px;
+    justify-content: center;
+    min-width: 120px;
 
     @media (max-width: 600px) {
-        flex-direction: column;
-        gap: 20px;
-        align-items: flex-start;
+      align-self: center;
     }
 
-    .average-score {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        min-width: 120px;
-
-        @media (max-width: 600px) {
-            align-self: center;
-        }
-
-        .score-num {
-            font-size: 48px;
-            font-weight: 700;
-            color: $color-primary;
-            line-height: 1;
-            margin-bottom: 8px;
-        }
-
-        .total-text {
-            font-size: 13px;
-            color: $color-text-sub;
-            margin-top: 5px;
-        }
+    .score-num {
+      font-size: 48px;
+      font-weight: 700;
+      color: $color-primary;
+      line-height: 1;
+      margin-bottom: 8px;
     }
 
-    .rating-bars {
+    .total-text {
+      font-size: 13px;
+      color: $color-text-sub;
+      margin-top: 5px;
+    }
+  }
+
+  .rating-bars {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    .bar-item {
+      display: flex;
+      align-items: center;
+      font-size: 13px;
+      color: $color-text-main;
+
+      .bar-label {
+        width: 50px;
+      }
+
+      .progress-bar {
         flex: 1;
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
+        height: 8px;
+        background-color: #e8e8e8;
+        border-radius: 4px;
+        margin: 0 12px;
+        overflow: hidden;
 
-        .bar-item {
-            display: flex;
-            align-items: center;
-            font-size: 13px;
-            color: $color-text-main;
-
-            .bar-label {
-                width: 50px;
-            }
-
-            .progress-bar {
-                flex: 1;
-                height: 8px;
-                background-color: #e8e8e8;
-                border-radius: 4px;
-                margin: 0 12px;
-                overflow: hidden;
-
-                .progress-fill {
-                    height: 100%;
-                    background-color: $color-star;
-                    border-radius: 4px;
-                    transition: width 0.25s ease;
-                }
-            }
-
-            .bar-count {
-                width: 20px;
-                text-align: right;
-                color: $color-text-sub;
-            }
+        .progress-fill {
+          height: 100%;
+          background-color: $color-star;
+          border-radius: 4px;
+          transition: width 0.25s ease;
         }
+      }
+
+      .bar-count {
+        width: 20px;
+        text-align: right;
+        color: $color-text-sub;
+      }
     }
+  }
 }
 
 .stars-wrapper {
-    display: flex;
-    gap: 4px;
+  display: flex;
+  gap: 4px;
 
-    .star-icon {
-        color: $color-star;
-        font-size: 16px;
+  .star-icon {
+    color: $color-star;
+    font-size: 16px;
 
-        &.interactive {
-            font-size: 24px;
-            cursor: pointer;
-            transition: transform 0.15s ease;
+    &.interactive {
+      font-size: 24px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
 
-            &:hover {
-                transform: scale(1.12);
-            }
-        }
+      &:hover {
+        transform: scale(1.12);
+      }
     }
+  }
 }
 
 .review-form {
-    border: 1px solid $color-border;
-    padding: 18px;
-    border-radius: 10px;
-    margin-bottom: 24px;
+  border: 1px solid $color-border;
+  padding: 18px;
+  border-radius: 10px;
+  margin-bottom: 24px;
 
-    .form-top {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 14px;
+  .form-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
 
-        @media (max-width: 600px) {
-            flex-direction: column;
-            align-items: flex-start;
-        }
+    @media (max-width: 600px) {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  .form-sub-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .form-hint {
+    font-size: 12px;
+    color: $color-text-sub;
+  }
+
+  .form-rating-select {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    flex-wrap: wrap;
+  }
+
+  .textarea-wrapper {
+    margin-bottom: 8px;
+
+    .comment-input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cccccc;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      resize: vertical;
+      transition: border-color 0.2s ease;
+
+      &:focus {
+        border-color: $color-primary;
+      }
+    }
+  }
+
+  .form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    gap: 10px;
+
+    @media (max-width: 600px) {
+      flex-direction: column;
+      align-items: flex-start;
     }
 
-    .form-sub-title {
-        font-size: 16px;
-        font-weight: 600;
-        margin: 0;
+    .char-counter {
+      font-size: 12px;
+      color: $color-text-sub;
     }
 
-    .form-hint {
-        font-size: 12px;
-        color: $color-text-sub;
+    .btn-submit {
+      background-color: $color-primary;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+
+      &:hover {
+        background-color: color.adjust($color-primary, $lightness: -7%);
+      }
+
+      &:disabled {
+        cursor: not-allowed;
+        opacity: 0.6;
+        background-color: #bdbdbd;
+      }
     }
-
-    .form-rating-select {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 12px;
-        font-size: 14px;
-        flex-wrap: wrap;
-    }
-
-    .textarea-wrapper {
-        margin-bottom: 8px;
-
-        .comment-input {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #cccccc;
-            border-radius: 8px;
-            font-size: 14px;
-            outline: none;
-            resize: vertical;
-            transition: border-color 0.2s ease;
-
-            &:focus {
-                border-color: $color-primary;
-            }
-        }
-    }
-
-    .form-footer {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-top: 10px;
-        gap: 10px;
-
-        @media (max-width: 600px) {
-            flex-direction: column;
-            align-items: flex-start;
-        }
-
-        .char-counter {
-            font-size: 12px;
-            color: $color-text-sub;
-        }
-
-        .btn-submit {
-            background-color: $color-primary;
-            color: white;
-            border: none;
-            padding: 10px 18px;
-            font-size: 14px;
-            font-weight: 600;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: background 0.2s ease;
-
-            &:hover {
-                background-color: darken($color-primary, 7%);
-            }
-
-            &:disabled {
-                cursor: not-allowed;
-                opacity: 0.6;
-                background-color: #bdbdbd;
-            }
-        }
-    }
+  }
 }
 
 .comments-list {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 
-    .no-comment {
-        text-align: center;
+  .no-comment {
+    text-align: center;
+    color: $color-text-sub;
+    font-style: italic;
+  }
+
+  .comment-item {
+    border-bottom: 1px solid $color-border;
+    padding-bottom: 16px;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .comment-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+      gap: 12px;
+
+      @media (max-width: 600px) {
+        flex-direction: column;
+      }
+
+      .user-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        .avatar-placeholder,
+        .avatar-img {
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          flex-shrink: 0;
+        }
+
+        .avatar-placeholder {
+          background-color: #e8e8e8;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: $color-text-sub;
+          font-size: 18px;
+        }
+
+        .avatar-img {
+          object-fit: cover;
+        }
+
+        .user-name {
+          font-size: 14px;
+          font-weight: 600;
+          margin: 0 0 2px;
+          color: $color-text-main;
+        }
+
+        .comment-date {
+          font-size: 12px;
+          color: $color-text-sub;
+        }
+      }
+    }
+
+    .comment-body {
+      .comment-text {
+        font-size: 14px;
+        color: color.adjust($color-text-main, $lightness: 10%);
+        line-height: 1.6;
+        margin: 0 0 12px;
+        white-space: pre-wrap;
+      }
+    }
+
+    .comment-footer {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+
+      .action-btn {
+        background: none;
+        border: none;
         color: $color-text-sub;
-        font-style: italic;
+        font-size: 13px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        padding: 0;
+        transition: color 0.2s ease;
+
+        &:hover {
+          color: $color-primary;
+        }
+
+        &.danger {
+          color: #d93025;
+
+          &:hover {
+            color: #b42318;
+          }
+        }
+      }
     }
-
-    .comment-item {
-        border-bottom: 1px solid $color-border;
-        padding-bottom: 16px;
-
-        &:last-child {
-            border-bottom: none;
-        }
-
-        .comment-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 10px;
-            gap: 12px;
-
-            @media (max-width: 600px) {
-                flex-direction: column;
-            }
-
-            .user-info {
-                display: flex;
-                align-items: center;
-                gap: 12px;
-
-                .avatar-placeholder,
-                .avatar-img {
-                    width: 40px;
-                    height: 40px;
-                    border-radius: 50%;
-                    flex-shrink: 0;
-                }
-
-                .avatar-placeholder {
-                    background-color: #e8e8e8;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    color: $color-text-sub;
-                    font-size: 18px;
-                }
-
-                .avatar-img {
-                    object-fit: cover;
-                }
-
-                .user-name {
-                    font-size: 14px;
-                    font-weight: 600;
-                    margin: 0 0 2px;
-                    color: $color-text-main;
-                }
-
-                .comment-date {
-                    font-size: 12px;
-                    color: $color-text-sub;
-                }
-            }
-        }
-
-        .comment-body {
-            .comment-text {
-                font-size: 14px;
-                color: lighten($color-text-main, 10%);
-                line-height: 1.6;
-                margin: 0 0 12px;
-                white-space: pre-wrap;
-            }
-        }
-
-        .comment-footer {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-
-            .action-btn {
-                background: none;
-                border: none;
-                color: $color-text-sub;
-                font-size: 13px;
-                cursor: pointer;
-                display: flex;
-                align-items: center;
-                gap: 5px;
-                padding: 0;
-                transition: color 0.2s ease;
-
-                &:hover {
-                    color: $color-primary;
-                }
-
-                &.danger {
-                    color: #d93025;
-
-                    &:hover {
-                        color: #b42318;
-                    }
-                }
-            }
-        }
-    }
+  }
 }
