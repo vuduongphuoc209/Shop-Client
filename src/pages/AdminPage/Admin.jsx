@@ -4,6 +4,8 @@ import {
     ProductOutlined,
     UnorderedListOutlined,
     StarOutlined,
+    LineChartOutlined,
+    AppstoreAddOutlined,
 } from "@ant-design/icons";
 import { Menu } from "antd";
 import Header from "../../components/Header";
@@ -12,9 +14,10 @@ import AdminProduct from "../../components/AdminProduct/AdminProduct";
 import OrderAdmin from "../../components/OrderAdmin/OrderAdmin";
 import AdminReview from "../../components/AdminReview/AdminReview";
 import AdminRevenue from "../../components/AdminRevenue/AdminRevenue";
+import AdminTotalProduct from "../../components/AdminTotalProduct/AdminTotalProduct";
 
 function AdminPage() {
-    const [keySelected, setKeySelected] = useState("");
+    const [keySelected, setKeySelected] = useState("total-product");
 
     const renderPage = (key) => {
         switch (key) {
@@ -22,6 +25,8 @@ function AdminPage() {
                 return <AdminUser />;
             case "product":
                 return <AdminProduct />;
+            case "total-product":
+                return <AdminTotalProduct />;
             case "order":
                 return <OrderAdmin />;
             case "review":
@@ -49,6 +54,11 @@ function AdminPage() {
             icon: <ProductOutlined />,
         },
         {
+            key: "total-product",
+            label: "Total Product",
+            icon: <AppstoreAddOutlined />,
+        },
+        {
             key: "order",
             label: "Order",
             icon: <UnorderedListOutlined />,
@@ -61,7 +71,7 @@ function AdminPage() {
         {
             key: "revenue",
             label: "Revenue",
-            icon: <UnorderedListOutlined />,
+            icon: <LineChartOutlined />,
         },
     ];
     // console.log("keySelected", keySelected);
