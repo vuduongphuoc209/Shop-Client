@@ -81,18 +81,19 @@ function ProductDetailsComponent({ isProduct }) {
         } else if (isOutOfStock) {
             message.error("Sản phẩm đã hết hàng");
         } else {
-            dispatch(
-                addOrderProduct({
-                    orderItem: {
-                        name: productDetails?.data?.name,
-                        amount: numProduct,
-                        image: productDetails?.data?.image,
-                        price: productDetails?.data?.price,
-                        product: productDetails?.data?._id,
-                        sellCount: productDetails?.data?.sellCount,
-                    },
-                }),
-            );
+            const orderItem = {
+                id: `${productDetails?.data?._id}-${selectedMemory || "default"}-${selectedColor || "default"}`,
+                name: productDetails?.data?.name,
+                amount: numProduct,
+                image: selectedImage || productDetails?.data?.image,
+                price: productDetails?.data?.price,
+                product: productDetails?.data?._id,
+                sellCount: productDetails?.data?.sellCount,
+                memory: selectedMemory || "",
+                color: selectedColor || "",
+            };
+
+            dispatch(addOrderProduct({ orderItem }));
             message.success("Đã thêm vào giỏ thành công");
         }
     };

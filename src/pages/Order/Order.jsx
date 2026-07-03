@@ -4,7 +4,12 @@ import { useNavigate } from "react-router-dom";
 import { Button, Checkbox, Form, InputNumber } from "antd";
 import classNames from "classnames/bind";
 import styles from "./Order.module.scss";
-import { DeleteOutlined, LeftOutlined, MinusOutlined, PlusOutlined } from "@ant-design/icons";
+import {
+    DeleteOutlined,
+    LeftOutlined,
+    MinusOutlined,
+    PlusOutlined,
+} from "@ant-design/icons";
 import ButtonComponent from "../../components/Button/Button";
 import { convertPrice } from "../../utils";
 import ModalComponent from "../../components/Modal";
@@ -54,8 +59,6 @@ const OrderPage = () => {
     const [detailForm] = Form.useForm();
 
     const onChange = (idProduct) => (e) => {
-        // console.log(`checked = ${e.target.checked}`);
-        // console.log("id", idProduct);
         if (e.target.checked) {
             setListCheck((prev) => [...prev, idProduct]);
         } else {
@@ -81,6 +84,7 @@ const OrderPage = () => {
 
     const handleDeletedOrder = (idProduct) => {
         dispatch(removeOrderProduct({ idProduct }));
+        setListCheck((prev) => prev.filter((id) => id !== idProduct));
     };
 
     const handleAllDeletedOrder = () => {
@@ -91,12 +95,10 @@ const OrderPage = () => {
     };
 
     const handleOnchangeCheckAll = (e) => {
-        // console.log("checked all = ", e.target.checked);
         if (e.target.checked) {
-            const newListCheck = [];
-            order.orderItems.forEach((item) => {
-                newListCheck.push(item.product);
-            });
+            const newListCheck = (order?.orderItems || []).map(
+                (item) => item.id || item.product,
+            );
             setListCheck(newListCheck);
         } else {
             setListCheck([]);
@@ -150,7 +152,7 @@ const OrderPage = () => {
                             updateUser({
                                 ...res.data,
                                 access_token: user.access_token,
-                            })
+                            }),
                         );
 
                         setIsOpenUpdateInfo(false);
@@ -160,7 +162,7 @@ const OrderPage = () => {
                     onError: () => {
                         message.error("Cập nhật thất bại");
                     },
-                }
+                },
             );
         } catch (error) {
             console.log("Form validation failed", error);
@@ -181,7 +183,7 @@ const OrderPage = () => {
     // Hook
     useEffect(() => {
         dispatch(selectedOrder({ listChecked: listCheck }));
-    }, [listCheck]);
+    }, [dispatch, listCheck]);
 
     //  func calculate
     const priceMemo = useMemo(() => {
@@ -227,41 +229,30 @@ const OrderPage = () => {
     //   console.log("order:", order);
 
     return (
-        <div
-            style={{
-                background: "#f5f7fa",
-                width: "100%",
-                minHeight: "100vh",
-                paddingBottom: "40px",
-            }}
-        >
-                <div className={cx("order-container")}>
-                    <div className={cx("order-header")}>
-                        <h2 className={cx("order-title")}>
-                            <span onClick={() => navigate('/')} className={cx("back-icon")}>
-                                <LeftOutlined />
-                            </span>
-
-                            <span className={cx("cart-icon")}>🛒</span>
-
-                            Giỏ hàng của bạn
-                        </h2>
-                        <p className={cx("order-subtitle")}>
-                            {order?.orderItems?.length || 0} sản phẩm trong giỏ
-                        </p>
-                    </div>
-                    <div className={cx("order-content")}>
+        <div className={cx("order-page")}>
+            <div className={cx("order-container")}>
+                <div className={cx("order-header")}>
+                    <h2 className={cx("order-title")}>
+                        <span
+                            onClick={() => navigate("/")}
+                            className={cx("back-icon")}
+                        >
+                            <LeftOutlined />
+                        </span>
+                        <span className={cx("cart-icon")}>🛒</span>
+                        Giỏ hàng của bạn
+                    </h2>
+                    <p className={cx("order-subtitle")}>
+                        {order?.orderItems?.length || 0} sản phẩm trong giỏ
+                    </p>
+                </div>
+                <div className={cx("order-content")}>
                     <div className={cx("wrapper-left")}>
                         <div className={cx("wrapper-step")}>
                             <Step totalPrice={priceMemo} />
                         </div>
                         <div className={cx("wrapper-header")}>
-                            <span
-                                style={{
-                                    display: "inline-block",
-                                    width: "390px",
-                                }}
-                            >
+                            <div className={cx("header-row")}>
                                 <Checkbox
                                     onChange={handleOnchangeCheckAll}
                                     checked={
@@ -270,148 +261,132 @@ const OrderPage = () => {
                                     }
                                 >
                                     <span
-                                        style={{
-                                            fontWeight: 500,
-                                        }}
+                                        className={cx("header-checkbox-label")}
                                     >
-                                        {" "}
                                         Tất cả ({order?.orderItems?.length} sản
                                         phẩm)
                                     </span>
                                 </Checkbox>
-                            </span>
-                            <div
-                                style={{
-                                    flex: 1,
-                                    display: "flex",
-                                    alignItems: "center",
-                                    justifyContent: "space-between",
-                                    paddingRight: "12px",
-                                }}
-                            >
-                                <span>Đơn giá</span>
-                                <span>Số lượng</span>
-                                <span>Thành tiền</span>
-                                <DeleteOutlined
-                                    style={{
-                                        cursor: "pointer",
-                                        color: "var(--color-red)",
-                                        fontSize: "16px",
-                                        transition: "all 0.2s ease",
-                                    }}
-                                    onMouseEnter={(e) =>
-                                        (e.target.style.transform =
-                                            "scale(1.1)")
-                                    }
-                                    onMouseLeave={(e) =>
-                                        (e.target.style.transform = "scale(1)")
-                                    }
-                                    onClick={() => handleAllDeletedOrder()}
-                                />
+                                <div className={cx("header-actions")}>
+                                    <span>Đơn giá</span>
+                                    <span>Số lượng</span>
+                                    <span>Thành tiền</span>
+                                    <DeleteOutlined
+                                        className={cx("delete-action")}
+                                        onClick={() => handleAllDeletedOrder()}
+                                    />
+                                </div>
                             </div>
                         </div>
                         <div className={cx("wrapper-list-order")}>
                             {order?.orderItems?.length > 0 ? (
                                 order?.orderItems?.map((order) => {
                                     const priceProduct = convertPrice(
-                                        order?.price * order?.amount
+                                        order?.price * order?.amount,
                                     );
                                     return (
                                         <div
-                                            key={order.product}
+                                            key={order.id || order.product}
                                             className={cx("wrapper-item-order")}
                                         >
                                             <div
-                                                style={{
-                                                    display: "flex",
-                                                    alignItems: "center",
-                                                    gap: 18,
-                                                }}
+                                                className={cx(
+                                                    "order-item-left",
+                                                )}
                                             >
                                                 <Checkbox
                                                     onChange={onChange(
-                                                        order?.product
+                                                        order?.id ||
+                                                            order?.product,
                                                     )}
                                                     checked={listCheck.includes(
-                                                        order?.product
+                                                        order?.id ||
+                                                            order?.product,
                                                     )}
-                                                ></Checkbox>
-                                                <img
-                                                    src={order?.image}
-                                                    style={{
-                                                        width: "77px",
-                                                        height: "79px",
-                                                        objectFit: "cover",
-                                                        borderRadius: "8px",
-                                                        border: "1px solid #eee",
-                                                        transition:
-                                                            "all 0.3s ease",
-                                                        cursor: "pointer",
-                                                    }}
-                                                    onMouseEnter={(e) =>
-                                                        (e.target.style.transform =
-                                                            "scale(1.05)")
-                                                    }
-                                                    onMouseLeave={(e) =>
-                                                        (e.target.style.transform =
-                                                            "scale(1)")
-                                                    }
                                                 />
                                                 <div
-                                                    style={{
-                                                        width: 260,
-                                                        overflow: "hidden",
-                                                        textOverflow:
-                                                            "ellipsis",
-                                                        whiteSpace: "nowrap",
-                                                        fontSize: "14px",
-                                                        fontWeight: 500,
-                                                        color: "#1a1a1a",
-                                                    }}
+                                                    className={cx(
+                                                        "order-item-image",
+                                                    )}
                                                 >
-                                                    {order?.name}
+                                                    <img
+                                                        src={order?.image}
+                                                        alt={order?.name}
+                                                    />
+                                                </div>
+                                                <div
+                                                    className={cx(
+                                                        "order-item-info",
+                                                    )}
+                                                >
+                                                    <div
+                                                        className={cx(
+                                                            "order-item-title",
+                                                        )}
+                                                    >
+                                                        {order?.name}
+                                                    </div>
+                                                    <div
+                                                        className={cx(
+                                                            "order-item-variants",
+                                                        )}
+                                                    >
+                                                        {order?.memory && (
+                                                            <span
+                                                                className={cx(
+                                                                    "variant-pill",
+                                                                )}
+                                                            >
+                                                                Bộ nhớ:{" "}
+                                                                {order.memory}
+                                                            </span>
+                                                        )}
+                                                        {order?.color && (
+                                                            <span
+                                                                className={cx(
+                                                                    "variant-pill",
+                                                                )}
+                                                            >
+                                                                Màu:{" "}
+                                                                {order.color}
+                                                            </span>
+                                                        )}
+                                                    </div>
                                                 </div>
                                             </div>
                                             <div
-                                                style={{
-                                                    flex: 1,
-                                                    display: "flex",
-                                                    alignItems: "center",
-                                                    justifyContent:
-                                                        "space-between",
-                                                }}
+                                                className={cx(
+                                                    "order-item-meta",
+                                                )}
                                             >
                                                 <span
-                                                    style={{
-                                                        fontSize: "14px",
-                                                        color: "#666",
-                                                        fontWeight: 500,
-                                                    }}
+                                                    className={cx(
+                                                        "order-item-price",
+                                                    )}
                                                 >
                                                     {convertPrice(order?.price)}
                                                 </span>
                                                 <div
                                                     className={cx(
-                                                        "wrapper-count-order"
+                                                        "wrapper-count-order",
                                                     )}
                                                 >
                                                     <button
                                                         className={cx(
-                                                            "btn-change-count"
+                                                            "btn-change-count",
                                                         )}
                                                         onClick={() =>
                                                             handleChangeCount(
                                                                 "decrease",
-                                                                order?.product
+                                                                order?.id ||
+                                                                    order?.product,
                                                             )
                                                         }
                                                     >
                                                         <MinusOutlined
-                                                            style={{
-                                                                color: "#666",
-                                                                fontSize:
-                                                                    "12px",
-                                                            }}
+                                                            className={cx(
+                                                                "icon-control",
+                                                            )}
                                                         />
                                                     </button>
                                                     <InputNumber
@@ -422,59 +397,38 @@ const OrderPage = () => {
                                                     />
                                                     <button
                                                         className={cx(
-                                                            "btn-change-count"
+                                                            "btn-change-count",
                                                         )}
                                                         onClick={() =>
                                                             handleChangeCount(
                                                                 "increase",
-                                                                order?.product
+                                                                order?.id ||
+                                                                    order?.product,
                                                             )
                                                         }
                                                     >
                                                         <PlusOutlined
-                                                            style={{
-                                                                color: "#666",
-                                                                fontSize:
-                                                                    "12px",
-                                                            }}
+                                                            className={cx(
+                                                                "icon-control",
+                                                            )}
                                                         />
                                                     </button>
                                                 </div>
                                                 <span
-                                                    style={{
-                                                        color: "var(--color-red)",
-                                                        fontSize: "15px",
-                                                        fontWeight: 600,
-                                                        minWidth: "70px",
-                                                        textAlign: "right",
-                                                    }}
+                                                    className={cx(
+                                                        "order-item-total",
+                                                    )}
                                                 >
                                                     {priceProduct}
                                                 </span>
                                                 <DeleteOutlined
-                                                    style={{
-                                                        cursor: "pointer",
-                                                        color: "#999",
-                                                        fontSize: "16px",
-                                                        transition:
-                                                            "all 0.2s ease",
-                                                        marginLeft: "12px",
-                                                    }}
-                                                    onMouseEnter={(e) => {
-                                                        e.target.style.color =
-                                                            "var(--color-red)";
-                                                        e.target.style.transform =
-                                                            "scale(1.2)";
-                                                    }}
-                                                    onMouseLeave={(e) => {
-                                                        e.target.style.color =
-                                                            "#999";
-                                                        e.target.style.transform =
-                                                            "scale(1)";
-                                                    }}
+                                                    className={cx(
+                                                        "order-item-delete",
+                                                    )}
                                                     onClick={() =>
                                                         handleDeletedOrder(
-                                                            order?.product
+                                                            order?.id ||
+                                                                order?.product,
                                                         )
                                                     }
                                                 />
@@ -483,63 +437,28 @@ const OrderPage = () => {
                                     );
                                 })
                             ) : (
-                                <div
-                                    style={{
-                                        padding: "40px 20px",
-                                        textAlign: "center",
-                                        color: "#999",
-                                        fontSize: "16px",
-                                    }}
-                                >
+                                <div className={cx("empty-cart")}>
                                     📭 Giỏ hàng của bạn đang trống
                                 </div>
                             )}
                         </div>
                     </div>
                     <div className={cx("wrapper-right")}>
-                        <div
-                            style={{
-                                width: "100%",
-                            }}
-                        >
+                        <div className={cx("right-panel")}>
                             <div className={cx("wrapper-info")}>
                                 <div>
                                     <span>📍 Địa chỉ giao hàng</span>
                                     <div></div>
                                 </div>
-                                <div
-                                    style={{
-                                        marginTop: "10px",
-                                        fontSize: "13px",
-                                    }}
-                                >
-                                    <span
-                                        style={{
-                                            fontWeight: "600",
-                                            color: "#1a1a1a",
-                                        }}
-                                    >
+                                <div className={cx("address-row")}>
+                                    <span className={cx("address-value")}>
                                         {`${user?.address || "Chưa cập nhật"} ${
                                             user?.city || ""
                                         }`.trim()}
                                     </span>
                                     <span
+                                        className={cx("address-change")}
                                         onClick={handleChangeAddress}
-                                        style={{
-                                            color: "var(--color-red)",
-                                            cursor: "pointer",
-                                            fontWeight: 500,
-                                            marginLeft: "12px",
-                                            transition: "all 0.2s ease",
-                                        }}
-                                        onMouseEnter={(e) =>
-                                            (e.target.style.textDecoration =
-                                                "underline")
-                                        }
-                                        onMouseLeave={(e) =>
-                                            (e.target.style.textDecoration =
-                                                "none")
-                                        }
                                     >
                                         Thay đổi
                                     </span>
@@ -552,11 +471,9 @@ const OrderPage = () => {
                                 </div>
                                 <div>
                                     <span>Giảm giá</span>
-                                    <span
-                                        style={{
-                                            color: "var(--color-red)",
-                                        }}
-                                    >{`${priceDiscountMemo} %`}</span>
+                                    <span className={cx("price-discount")}>
+                                        {`${priceDiscountMemo} %`}
+                                    </span>
                                 </div>
                                 <div>
                                     <span>Thuế</span>
@@ -571,32 +488,16 @@ const OrderPage = () => {
                             </div>
                             <div className={cx("wrapper-total")}>
                                 <span>Tổng tiền</span>
-                                <span
-                                    style={{
-                                        display: "flex",
-                                        flexDirection: "column",
-                                        alignItems: "flex-end",
-                                    }}
-                                >
+                                <div className={cx("order-summary-total")}>
                                     <span
-                                        style={{
-                                            color: "var(--color-red)",
-                                            fontSize: "26px",
-                                            fontWeight: 700,
-                                        }}
+                                        className={cx("order-summary-amount")}
                                     >
                                         {convertPrice(totalPriceMemo)}
                                     </span>
-                                    <span
-                                        style={{
-                                            color: "#999",
-                                            fontSize: "12px",
-                                            marginTop: "4px",
-                                        }}
-                                    >
+                                    <span className={cx("order-summary-note")}>
                                         (Đã bao gồm VAT nếu có)
                                     </span>
-                                </span>
+                                </div>
                             </div>
                         </div>
                         <ButtonComponent
@@ -627,12 +528,12 @@ const OrderPage = () => {
                                     field === "name"
                                         ? "Họ tên"
                                         : field === "email"
-                                        ? "Email"
-                                        : field === "phone"
-                                        ? "Điện thoại"
-                                        : field === "address"
-                                        ? "Địa chỉ"
-                                        : "Thành phố"
+                                          ? "Email"
+                                          : field === "phone"
+                                            ? "Điện thoại"
+                                            : field === "address"
+                                              ? "Địa chỉ"
+                                              : "Thành phố"
                                 }
                                 name={field}
                                 rules={[
@@ -646,12 +547,9 @@ const OrderPage = () => {
                                     name={field}
                                     value={stateUserDetails[field]}
                                     onChange={handleChangeDetails}
-                                    style={{
-                                        borderRadius: "8px",
-                                    }}
                                 />
                             </Form.Item>
-                        )
+                        ),
                     )}
                 </Form>
             </ModalComponent>
