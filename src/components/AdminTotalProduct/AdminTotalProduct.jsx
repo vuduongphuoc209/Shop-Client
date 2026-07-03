@@ -83,6 +83,16 @@ const AdminTotalProduct = ({
         () => inventoryData.reduce((sum, item) => sum + item.stock, 0),
         [inventoryData],
     );
+    const totalProducts = useMemo(() => inventoryData.length, [inventoryData]);
+    const totalValue = useMemo(
+        () =>
+            inventoryData.reduce(
+                (sum, item) =>
+                    sum + Number(item.price || 0) * Number(item.stock || 0),
+                0,
+            ),
+        [inventoryData],
+    );
     const lowStockItems = useMemo(
         () =>
             inventoryData.filter((item) => item.stock > 0 && item.stock <= 10),
@@ -109,10 +119,10 @@ const AdminTotalProduct = ({
                 <div className={cx("summary-cards")}>
                     <Card className={cx("summary-card")} bordered={false}>
                         <span className={cx("summary-label")}>
-                            Tổng tồn kho
+                            Tổng sản phẩm
                         </span>
                         <strong className={cx("summary-value")}>
-                            {totalStock}
+                            {totalProducts}
                         </strong>
                     </Card>
                     <Card
@@ -124,6 +134,25 @@ const AdminTotalProduct = ({
                         </span>
                         <strong className={cx("summary-value")}>
                             {lowStockItems.length}
+                        </strong>
+                    </Card>
+                    <Card className={cx("summary-card")} bordered={false}>
+                        <span className={cx("summary-label")}>
+                            Tổng tồn kho
+                        </span>
+                        <strong className={cx("summary-value")}>
+                            {totalStock}
+                        </strong>
+                    </Card>
+                    <Card
+                        className={cx("summary-card", "summary-card-accent")}
+                        bordered={false}
+                    >
+                        <span className={cx("summary-label")}>
+                            Giá trị tồn kho
+                        </span>
+                        <strong className={cx("summary-value")}>
+                            {totalValue.toLocaleString("vi-VN")} ₫
                         </strong>
                     </Card>
                 </div>

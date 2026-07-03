@@ -574,7 +574,6 @@ function AdminProduct() {
 
     const dataTable =
         products?.map((p) => {
-            // console.log("PRODUCT:", p);
             return {
                 ...p,
                 key: p._id,
@@ -584,16 +583,24 @@ function AdminProduct() {
                 description: p.description ?? "",
                 rating: p.rating ?? 0,
                 discount: Number(p.discount) || 0,
+                countInStock: Number(p.countInStock ?? 0),
             };
         }) || [];
 
     return (
         <div className={cx("admin-product-container")}>
-            <div className={cx("header-section")}>
-                <h1 className={cx("wrapper-header")}>Quản lý sản phẩm</h1>
+            <div className={cx("hero-card")}>
+                <div className={cx("hero-copy")}>
+                    <h1 className={cx("wrapper-header")}>Quản lý sản phẩm</h1>
+                    <p className={cx("hero-subtitle")}>
+                        Theo dõi hàng tồn kho, tìm kiếm sản phẩm nhanh và thao
+                        tác quản trị hiệu quả như các nền tảng thương mại hiện
+                        đại.
+                    </p>
+                </div>
                 <Button
-                    type="primary"
-                    size="large"
+                    // type="primary"
+                    // size="large"
                     icon={<PlusOutlined />}
                     onClick={() => setIsModalOpen(true)}
                     className={cx("add-product-btn")}
@@ -603,8 +610,24 @@ function AdminProduct() {
             </div>
 
             <div className={cx("table-section")}>
+                <div className={cx("table-toolbar")}>
+                    <div>
+                        <h2 className={cx("panel-title")}>
+                            Danh sách sản phẩm
+                        </h2>
+                        <p className={cx("panel-subtitle")}>
+                            Sắp xếp, tìm kiếm và chỉnh sửa nhanh trong một bảng
+                            thống nhất.
+                        </p>
+                    </div>
+                </div>
+
                 <TableComponent
-                    pagination={{ pageSize: 8 }}
+                    pagination={{
+                        pageSize: 8,
+                        showQuickJumper: true,
+                        showTotal: (total) => `Tổng ${total} sản phẩm`,
+                    }}
                     handleDeleteManyProduct={handleDeleteManyProduct}
                     isLoading={isLoadingProducts}
                     columns={columns}
@@ -646,6 +669,7 @@ function AdminProduct() {
                 footer={null}
                 width={700}
                 className={cx("create-modal")}
+                destroyOnClose
             >
                 <Loading isLoading={mutationCreate.isPending}>
                     <Form
@@ -810,14 +834,14 @@ function AdminProduct() {
                                 <TextArea
                                     rows={4}
                                     placeholder="Ví dụ:
-                            - Màn hình: OLED
-                            - Chip: Apple S11
-                            - Pin: 24h
-                            - Chống nước: IP68"
+                                    - Màn hình: OLED
+                                    - Chip: Apple S11
+                                    - Pin: 24h
+                                    - Chống nước: IP68"
                                 />
                             </Form.Item>
                         </div>
-                        // Memory Options "bộ nhớ khả dụng"
+                        {/* // Memory Options "bộ nhớ khả dụng" */}
                         <Form.Item
                             label="Bộ nhớ khả dụng"
                             className={cx("form-item")}
@@ -837,7 +861,7 @@ function AdminProduct() {
                                 style={{ width: "100%" }}
                             />
                         </Form.Item>
-                        // Color Variants
+                        {/* // Color Variants */}
                         <Form.Item
                             label="Màu sắc sản phẩm"
                             className={cx("form-item")}
@@ -1037,6 +1061,7 @@ function AdminProduct() {
                 }}
                 width="50%"
                 className={cx("edit-drawer")}
+                destroyOnClose
             >
                 <Loading isLoading={mutationUpdate.isPending}>
                     <Form
