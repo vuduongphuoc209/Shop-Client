@@ -10,7 +10,15 @@ import { useMutationHooks } from "../../hooks/userMutationHook";
 import Loading from "../../components/Loading/Loading";
 import * as message from "../../components/Message/Message";
 import { Button, Upload } from "antd";
-import { LeftOutlined, UploadOutlined } from "@ant-design/icons";
+import {
+    LeftOutlined,
+    UploadOutlined,
+    UserOutlined,
+    MailOutlined,
+    PhoneOutlined,
+    HomeOutlined,
+    EnvironmentOutlined,
+} from "@ant-design/icons";
 import { getBase64 } from "../../utils";
 import { useNavigate } from "react-router-dom";
 
@@ -99,128 +107,151 @@ const Profile = () => {
             </div>
             <Loading isLoading={isPending}>
                 <div className={cx("wrapper_content-profile")}>
-                    {/* Name */}
-                    <div className={cx("wrapper_input")}>
-                        <div htmlFor="name" className={cx("wrapper_label")}>
-                            Name
+                    <div className={cx("profile-hero")}>
+                        <div className={cx("avatar-wrap")}>
+                            {avatar ? (
+                                <img src={avatar} alt="avatar" />
+                            ) : (
+                                <div className={cx("avatar-placeholder")}>
+                                    <UserOutlined />
+                                </div>
+                            )}
                         </div>
-                        <InputComponent
-                            className={cx("inputW300")}
-                            id="name"
-                            value={name}
-                            onChange={handleOnchangeName}
-                        ></InputComponent>
-                        <ButtonComponent
-                            onClick={handleUpdate}
-                            size={40}
-                            textButton={"Cap nhat"}
-                        ></ButtonComponent>
+                        <div className={cx("hero-info")}>
+                            <p className={cx("eyebrow")}>Tài khoản cá nhân</p>
+                            <h2>{name || "Người dùng"}</h2>
+                            <p>{email || "Chưa có email"}</p>
+                        </div>
                     </div>
-                    {/*  Email */}
-                    <div className={cx("wrapper_input")}>
-                        <div htmlFor="email" className={cx("wrapper_label")}>
-                            Email
-                        </div>
-                        <InputComponent
-                            className={cx("inputW300")}
-                            id="email"
-                            value={email}
-                            onChange={handleOnchangeEmail}
-                        ></InputComponent>
-                        <ButtonComponent
-                            onClick={handleUpdate}
-                            size={40}
-                            textButton={"Cap nhat"}
-                        ></ButtonComponent>
-                    </div>
-                    {/*  Phone */}
-                    <div className={cx("wrapper_input")}>
-                        <div htmlFor="phone" className={cx("wrapper_label")}>
-                            Phone
-                        </div>
-                        <InputComponent
-                            className={cx("inputW300")}
-                            id="Phone"
-                            value={phone}
-                            onChange={handleOnchangePhone}
-                        ></InputComponent>
-                        <ButtonComponent
-                            onClick={handleUpdate}
-                            size={40}
-                            textButton={"Cap nhat"}
-                        ></ButtonComponent>
-                    </div>
-                    {/* Address */}
-                    <div className={cx("wrapper_input")}>
-                        <div htmlFor="address" className={cx("wrapper_label")}>
-                            Address
-                        </div>
-                        <InputComponent
-                            className={cx("inputW300")}
-                            id="address"
-                            value={address}
-                            onChange={handleOnchangeAddress}
-                        ></InputComponent>
-                        <ButtonComponent
-                            onClick={handleUpdate}
-                            size={40}
-                            textButton={"Cap nhat"}
-                        ></ButtonComponent>
-                    </div>
-                    {/* City */}
-                    <div className={cx("wrapper_input")}>
-                        <div htmlFor="address" className={cx("wrapper_label")}>
-                            City
-                        </div>
-                        <InputComponent
-                            className={cx("inputW300")}
-                            id="city"
-                            value={city}
-                            onChange={handleOnchangeCity}
-                        ></InputComponent>
-                        <ButtonComponent
-                            onClick={handleUpdate}
-                            size={40}
-                            textButton={"Cap nhat"}
-                        ></ButtonComponent>
-                    </div>
-                    {/*  Avatar */}
-                    <div className={cx("wrapper_input")}>
-                        <div htmlFor="avatar" className={cx("wrapper_label")}>
-                            Avatar
-                        </div>
-                        <Upload
-                            className={cx("upload_file")}
-                            onChange={handleOnchangeAvatar}
-                            maxCount={1}
-                        >
-                            <Button icon={<UploadOutlined />}>
-                                Select File
-                            </Button>
-                        </Upload>
-                        {avatar && (
-                            <img
-                                src={avatar}
-                                style={{
-                                    height: "60px",
-                                    width: "60px",
-                                    borderRadius: "50%",
-                                    objectFit: "cover",
-                                }}
-                                alt="avatar"
+
+                    <div className={cx("form-grid")}>
+                        <div className={cx("wrapper_input")}>
+                            <div htmlFor="name" className={cx("wrapper_label")}>
+                                <UserOutlined /> Name
+                            </div>
+                            <InputComponent
+                                className={cx("inputW300")}
+                                id="name"
+                                value={name}
+                                onChange={handleOnchangeName}
+                                placeholder="Nhập tên của bạn"
                             />
-                        )}
-                        {/* <InputComponent
-                            className={cx("inputW300")}
-                            id="avatar"
-                            value={avatar}
-                            onChange={handleOnchangeAvatar}
-                        ></InputComponent> */}
+                        </div>
+
+                        <div className={cx("wrapper_input")}>
+                            <div
+                                htmlFor="email"
+                                className={cx("wrapper_label")}
+                            >
+                                <MailOutlined /> Email
+                            </div>
+                            <InputComponent
+                                className={cx("inputW300")}
+                                id="email"
+                                value={email}
+                                onChange={handleOnchangeEmail}
+                                placeholder="Nhập email"
+                            />
+                        </div>
+
+                        <div className={cx("wrapper_input")}>
+                            <div
+                                htmlFor="phone"
+                                className={cx("wrapper_label")}
+                            >
+                                <PhoneOutlined /> Phone
+                            </div>
+                            <InputComponent
+                                className={cx("inputW300")}
+                                id="phone"
+                                value={phone}
+                                onChange={handleOnchangePhone}
+                                placeholder="Nhập số điện thoại"
+                            />
+                        </div>
+
+                        <div className={cx("wrapper_input")}>
+                            <div
+                                htmlFor="address"
+                                className={cx("wrapper_label")}
+                            >
+                                <HomeOutlined /> Address
+                            </div>
+                            <InputComponent
+                                className={cx("inputW300")}
+                                id="address"
+                                value={address}
+                                onChange={handleOnchangeAddress}
+                                placeholder="Nhập địa chỉ"
+                            />
+                        </div>
+
+                        <div className={cx("wrapper_input")}>
+                            <div htmlFor="city" className={cx("wrapper_label")}>
+                                <EnvironmentOutlined /> City
+                            </div>
+                            <InputComponent
+                                className={cx("inputW300")}
+                                id="city"
+                                value={city}
+                                onChange={handleOnchangeCity}
+                                placeholder="Nhập thành phố"
+                            />
+                        </div>
+
+                        <div className={cx("wrapper_input", "avatar-row")}>
+                            <div
+                                htmlFor="avatar"
+                                className={cx("wrapper_label")}
+                            >
+                                <UploadOutlined /> Avatar
+                            </div>
+                            <div className={cx("avatar-actions")}>
+                                <Upload
+                                    className={cx("upload_file")}
+                                    onChange={handleOnchangeAvatar}
+                                    maxCount={1}
+                                >
+                                    <Button icon={<UploadOutlined />}>
+                                        Chọn ảnh
+                                    </Button>
+                                </Upload>
+                                {avatar && <img src={avatar} alt="avatar" />}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className={cx("actions-row")}>
+                        <ButtonComponent
+                            onClick={() => navigate("/")}
+                            size={40}
+                            styleButton={{
+                                height: "44px",
+                                borderRadius: "999px",
+                                border: "1px solid #d8e5f5",
+                                backgroundColor: "#fff",
+                            }}
+                            textButton={"Quay lại"}
+                            styleTextButton={{
+                                color: "#0b74e5",
+                                fontSize: "14px",
+                            }}
+                        />
                         <ButtonComponent
                             onClick={handleUpdate}
                             size={40}
-                            textButton={"Cap nhat"}
-                        ></ButtonComponent>
+                            styleButton={{
+                                height: "44px",
+                                borderRadius: "999px",
+                                backgroundColor: "#0b74e5",
+                                border: "none",
+                            }}
+                            textButton={"Cập nhật"}
+                            styleTextButton={{
+                                color: "#fff",
+                                fontSize: "14px",
+                            }}
+                        />
                     </div>
                 </div>
             </Loading>
