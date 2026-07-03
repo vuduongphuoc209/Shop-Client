@@ -1,94 +1,94 @@
 /* ================= Khung bao bọc ngoài (Pill Shape) ================= */
 .search-wrapper {
-  display: flex;
-  align-items: center;
-  background-color: #f3f4f6; /* Màu xám nhạt nhẹ nhàng */
-  border-radius: 99px; /* Bo tròn tuyệt đối tạo hình viên thuốc */
-  padding: 4px 6px 4px 20px; /* Căn chỉnh khoảng cách trái phải */
-  border: 1px solid transparent;
-  transition: all 0.3s ease;
-  width: 100%;
+    display: flex;
+    align-items: center;
+    background-color: #f3f4f6; /* Màu xám nhạt nhẹ nhàng */
+    border-radius: 99px; /* Bo tròn tuyệt đối tạo hình viên thuốc */
+    padding: 4px 6px 4px 20px; /* Căn chỉnh khoảng cách trái phải */
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+    width: 100%;
 
-  /* Hiệu ứng khi hover hoặc focus vào ô input */
-  &:hover,
-  &:focus-within {
-    background-color: #ffffff;
-    border-color: #d70018; /* Đổi viền sang màu đỏ nhấn */
-    box-shadow: 0 0 0 3px rgba(215, 0, 24, 0.08); /* Bóng đổ mờ tỏa ra */
-  }
+    /* Hiệu ứng khi hover hoặc focus vào ô input */
+    &:hover,
+    &:focus-within {
+        background-color: #ffffff;
+        border-color: #35c7da; /* Đổi viền sang màu đỏ nhấn */
+        box-shadow: 0 0 0 3px rgba(215, 0, 24, 0.08); /* Bóng đổ mờ tỏa ra */
+    }
 }
 
 /* ================= Ô Input ================= */
 .search-wrapper {
-  /* Ép style cho Input component bên trong */
-  :global(.ant-input),
-  .search-input {
-    flex: 1;
-    border: none !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    padding: 6px 10px 6px 0 !important;
-    font-size: 14px;
-    color: #111827;
-    outline: none;
+    /* Ép style cho Input component bên trong */
+    :global(.ant-input),
+    .search-input {
+        flex: 1;
+        border: none !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        padding: 6px 10px 6px 0 !important;
+        font-size: 14px;
+        color: #111827;
+        outline: none;
 
-    &::placeholder {
-      color: #9ca3af;
-    }
+        &::placeholder {
+            color: #9ca3af;
+        }
 
-    &:focus {
-      box-shadow: none !important; /* Xóa bóng mặc định của Ant Design */
+        &:focus {
+            box-shadow: none !important; /* Xóa bóng mặc định của Ant Design */
+        }
     }
-  }
 }
 
 /* ================= Nút Search ================= */
 .search-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none !important;
-  background-color: #ffffff !important;
-  border-radius: 99px !important; /* Nút cũng bo tròn 2 đầu */
-  color: #4b5563 !important;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05) !important;
-  height: 40px;
-  min-width: 40px;
-  padding: 0 16px;
-  transition: all 0.25s ease;
-  cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none !important;
+    background-color: #ffffff !important;
+    border-radius: 99px !important; /* Nút cũng bo tròn 2 đầu */
+    color: #4b5563 !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05) !important;
+    height: 40px;
+    min-width: 40px;
+    padding: 0 16px;
+    transition: all 0.25s ease;
+    cursor: pointer;
 
-  /* Nếu nút chỉ có Icon (không có text), làm cho nó thành hình tròn */
-  &:empty,
-  span:empty {
-    padding: 0;
-    // width: 40px;
-  }
+    /* Nếu nút chỉ có Icon (không có text), làm cho nó thành hình tròn */
+    &:empty,
+    span:empty {
+        padding: 0;
+        // width: 40px;
+    }
 
-  &:hover {
-    background-color: #d70018 !important; /* Chuyển nền đỏ khi hover */
-    color: #ffffff !important;
-    transform: scale(1.02);
-  }
+    &:hover {
+        background-color: #35c7da !important; /* Chuyển nền đỏ khi hover */
+        color: #ffffff !important;
+        transform: scale(1.02);
+    }
 
-  &:active {
-    transform: scale(0.95);
-  }
+    &:active {
+        transform: scale(0.95);
+    }
 }
 
 /* ================= Responsive ================= */
 @media (max-width: 768px) {
-  .search-wrapper {
-    padding: 4px 6px 4px 16px;
-  }
-
-  .search-button {
-    height: 36px;
-    width: 0;
-
-    &:empty,
-    span:empty {
-      width: 36px;
+    .search-wrapper {
+        padding: 4px 6px 4px 16px;
     }
-  }
+
+    .search-button {
+        height: 36px;
+        width: 0;
+
+        &:empty,
+        span:empty {
+            width: 36px;
+        }
+    }
 }

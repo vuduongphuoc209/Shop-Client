@@ -11,6 +11,7 @@ import AdminUser from "../../components/AdminUser/AdminUser";
 import AdminProduct from "../../components/AdminProduct/AdminProduct";
 import OrderAdmin from "../../components/OrderAdmin/OrderAdmin";
 import AdminReview from "../../components/AdminReview/AdminReview";
+import AdminRevenue from "../../components/AdminRevenue/AdminRevenue";
 
 function AdminPage() {
     const [keySelected, setKeySelected] = useState("");
@@ -25,6 +26,8 @@ function AdminPage() {
                 return <OrderAdmin />;
             case "review":
                 return <AdminReview />;
+            case "revenue":
+                return <AdminRevenue />;
             default:
                 return null;
         }
@@ -54,6 +57,11 @@ function AdminPage() {
             key: "review",
             label: "Review",
             icon: <StarOutlined />,
+        },
+        {
+            key: "revenue",
+            label: "Revenue",
+            icon: <UnorderedListOutlined />,
         },
     ];
     // console.log("keySelected", keySelected);
