@@ -6,6 +6,7 @@ import {
     StarOutlined,
     LineChartOutlined,
     AppstoreAddOutlined,
+    CarOutlined,
 } from "@ant-design/icons";
 import { Menu } from "antd";
 import Header from "../../components/Header";
@@ -15,6 +16,7 @@ import OrderAdmin from "../../components/OrderAdmin/OrderAdmin";
 import AdminReview from "../../components/AdminReview/AdminReview";
 import AdminRevenue from "../../components/AdminRevenue/AdminRevenue";
 import AdminTotalProduct from "../../components/AdminTotalProduct/AdminTotalProduct";
+import AdminOrderDelivery from "../../components/AdminOrderAll/AdminOrderDelivery";
 
 function AdminPage() {
     const [keySelected, setKeySelected] = useState("total-product");
@@ -33,6 +35,8 @@ function AdminPage() {
                 return <AdminReview />;
             case "revenue":
                 return <AdminRevenue />;
+            case "delivery-order":
+                return <AdminOrderDelivery />;
             default:
                 return null;
         }
@@ -72,6 +76,11 @@ function AdminPage() {
             key: "revenue",
             label: "Revenue",
             icon: <LineChartOutlined />,
+        },
+        {
+            key: "delivery-order",
+            label: "Delivery Order",
+            icon: <CarOutlined />,
         },
     ];
     // console.log("keySelected", keySelected);
