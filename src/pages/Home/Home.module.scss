@@ -1,48 +1,73 @@
 /* ================= TYPE PRODUCT ================= */
-.type-product-wrapper {
-  padding: 0 120px;
+// .type-product-wrapper {
+//   padding: 0 120px;
 
-  @media (max-width: 1200px) {
-    padding: 0 60px;
-  }
+//   @media (max-width: 1200px) {
+//     padding: 0 60px;
+//   }
 
-  @media (max-width: 768px) {
-    padding: 0 20px;
-  }
+//   @media (max-width: 768px) {
+//     padding: 0 20px;
+//   }
 
-  @media (max-width: 480px) {
-    padding: 0 16px;
-  }
-}
+//   @media (max-width: 480px) {
+//     padding: 0 16px;
+//   }
+// }
 
 .type-product {
   display: flex;
   align-items: center;
-  gap: 20px;
-  padding: 18px 24px;
+  gap: 12px;
+  padding: 20px 24px;
   margin-bottom: 32px;
 
   background: rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(12px);
-  border-radius: 20px;
+  // border-radius: 20px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
 
   overflow-x: auto;
-  scrollbar-width: none;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+
+  /* Custom scrollbar styling */
+  scrollbar-width: thin;
+  // scrollbar-color: #a2a2a2 rgb(225, 221, 221);
 
   &::-webkit-scrollbar {
-    display: none;
+    height: 2px;
+    background: rgba(227, 23, 46, 0.1);
+    border-radius: 10px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #ebebeb, #b8b4b4);
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: linear-gradient(135deg, #e2e2e2, #aeaeae);
+      border-color: #fff;
+    }
+  }
+
+  &::-webkit-scrollbar-track {
+    background: rgba(227, 23, 46, 0.05);
+    border-radius: 10px;
   }
 }
 
 /* Mỗi TypeProduct (nên có class bên trong component) */
 .type-product > * {
   padding: 10px 20px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #f3f4f6, #ffffff);
+  // border-radius: 3px;
+  // background: linear-gradient(135deg, #f3f4f6, #ffffff);
   font-weight: 500;
   color: #111827;
-  cursor: pointer;
   transition: all 0.3s ease;
 
   &:hover {
@@ -247,8 +272,12 @@
 /* Tablet */
 @media (max-width: 1024px) {
   .type-product {
-    padding: 12px 0;
-    gap: 20px;
+    padding: 16px 20px;
+    gap: 10px;
+
+    &::-webkit-scrollbar {
+      height: 6px;
+    }
   }
 
   .slider {
@@ -268,13 +297,21 @@
 
 @media (max-width: 768px) {
   .type-product {
-    padding: 10px 0;
-    gap: 16px;
-    margin-bottom: 16px;
+    padding: 14px 16px;
+    gap: 8px;
+    margin-bottom: 20px;
+
+    &::-webkit-scrollbar {
+      height: 5px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      border-width: 1px;
+    }
   }
 
   .type-product > * {
-    padding: 6px 14px;
+    padding: 8px 16px;
     font-size: 13px;
   }
 
@@ -303,12 +340,21 @@
 /* Mobile */
 @media (max-width: 480px) {
   .type-product {
-    padding: 8px 0;
-    gap: 12px;
+    padding: 12px 14px;
+    gap: 8px;
+    margin-bottom: 16px;
+
+    &::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      border-width: 1px;
+    }
   }
 
   .type-product > * {
-    padding: 5px 12px;
+    padding: 6px 14px;
     font-size: 12px;
   }
 
