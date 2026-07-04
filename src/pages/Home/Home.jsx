@@ -62,11 +62,11 @@ const HomePage = () => {
   // sản phẩm mới nhất (3 sản phẩm)
   const newProducts = allProducts
     .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
-    .slice(0, 3);
+    .slice(0, 5);
 
   // sản phẩm bán chạy
   const bestSellingProducts = allProducts.filter(
-    (product) => product.sellCount > 5,
+    (product) => product.sellCount > 6,
   );
 
   // sản phẩm khuyến mãi

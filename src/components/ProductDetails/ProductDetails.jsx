@@ -817,29 +817,53 @@ function ProductDetailsComponent({ isProduct }) {
                   ),
                   children: (
                     <div>
-                      <div
-                        className={cx(
-                          "description-content",
-                          expandedSpecs ? "expanded" : "collapsed",
-                        )}
-                        style={{
-                          lineHeight: "1.8",
-                          fontSize: "15px",
-                          color: "#444",
-                        }}
-                      >
-                        {productDetails?.data?.specifications ||
-                          "Chưa có thông số kỹ thuật"}
-                      </div>
                       {productDetails?.data?.specifications &&
-                        productDetails?.data?.specifications.length > 300 && (
-                          <button
-                            className={cx("read-more-btn")}
-                            onClick={() => setExpandedSpecs(!expandedSpecs)}
+                      Array.isArray(productDetails.data.specifications) &&
+                      productDetails.data.specifications.length > 0 ? (
+                        <div>
+                          <table
+                            className={cx(
+                              "specs-table",
+                              expandedSpecs ? "expanded" : "collapsed",
+                            )}
                           >
-                            {expandedSpecs ? "Thu gọn" : "Xem thêm"}
-                          </button>
-                        )}
+                            <tbody>
+                              {(expandedSpecs
+                                ? productDetails.data.specifications
+                                : productDetails.data.specifications.slice(0, 3)
+                              ).map((spec, index) => (
+                                <tr key={index}>
+                                  <td className={cx("specs-label")}>
+                                    {spec.label}
+                                  </td>
+                                  <td className={cx("specs-value")}>
+                                    {spec.value}
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                          {productDetails.data.specifications.length > 4 && (
+                            <button
+                              className={cx("read-more-btn")}
+                              onClick={() => setExpandedSpecs(!expandedSpecs)}
+                            >
+                              {expandedSpecs ? "Thu gọn" : "Xem thêm"}
+                            </button>
+                          )}
+                        </div>
+                      ) : (
+                        <div
+                          className={cx("description-content")}
+                          style={{
+                            lineHeight: "1.8",
+                            fontSize: "15px",
+                            color: "#444",
+                          }}
+                        >
+                          Chưa có thông số kỹ thuật
+                        </div>
+                      )}
                     </div>
                   ),
                 },
