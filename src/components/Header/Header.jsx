@@ -67,6 +67,7 @@ const HeaderComponent = ({ isHiddenCart = false, isHiddenSearch = false }) => {
     if (type === "profile") navigate("/profile-user");
     else if (type === "admin") navigate("/system/admin");
     else if (type === "my-order") navigate("/my-order");
+    else if (type === "support") navigate("/supportPage");
     else handleLogout();
 
     setIsOpenPopup(false);
@@ -95,7 +96,7 @@ const HeaderComponent = ({ isHiddenCart = false, isHiddenSearch = false }) => {
       >
         Đơn hàng của tôi
       </p>
-      <a href="#support">
+      <a href="/supportPage">
         <p className={cx("wrapper-content-text", "text-support")}>→ Hỗ trợ</p>
       </a>
       <p

@@ -14,6 +14,7 @@ import MyOrderPage from "../pages/MyOrder/MyOrder";
 import DetailsOrderPage from "../pages/DetailOrder/DetailOrder";
 import GuaranteePage from "../pages/Guarantee/Guarantee";
 import TrackingPage from "../pages/Tracking/Tracking";
+import SupportPage from "../pages/SupportPage/SupportPage";
 
 export const routes = [
   {
@@ -31,6 +32,12 @@ export const routes = [
   {
     path: "/my-order",
     page: MyOrderPage,
+    isShowHeader: true,
+    isShowFooter: true,
+  },
+  {
+    path: "/supportPage",
+    page: SupportPage,
     isShowHeader: true,
     isShowFooter: true,
   },
