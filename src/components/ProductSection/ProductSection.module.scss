@@ -1,96 +1,151 @@
 .section {
-    margin-top: 40px;
+  margin-top: 40px;
 }
 
 .title {
-    margin-bottom: 20px;
+  margin-bottom: 20px;
 
+  .title-content {
     h1 {
-        font-size: 26px;
-        font-weight: 700;
-        color: #111827;
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--theme-color);
+      margin: 0 0 8px 0;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+
+      &::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 100px;
+        height: 4px;
+        background: var(--theme-gradient);
+        border-radius: 2px;
+      }
     }
+
+    p {
+      font-size: 19px;
+      color: #888888;
+      margin: 10px 0;
+      line-height: 1.6;
+      font-style: italic;
+    }
+  }
+
+  .hot-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    background: var(--theme-gradient);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 16px;
+    animation: pulse 1.5s ease-in-out infinite;
+    box-shadow: 0 4px 12px rgba(215, 0, 24, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+
+    @keyframes pulse {
+      0%,
+      100% {
+        transform: scale(1);
+        box-shadow: 0 4px 12px rgba(215, 0, 24, 0.4);
+      }
+      50% {
+        transform: scale(1.05);
+        box-shadow: 0 6px 20px rgba(215, 0, 24, 0.6);
+      }
+    }
+  }
 }
 
 .card-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
 }
 
 .carousel {
-    position: relative;
+  position: relative;
 }
 
 .carousel-track {
-    display: flex;
-    gap: 20px;
-    overflow-x: auto;
-    padding-bottom: 8px;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
 }
 
 .carousel-item {
-    flex: 0 0 calc((100% - 60px) / 4);
-    scroll-snap-align: start;
+  flex: 0 0 calc((100% - 60px) / 4);
+  scroll-snap-align: start;
 }
 
 .carousel-btn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 36px;
-    height: 36px;
-    border-radius: 999px;
-    border: 1px solid rgba(17, 24, 39, 0.12);
-    background: rgba(255, 255, 255, 0.95);
-    color: #111827;
-    font-size: 22px;
-    line-height: 1;
-    cursor: pointer;
-    z-index: 2;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(17, 24, 39, 0.12);
+  background: rgba(255, 255, 255, 0.95);
+  color: #111827;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
 }
 
 .carousel-btn.prev {
-    left: -18px;
+  left: -18px;
 }
 
 .carousel-btn.next {
-    right: -18px;
+  right: -18px;
 }
 
 /* Responsive */
 @media (max-width: 1200px) {
-    .card-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 
-    .carousel-item {
-        flex: 0 0 calc((100% - 40px) / 3);
-    }
+  .carousel-item {
+    flex: 0 0 calc((100% - 40px) / 3);
+  }
 }
 
 @media (max-width: 768px) {
-    .card-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
-    .carousel-item {
-        flex: 0 0 calc((100% - 20px) / 2);
-    }
+  .carousel-item {
+    flex: 0 0 calc((100% - 20px) / 2);
+  }
 
-    .carousel-btn {
-        display: none;
-    }
+  .carousel-btn {
+    display: none;
+  }
 }
 
 @media (max-width: 500px) {
-    .card-grid {
-        grid-template-columns: repeat(1, 1fr);
-    }
+  .card-grid {
+    grid-template-columns: repeat(1, 1fr);
+  }
 
-    .carousel-item {
-        flex: 0 0 100%;
-    }
+  .carousel-item {
+    flex: 0 0 100%;
+  }
 }

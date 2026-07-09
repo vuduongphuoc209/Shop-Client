@@ -12,7 +12,7 @@ import * as ProductService from "../../services/ProductService";
 import { useSelector } from "react-redux";
 import Loading from "../../components/Loading/Loading";
 import { useDebounce } from "../../hooks/useDebounce";
-import Support from "@/components/Support";
+import SmallSupport from "@/components/S-Support";
 import { mainMarketingBanners, sideMarketingBanners } from "@/api";
 
 const cx = classNames.bind(styles);
@@ -88,37 +88,51 @@ const HomePage = () => {
           mainBanners={mainMarketingBanners}
           sideBanners={sideMarketingBanners}
         />
-        <div className={cx("product-section-wrapper", "highlight-new")}>
+        {/* Khu vưc 1: Mới ra mắt */}
+        <div className={cx("product-section-wrapper")}>
           <ProductSection
-            title="✨ MỚI RA MẮT"
+            title="Sản phẩm mới ra mắt"
+            content="Khám phá sản phẩm mới nhất và độc đáo của chúng tôi"
             products={newProducts}
             variant="carousel"
+            themeColor="#16357d"
+            themeGradient="linear-gradient(90deg, #7aa1f4, #5793f5)"
           />
         </div>
 
         {/* Khu vực 2: Bán chạy nhất - Background Đỏ rực cháy */}
-        <div className={cx("product-section-wrapper", "highlight-hot")}>
+        <div className={cx("product-section-wrapper")}>
           <ProductSection
-            title="🔥 TOP BÁN CHẠY NHẤT"
+            title="Sản phẩm bán chạy"
+            content="Những sản phẩm hot và được bán chạy nhất ở thị trường"
             products={bestSellingProducts}
             variant="carousel"
+            showHotBadge={true}
+            themeColor="#9f2332"
+            themeGradient="linear-gradient(90deg, #ff2b44, #ff6164)"
           />
         </div>
 
         {/* Khu vực 3: Khuyến mãi - Background Vàng Flash Sale */}
-        <div className={cx("product-section-wrapper", "highlight-discount")}>
+        <div className={cx("product-section-wrapper")}>
           <ProductSection
-            title="⚡ GIẢM GIÁ SỐC"
+            title="Sản phẩm khuyến mãi"
+            content="Những sản phẩm hot và được giảm giá hấp dẫn"
             products={discountProducts}
             variant="carousel"
+            themeColor="#9d6b13"
+            themeGradient="linear-gradient(90deg, #f59e0b, #fbbf24)"
           />
         </div>
 
         {/* Khu vực 4: Tất cả sản phẩm - Trắng tinh khôi */}
-        <div className={cx("product-section-wrapper", "highlight-all")}>
+        <div className={cx("product-section-wrapper")}>
           <ProductSection
-            title="🛍️ DÀNH RIÊNG CHO BẠN"
+            title="Tất cả sản phẩm"
+            content="Khám phá toàn bộ bộ sưu tập sản phẩm của chúng tôi"
             products={productsMain?.data}
+            themeColor="#430ba2"
+            themeGradient="linear-gradient(90deg, #7c3aed, #9c72ff)"
           />
         </div>
 
@@ -142,7 +156,7 @@ const HomePage = () => {
           />
         </div>
 
-        <Support />
+        <SmallSupport />
       </div>
     </Loading>
   );

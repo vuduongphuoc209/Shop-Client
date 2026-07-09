@@ -158,6 +158,7 @@
     display: flex;
     flex-direction: column; /* Đẩy giá gốc xuống dòng */
     gap: 2px;
+    min-height: 50px; /* Đảm bảo chiều cao đồng đều cho cả card có và không có discount */
 
     .current-price {
       font-size: 18px;

@@ -7,11 +7,11 @@ import {
   RightOutlined,
 } from "@ant-design/icons";
 import classNames from "classnames/bind";
-import styles from "./Support.module.scss";
+import styles from "./SmallSupport.module.scss";
 
 const cx = classNames.bind(styles);
 
-const Support = () => {
+const SmallSupport = () => {
   const supportChannels = [
     {
       icon: <PhoneOutlined />,
@@ -48,7 +48,7 @@ const Support = () => {
   ];
 
   return (
-    <div id="support" className={cx("support-wrapper")}>
+    <div className={cx("support-wrapper")}>
       {/* --- HERO SECTION --- */}
       <section className={cx("support-hero")}>
         <h1 className={cx("hero-title")}>
@@ -95,4 +95,4 @@ const Support = () => {
   );
 };
 
-export default Support;
+export default SmallSupport;

@@ -5,7 +5,15 @@ import CardComponent from "../Card";
 
 const cx = classNames.bind(styles);
 
-const ProductSection = ({ title, products, variant = "grid" }) => {
+const ProductSection = ({
+  title,
+  products,
+  variant = "grid",
+  content,
+  showHotBadge = false,
+  themeColor = "#d70018",
+  themeGradient = "linear-gradient(90deg, #d70018, #ff4d4f)",
+}) => {
   if (!products || products.length === 0) return null;
 
   const trackRef = useRef(null);
@@ -28,9 +36,18 @@ const ProductSection = ({ title, products, variant = "grid" }) => {
   };
 
   return (
-    <div className={cx("section")}>
+    <div
+      className={cx("section")}
+      style={{ "--theme-color": themeColor, "--theme-gradient": themeGradient }}
+    >
       <div className={cx("title")}>
-        <h1>{title}</h1>
+        <div className={cx("title-content")}>
+          <h1>
+            {title}
+            {showHotBadge && <span className={cx("hot-badge")}>🔥 HOT</span>}
+          </h1>
+          <p>{content}</p>
+        </div>
       </div>
 
       {variant === "carousel" ? (
