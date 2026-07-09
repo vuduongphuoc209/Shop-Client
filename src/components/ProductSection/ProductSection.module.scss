@@ -1,23 +1,89 @@
 .section {
-    margin-top: 40px;
+    margin-top: 8px;
+}
+
+/* ================= SECTION HEADER ================= */
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.accent-bar {
+    flex: 0 0 auto;
+    width: 5px;
+    align-self: stretch;
+    min-height: 24px;
+    border-radius: 999px;
+    background: var(--section-accent, #d70018);
 }
 
 .title {
-    margin-bottom: 20px;
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: #1a1a1a;
+    text-transform: uppercase;
 
-    h1 {
-        font-size: 26px;
-        font-weight: 700;
-        color: #111827;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Inline prev/next controls next to the title (desktop) */
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+}
+
+.nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    color: #374151;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+        border-color: var(--section-accent, #d70018);
+        color: var(--section-accent, #d70018);
+        background: #fff;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    &:active {
+        transform: scale(0.94);
     }
 }
 
+/* ================= GRID ================= */
 .card-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 20px;
 }
 
+/* ================= CAROUSEL ================= */
 .carousel {
     position: relative;
 }
@@ -26,9 +92,16 @@
     display: flex;
     gap: 20px;
     overflow-x: auto;
-    padding-bottom: 8px;
+    padding: 4px 2px 12px;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
+
+    /* Hide scrollbar for a cleaner look */
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
 }
 
 .carousel-item {
@@ -36,31 +109,46 @@
     scroll-snap-align: start;
 }
 
+/* Floating arrows overlaid on the track (desktop hover) */
 .carousel-btn {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    width: 36px;
-    height: 36px;
-    border-radius: 999px;
-    border: 1px solid rgba(17, 24, 39, 0.12);
-    background: rgba(255, 255, 255, 0.95);
-    color: #111827;
-    font-size: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid #eee;
+    background: #fff;
+    color: #1a1a1a;
+    font-size: 24px;
     line-height: 1;
     cursor: pointer;
     z-index: 2;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    transition: all 0.2s ease;
+
+    &:hover {
+        color: var(--section-accent, #d70018);
+        border-color: var(--section-accent, #d70018);
+    }
+
+    &:active {
+        transform: translateY(-50%) scale(0.94);
+    }
 }
 
 .carousel-btn.prev {
-    left: -18px;
+    left: -14px;
 }
 
 .carousel-btn.next {
-    right: -18px;
+    right: -14px;
 }
 
-/* Responsive */
+/* ================= RESPONSIVE ================= */
 @media (max-width: 1200px) {
     .card-grid {
         grid-template-columns: repeat(3, 1fr);
@@ -72,6 +160,18 @@
 }
 
 @media (max-width: 768px) {
+    .section-header {
+        margin-bottom: 16px;
+    }
+
+    .title {
+        font-size: 18px;
+    }
+
+    .nav-controls {
+        display: none;
+    }
+
     .card-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -87,10 +187,11 @@
 
 @media (max-width: 500px) {
     .card-grid {
-        grid-template-columns: repeat(1, 1fr);
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
     }
 
     .carousel-item {
-        flex: 0 0 100%;
+        flex: 0 0 calc((100% - 12px) / 2);
     }
 }

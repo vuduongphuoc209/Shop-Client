@@ -29,8 +29,32 @@ const ProductSection = ({ title, products, variant = "grid" }) => {
 
   return (
     <div className={cx("section")}>
-      <div className={cx("title")}>
-        <h1>{title}</h1>
+      <div className={cx("section-header")}>
+        <div className={cx("heading")}>
+          <span className={cx("accent-bar")} />
+          <h2 className={cx("title")}>{title}</h2>
+        </div>
+
+        {variant === "carousel" && hasMoreThanFour && (
+          <div className={cx("nav-controls")}>
+            <button
+              type="button"
+              aria-label="Previous"
+              className={cx("nav-btn")}
+              onClick={handlePrev}
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              aria-label="Next"
+              className={cx("nav-btn")}
+              onClick={handleNext}
+            >
+              ›
+            </button>
+          </div>
+        )}
       </div>
 
       {variant === "carousel" ? (
@@ -38,6 +62,7 @@ const ProductSection = ({ title, products, variant = "grid" }) => {
           {hasMoreThanFour && (
             <button
               type="button"
+              aria-label="Previous"
               className={cx("carousel-btn", "prev")}
               onClick={handlePrev}
             >
@@ -67,6 +92,7 @@ const ProductSection = ({ title, products, variant = "grid" }) => {
           {hasMoreThanFour && (
             <button
               type="button"
+              aria-label="Next"
               className={cx("carousel-btn", "next")}
               onClick={handleNext}
             >

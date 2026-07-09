@@ -124,52 +124,62 @@
 /* ================= PRODUCT SECTIONS (MARKETING LAYOUT) ================= */
 
 .product-section-wrapper {
-  margin-top: 30px;
-  margin-bottom: 30px;
-  padding: 24px;
+  --section-accent: #d70018;
+
+  position: relative;
+  margin-top: 28px;
+  margin-bottom: 28px;
+  padding: 24px 24px 28px;
   border-radius: 16px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
-  transition: all 0.3s ease;
+  overflow: hidden;
+
+  background: #ffffff;
+  border: 1px solid #edeff2;
+  box-shadow: 0 1px 3px rgba(17, 24, 39, 0.04);
+  transition: box-shadow 0.3s ease;
+
+  /* Thanh màu mảnh phía trên tạo điểm nhấn theo từng khu vực */
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--section-accent);
+  }
 
   @media (max-width: 768px) {
-    padding: 16px;
+    padding: 16px 16px 20px;
     margin-top: 20px;
     margin-bottom: 20px;
     border-radius: 12px;
   }
 
-  /* Hiệu ứng nổi nhẹ khi di chuột vào toàn bộ khu vực */
+  /* Nổi nhẹ khi di chuột vào toàn bộ khu vực */
   &:hover {
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(17, 24, 39, 0.08);
   }
 }
 
-/* --- Theme 1: Sản phẩm mới (Màu xanh dương mượt mà của công nghệ) --- */
+/* --- Theme 1: Sản phẩm mới (xanh dương công nghệ) --- */
 .highlight-new {
-  background: linear-gradient(180deg, #f0f7ff 0%, #ffffff 100%);
-  border: 1px solid #e0f2fe;
+  --section-accent: #2f6fed;
 }
 
-/* --- Theme 2: Bán chạy nhất (Màu đỏ/cam rực lửa kích cầu) --- */
+/* --- Theme 2: Bán chạy nhất (đỏ kích cầu) --- */
 .highlight-hot {
-  background: linear-gradient(180deg, #fff5f5 0%, #ffffff 100%);
-  border: 1px solid #fee2e2;
+  --section-accent: #e3172e;
 }
 
-/* --- Theme 3: Khuyến mãi / Flash Sale (Màu vàng rực rỡ thu hút) --- */
+/* --- Theme 3: Khuyến mãi / Flash Sale (cam nổi bật) --- */
 .highlight-discount {
-  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
-  border: 1px solid #fef3c7;
+  --section-accent: #f5920b;
 }
 
-/* --- Theme 4: Tất cả sản phẩm (Màu trắng sạch sẽ, tập trung vào sản phẩm) --- */
+/* --- Theme 4: Tất cả sản phẩm (xanh lá trung tính) --- */
 .highlight-all {
-  background: #ffffff;
-  border: 1px solid #f3f4f6;
-
-  /* Khung này để padding mỏng hơn một chút vì list dài */
-  padding-bottom: 30px;
+  --section-accent: #16a34a;
 }
 
 /* ================= CARD GRID ================= */
