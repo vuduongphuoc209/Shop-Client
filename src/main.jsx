@@ -21,40 +21,40 @@ const queryClient = new QueryClient();
 
 // Component to handle PayPal config loading
 const RootApp = () => {
-    const [clientId, setClientId] = useState("test");
+  const [clientId, setClientId] = useState("test");
 
-    useEffect(() => {
-        const loadPayPalConfig = async () => {
-            try {
-                const config = await PaymentService.getConfig();
-                setClientId(config?.data || "test");
-            } catch (error) {
-                console.error("Failed to load PayPal config:", error);
-                setClientId("test");
-            }
-        };
+  useEffect(() => {
+    const loadPayPalConfig = async () => {
+      try {
+        const config = await PaymentService.getConfig();
+        setClientId(config?.data || "test");
+      } catch (error) {
+        console.error("Failed to load PayPal config:", error);
+        setClientId("test");
+      }
+    };
 
-        loadPayPalConfig();
-    }, []);
+    loadPayPalConfig();
+  }, []);
 
-    return (
-        <QueryClientProvider client={queryClient}>
-            <Provider store={store}>
-                <PersistGate loading={null} persistor={persistor}>
-                    <GoogleOAuthProvider clientId="263079252814-ks9lccnjrf34d2rvmt59eai1l8966iln.apps.googleusercontent.com">
-                        <PayPalScriptProvider options={{ "client-id": clientId }}>
-                            <App />
-                        </PayPalScriptProvider>
-                    </GoogleOAuthProvider>
-                </PersistGate>
-            </Provider>
-            <ReactQueryDevtools initialIsOpen={false} />
-        </QueryClientProvider>
-    );
+  return (
+    <QueryClientProvider client={queryClient}>
+      <Provider store={store}>
+        <PersistGate loading={null} persistor={persistor}>
+          <GoogleOAuthProvider clientId="263079252814-ks9lccnjrf34d2rvmt59eai1l8966iln.apps.googleusercontent.com">
+            <PayPalScriptProvider options={{ "client-id": clientId }}>
+              <App />
+            </PayPalScriptProvider>
+          </GoogleOAuthProvider>
+        </PersistGate>
+      </Provider>
+      <ReactQueryDevtools initialIsOpen={false} />
+    </QueryClientProvider>
+  );
 };
 
 createRoot(document.getElementById("root")).render(
-    // <StrictMode>
-    <RootApp />
-    // </StrictMode>
+  // <StrictMode>
+  <RootApp />,
+  // </StrictMode>
 );

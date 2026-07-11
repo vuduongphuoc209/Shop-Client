@@ -13,6 +13,7 @@ import { useSelector } from "react-redux";
 import Loading from "../../components/Loading/Loading";
 import { useDebounce } from "../../hooks/useDebounce";
 import SmallSupport from "@/components/S-Support";
+import ZaloConsultationBox from "@/components/ZaloConsultationBox";
 import { mainMarketingBanners, sideMarketingBanners } from "@/api";
 
 const cx = classNames.bind(styles);
@@ -158,6 +159,8 @@ const HomePage = () => {
 
         <SmallSupport />
       </div>
+
+      <ZaloConsultationBox zaloNumber="0983892454" />
     </Loading>
   );
 };
