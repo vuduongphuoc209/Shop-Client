@@ -181,11 +181,6 @@
   align-items: center;
   min-height: 48px;
 
-  > div {
-    width: 100% !important;
-    max-width: 450px !important;
-  }
-
   @media (max-width: 768px) {
     min-height: 44px;
 
