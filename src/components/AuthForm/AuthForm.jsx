@@ -98,14 +98,18 @@ const AuthForm = ({ mode = "signIn", onSubmit, mutation }) => {
 
   const handleGoogleSuccess = async (credentialResponse) => {
     try {
+      console.log("Google credential response:", credentialResponse);
       const credential = credentialResponse?.credential;
       if (!credential) {
+        console.error("No credential in response");
         message.error("Đăng nhập Google thất bại");
         return;
       }
 
       const data = await UserService.googleSignIn(credential);
+      console.log("Google sign in response:", data);
       if (data?.status !== "SUCCESS") {
+        console.error("Google sign in failed:", data);
         message.error(data?.message || "Đăng nhập Google thất bại");
         return;
       }
@@ -123,7 +127,7 @@ const AuthForm = ({ mode = "signIn", onSubmit, mutation }) => {
       }
       navigate("/", { replace: true });
     } catch (e) {
-      console.error(e);
+      console.error("Google login error:", e);
       message.error("Đăng nhập Google thất bại");
     }
   };
@@ -252,6 +256,7 @@ const AuthForm = ({ mode = "signIn", onSubmit, mutation }) => {
             theme="outline"
             text="signin_with"
             size="large"
+            shape="rectangular"
           />
         </div>
         <p className={cx("signup-text")}>
