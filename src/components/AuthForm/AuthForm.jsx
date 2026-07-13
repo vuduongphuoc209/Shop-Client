@@ -224,8 +224,7 @@ const AuthForm = ({ mode = "signIn", onSubmit, mutation }) => {
         {/* Error message */}
         {(data?.status === "ERR" ||
           data?.status === "ERROR" ||
-          (isError &&
-            (error?.response?.data?.message || error?.message))) && (
+          (isError && (error?.response?.data?.message || error?.message))) && (
           <span style={{ color: "red" }}>
             {data?.message || error?.response?.data?.message || error?.message}
           </span>
@@ -244,12 +243,17 @@ const AuthForm = ({ mode = "signIn", onSubmit, mutation }) => {
           <span>or continue with</span>
         </div>
         {/* Google button */}
-          <div className={cx("button-google")}>
-            <GoogleLogin
-              onSuccess={handleGoogleSuccess}
-              onError={() => message.error("Đăng nhập Google thất bại")}
-            />
-          </div>
+        <div className={cx("button-google")}>
+          <GoogleLogin
+            onSuccess={handleGoogleSuccess}
+            onError={() => message.error("Đăng nhập Google thất bại")}
+            width="100%"
+            type="standard"
+            theme="outline"
+            text="signin_with"
+            size="large"
+          />
+        </div>
         <p className={cx("signup-text")}>
           {isSignUp ? "Already have an account?" : "Don't have an account?"}{" "}
           <span onClick={handNavigate} className={cx("signup-link")}>
