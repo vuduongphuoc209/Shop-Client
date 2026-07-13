@@ -790,7 +790,7 @@ function ProductDetailsComponent({ isProduct }) {
                           "Đang cập nhật..."}
                       </div>
                       {productDetails?.data?.description &&
-                        productDetails?.data?.description.length > 100 && (
+                        productDetails?.data?.description.length > 1 && (
                           <button
                             className={cx("read-more-btn")}
                             onClick={() =>
