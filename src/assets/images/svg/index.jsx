@@ -38,9 +38,9 @@ export function Logo1() {
         <g
           fill="none"
           stroke="#9A744C"
-          stroke-width="4.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
+          strokeWidth="4.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         >
           <path d="M 160,135 L 192,215 C 195,222 201,225 208,225 L 295,222" />
 
@@ -48,30 +48,30 @@ export function Logo1() {
 
           <path d="M 203,225 C 203,238 215,238 225,238 L 290,238" />
 
-          <circle cx="225" cy="252" r="11" stroke-width="4.5" />
-          <circle cx="280" cy="252" r="11" stroke-width="4.5" />
+          <circle cx="225" cy="252" r="11" strokeWidth="4.5" />
+          <circle cx="280" cy="252" r="11" strokeWidth="4.5" />
         </g>
 
         <g
-          font-family="Georgia, 'Times New Roman', serif"
-          text-anchor="middle"
+          fontFamily="Georgia, 'Times New Roman', serif"
+          textAnchor="middle"
           fill="#000000"
         >
           <text
             x="250"
             y="345"
-            font-size="40"
-            font-weight="normal"
-            letter-spacing="1.5"
+            fontSize="40"
+            fontWeight="normal"
+            letterSpacing="1.5"
           >
             PVI STORE
           </text>
           <text
             x="250"
             y="382"
-            font-size="19"
-            font-weight="normal"
-            letter-spacing="0.8"
+            fontSize="19"
+            fontWeight="normal"
+            letterSpacing="0.8"
             fill="#222222"
           >
             Tech Store
