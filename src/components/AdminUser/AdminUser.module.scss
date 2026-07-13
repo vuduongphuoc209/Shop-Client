@@ -1,34 +1,108 @@
 .wrapper-header {
-    color: #000;
-    font-size: 26px;
-    margin-bottom: 16px;
+  color: #000;
+  font-size: 26px;
+  margin-bottom: 16px;
+}
+
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 24px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  }
+
+  &.total {
+    border-left: 4px solid #1890ff;
+  }
+
+  &.online {
+    border-left: 4px solid #52c41a;
+  }
+
+  &.offline {
+    border-left: 4px solid #ff4d4f;
+  }
+}
+
+.stat-icon {
+  font-size: 32px;
+  opacity: 0.8;
+
+  .total & {
+    color: #1890ff;
+  }
+
+  .online & {
+    color: #52c41a;
+  }
+
+  .offline & {
+    color: #ff4d4f;
+  }
+}
+
+.stat-content {
+  flex: 1;
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1f2937;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: #6b7280;
+  font-weight: 500;
 }
 
 .upload_file :global(.ant-upload) {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
 }
 
 /* nút tròn bằng kích thước ảnh */
 .avatarBtn {
-    width: 60px;
-    height: 60px;
-    padding: 0;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .button_user {
-    margin-left: 60%;
+  margin-left: 60%;
 }
 
 /* ảnh preview */
 .avatarPreview {
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    object-fit: cover;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
 }

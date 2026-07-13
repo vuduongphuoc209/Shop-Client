@@ -48,6 +48,10 @@ const HeaderComponent = ({ isHiddenCart = false, isHiddenSearch = false }) => {
     setIsPending(true);
     try {
       await UserService.logoutUser();
+      // Set lastActive to null when logout
+      if (user?.id && user?.access_token) {
+        await UserService.updateLastActive(user.id, user.access_token, null);
+      }
     } catch (e) {
       console.error(e);
     } finally {
