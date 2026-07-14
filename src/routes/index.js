@@ -15,6 +15,7 @@ import DetailsOrderPage from "../pages/DetailOrder/DetailOrder";
 import GuaranteePage from "../pages/Guarantee/Guarantee";
 import TrackingPage from "../pages/Tracking/Tracking";
 import SupportPage from "../pages/SupportPage/SupportPage";
+import MomoSuccess from "../pages/MomoSuccess/MomoSuccess";
 
 export const routes = [
   {
@@ -58,6 +59,12 @@ export const routes = [
     page: OrderSuccess,
     isShowHeader: true,
     isShowFooter: true,
+  },
+  {
+    path: "/payment/momo/success",
+    page: MomoSuccess,
+    isShowHeader: false,
+    isShowFooter: false,
   },
   {
     path: "/products",
