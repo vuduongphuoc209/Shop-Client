@@ -614,19 +614,21 @@ function AdminProduct() {
   );
 
   const dataTable =
-    products?.map((p) => {
-      return {
-        ...p,
-        key: p._id,
-        name: p.name ?? "",
-        type: p.type ?? "",
-        price: p.price ?? 0,
-        description: p.description ?? "",
-        rating: p.rating ?? 0,
-        discount: Number(p.discount) || 0,
-        countInStock: Number(p.countInStock ?? 0),
-      };
-    }) || [];
+    products
+      ?.map((p) => {
+        return {
+          ...p,
+          key: p._id,
+          name: p.name ?? "",
+          type: p.type ?? "",
+          price: p.price ?? 0,
+          description: p.description ?? "",
+          rating: p.rating ?? 0,
+          discount: Number(p.discount) || 0,
+          countInStock: Number(p.countInStock ?? 0),
+        };
+      })
+      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)) || [];
 
   return (
     <div className={cx("admin-product-container")}>

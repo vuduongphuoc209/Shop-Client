@@ -616,7 +616,7 @@ const PaymentPage = () => {
                   disabled={isLoading}
                   loading={isLoading}
                   textButton={"Thanh toán MoMo"}
-                  className={cx("button-buy")}
+                  className={cx("button-buy-momo")}
                 ></ButtonComponent>
               ) : (
                 <ButtonComponent
