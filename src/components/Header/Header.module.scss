@@ -2,11 +2,11 @@
 :root {
   --header-height-desktop: 80px;
   --header-height-mobile: 64px; /* Top logo + Search bar */
-  --color-primary: #d70018; /* Màu nhấn (đỏ Cellphones hoặc đổi tùy ý) */
-  --color-text: #111827;
-  --color-text-sub: #6b7280;
-  --bg-white: #ffffff;
-  --bg-gray: #f3f4f6;
+  --color-primary: var(--color-primary, #0071e3); /* Apple blue */
+  --color-text: var(--color-text-primary, #1d1d1f);
+  --color-text-sub: var(--color-text-secondary, #6e6e73);
+  --bg-white: var(--color-bg-primary, #ffffff);
+  --bg-gray: var(--color-bg-secondary, #f5f5f7);
 }
 
 /* ================= CONTAINER ================= */
@@ -18,7 +18,7 @@
   z-index: 1000;
   width: 100%;
   background-color: var(--bg-white);
-  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.04);
   transition: all 0.3s ease;
 }
 
@@ -85,7 +85,7 @@
     &:focus-within {
       background-color: #fff !important;
       border-color: var(--color-primary) !important;
-      box-shadow: 0 0 0 2px rgba(215, 0, 24, 0.1) !important;
+      box-shadow: 0 0 0 2px var(--color-primary-light, rgba(0, 113, 227, 0.1)) !important;
     }
 
     input {
@@ -94,7 +94,7 @@
       font-size: 14px;
 
       &::placeholder {
-        color: #9ca3af;
+        color: var(--color-text-tertiary, #86868b);
       }
     }
   }
@@ -120,7 +120,7 @@
 
       .icon-circle {
         background-color: var(--color-primary);
-        color: #fff;
+        color: var(--color-text);
       }
     }
 
@@ -152,13 +152,14 @@
 
       .text-title {
         font-size: 13px;
+        font-weight: 400;
         color: var(--color-text-sub);
         line-height: 1.2;
       }
 
       .text-sub {
         font-size: 14px;
-        font-weight: 600;
+        font-weight: 500;
         color: var(--color-text);
         line-height: 1.2;
         margin-top: 2px;
@@ -191,32 +192,32 @@
   }
 
   .text-profile:hover {
-    background-color: #eff6ff;
-    color: #2563eb;
+    background-color: var(--color-primary-light, rgba(0, 113, 227, 0.1));
+    color: var(--color-primary);
   }
 
   .text-admin:hover {
-    background-color: #f3e8ff;
+    background-color: rgba(147, 51, 234, 0.1);
     color: #9333ea;
   }
 
   .text-order:hover {
-    background-color: #f0fdf4;
-    color: #16a34a;
+    background-color: var(--color-success, rgba(52, 199, 89, 0.1));
+    color: var(--color-success, #34c759);
   }
 
   .text-support:hover {
-    background-color: #eedec7;
-    color: #d0861e;
+    background-color: var(--color-warning, rgba(255, 149, 0, 0.1));
+    color: var(--color-warning, #ff9500);
   }
 
   .wrapper-content-logout {
-    border-top: 1px solid #f0f0f0;
-    color: #dc2626;
+    border-top: 1px solid var(--color-border-light, #d2d2d7);
+    color: var(--color-error, #ff3b30);
 
     &:hover {
-      background-color: #fee2e2;
-      color: #b91c1c;
+      background-color: var(--color-error, rgba(255, 59, 48, 0.1));
+      color: var(--color-error, #ff3b30);
     }
   }
 }
@@ -384,13 +385,14 @@
     justify-content: space-between;
     align-items: center;
     padding: 16px;
-    border-bottom: 1px solid #f0f0f0;
+    border-bottom: 1px solid var(--color-border-light, #d2d2d7);
   }
 
   .menu-panel-title {
     font-size: 18px;
     font-weight: 600;
     color: var(--color-text);
+    letter-spacing: -0.3px;
   }
 
   .menu-panel-close {
@@ -466,7 +468,7 @@
 
   .menu-user-name {
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--color-text);
     flex: 1;
     overflow: hidden;
@@ -480,11 +482,11 @@
     gap: 12px;
     padding: 12px 16px;
     background-color: var(--color-primary);
-    color: #fff;
+    color: var(--color-primary);
     border-radius: 12px;
     cursor: pointer;
     transition: all 0.2s ease;
-    font-weight: 500;
+    font-weight: 600;
 
     &:active {
       transform: scale(0.98);
@@ -512,10 +514,10 @@
     }
 
     &.menu-logout {
-      color: #dc2626;
+      color: var(--color-error, #ff3b30);
 
       &:hover {
-        background-color: #fee2e2;
+        background-color: var(--color-error, rgba(255, 59, 48, 0.1));
       }
     }
   }

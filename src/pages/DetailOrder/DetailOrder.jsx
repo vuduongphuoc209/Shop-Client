@@ -26,6 +26,8 @@ const DetailOrderPage = () => {
     queryKey: ["order-detail", id],
     queryFn: fetchOrderDetail,
     enabled: !!id && !!user?.access_token,
+    staleTime: 5 * 60 * 1000, // 5 minutes
+    gcTime: 10 * 60 * 1000, // 10 minutes
   });
 
   const order = data?.data;

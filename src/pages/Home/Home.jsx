@@ -21,7 +21,11 @@ const cx = classNames.bind(styles);
 const HomePage = () => {
   const searchProduct = useSelector((state) => state?.product?.search);
   const searchDebounce = useDebounce(searchProduct, 500);
-  const [limit, setLimit] = useState(8);
+  const [limit, setLimit] = useState(() => {
+    // Restore limit from sessionStorage or default to 8
+    const savedLimit = sessionStorage.getItem("home-limit");
+    return savedLimit ? parseInt(savedLimit, 10) : 8;
+  });
   const sectionLimit = 50;
   const [typeProducts, setTypeProducts] = useState([]);
 
@@ -42,13 +46,15 @@ const HomePage = () => {
   const { data: productsMain, isPending: isPendingMain } = useQuery({
     queryKey: ["products", searchDebounce, limit],
     queryFn: fetchProductAll,
-    gcTime: 0,
+    staleTime: 5 * 60 * 1000, // 5 minutes
+    gcTime: 10 * 60 * 1000, // 10 minutes
   });
 
   const { data: productsSection, isPending: isPendingSection } = useQuery({
     queryKey: ["products-section", searchDebounce, sectionLimit],
     queryFn: fetchProductAll,
-    gcTime: 0,
+    staleTime: 5 * 60 * 1000, // 5 minutes
+    gcTime: 10 * 60 * 1000, // 10 minutes
   });
   // console.log("products", products);
   //   console.log("data", product.search);
@@ -57,6 +63,11 @@ const HomePage = () => {
   useEffect(() => {
     fetchAllTypeProduct();
   }, []);
+
+  // Save limit to sessionStorage whenever it changes
+  useEffect(() => {
+    sessionStorage.setItem("home-limit", limit.toString());
+  }, [limit]);
 
   const allProducts = productsSection?.data || [];
 

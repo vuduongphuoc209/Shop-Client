@@ -65,6 +65,8 @@ function ProductDetailsComponent({ isProduct }) {
     queryKey: ["product-details", isProduct],
     queryFn: fetchGetDetailsProduct,
     enabled: !!isProduct,
+    staleTime: 10 * 60 * 1000, // 10 minutes - data stays fresh for 10 minutes
+    gcTime: 30 * 60 * 1000, // 30 minutes - keep in cache for 30 minutes
   });
 
   const handChangeCount = (type) => {

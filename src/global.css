@@ -1,12 +1,17 @@
-
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-body, html {
+body,
+html {
   overflow-x: hidden;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* Padding cho bottom navigation bar trên mobile/tablet */
@@ -29,14 +34,49 @@ body, html {
 }
 
 :root {
+  /* Apple-inspired Color Palette */
   --color-white: #ffffff;
-  --color-black: #000000;
-  --color-gray-1: #efefef;
-  --color-gray-2: #ababab;
-  --color-red: #f62a2a;
-  --color-yellow: rgb(253, 216, 54);
-  --color-green: #09bd27;
-  --color-blue: #007bff;
+  --color-black: #1d1d1f;
+  --color-gray-50: #f5f5f7;
+  --color-gray-100: #e8e8ed;
+  --color-gray-200: #d2d2d7;
+  --color-gray-300: #86868b;
+  --color-gray-400: #6e6e73;
 
-  /* special */
+  /* Primary Colors */
+  --color-primary: #0071e3;
+  --color-primary-hover: #0077ed;
+  --color-primary-light: rgba(0, 113, 227, 0.1);
+
+  /* Accent Colors */
+  --color-accent: #d70018;
+  --color-accent-hover: #e6001a;
+  --color-accent-light: rgba(215, 0, 24, 0.1);
+
+  /* Semantic Colors */
+  --color-success: #34c759;
+  --color-warning: #ff9500;
+  --color-error: #ff3b30;
+  --color-info: #5ac8fa;
+
+  /* Text Colors */
+  --color-text-primary: #1d1d1f;
+  --color-text-secondary: #6e6e73;
+  --color-text-tertiary: #86868b;
+  --color-text-disabled: #d2d2d7;
+
+  /* Background Colors */
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f5f5f7;
+  --color-bg-tertiary: #e8e8ed;
+
+  /* Border Colors */
+  --color-border-light: #d2d2d7;
+  --color-border-medium: #86868b;
+
+  /* Special */
+  --color-red: #d70018;
+  --color-yellow: #ff9500;
+  --color-green: #34c759;
+  --color-blue: #0071e3;
 }

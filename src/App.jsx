@@ -11,6 +11,7 @@ import { useSelector } from "react-redux";
 import Loading from "./components/Loading/Loading.jsx";
 import PaymentService from "./services/PaymentService.js";
 import useHeartbeat from "./hooks/useHeartbeat";
+import ScrollToTop from "./components/ScrollToTop/ScrollToTop.jsx";
 
 const App = () => {
   const dispatch = useDispatch();
@@ -81,6 +82,7 @@ const App = () => {
     >
       <Loading isLoading={isLoading}>
         <Router>
+          <ScrollToTop />
           <Routes>
             {routes.map((route, index) => {
               const Page = route.page;

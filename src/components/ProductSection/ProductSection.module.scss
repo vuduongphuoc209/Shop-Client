@@ -15,6 +15,7 @@
       display: inline-flex;
       align-items: center;
       gap: 12px;
+      letter-spacing: -0.5px;
 
       &::after {
         content: "";
@@ -29,10 +30,11 @@
     }
 
     p {
-      font-size: 19px;
+      font-size: 16px;
+      font-weight: 400;
       color: #888888;
       margin: 10px 0;
-      line-height: 1.6;
+      line-height: 1.5;
       font-style: italic;
     }
   }

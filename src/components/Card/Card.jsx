@@ -15,6 +15,8 @@ const CardComponent = (props) => {
   const navigate = useNavigate();
 
   const handleDetailsProduct = (id) => {
+    // Save current scroll position before navigating
+    sessionStorage.setItem("scroll-home", window.scrollY);
     navigate(`/product-detail/${id}`);
   };
 

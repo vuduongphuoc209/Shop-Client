@@ -6,31 +6,30 @@ import classNames from "classnames/bind";
 
 const cx = classNames.bind(styles);
 
-
 const ProductDetailPage = () => {
-    const Navigate = useNavigate();
-    const { id } = useParams();
-    return (
-        <div
-            style={{
-                background: "#efefef",
-            }}
+  const Navigate = useNavigate();
+  const { id } = useParams();
+  return (
+    <div
+      style={{
+        background: "#efefef",
+      }}
+    >
+      <div className={cx("product-header")}>
+        <span
+          className={cx("back-btn")}
+          onClick={() => {
+            Navigate(-1);
+          }}
         >
-            <div className={cx("product-header")}>
-                <span
-                    className={cx("back-btn")}
-                    onClick={() => {
-                    Navigate("/");
-                    }}
-                >
-                    <LeftOutlined />
-                </span>
+          <LeftOutlined />
+        </span>
 
-                <span className="title">Chi tiết sản phẩm</span>
-            </div>
-            <ProductDetailsComponent isProduct={id} />
-        </div>
-    );
+        <span className="title">Chi tiết sản phẩm</span>
+      </div>
+      <ProductDetailsComponent isProduct={id} />
+    </div>
+  );
 };
 
 export default ProductDetailPage;
