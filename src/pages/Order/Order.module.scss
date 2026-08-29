@@ -115,7 +115,9 @@
   cursor: pointer;
   color: #ef4444;
   font-size: 18px;
-  transition: transform 0.2s ease, color 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
 }
 
 .delete-action:hover {
@@ -137,7 +139,9 @@
   border-radius: 24px;
   border: 1px solid #e2e8f0;
   background: #ffffff;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .wrapper-item-order:hover {
@@ -264,7 +268,9 @@
   cursor: pointer;
   color: #9ca3af;
   font-size: 18px;
-  transition: transform 0.2s ease, color 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
 }
 
 .order-item-delete:hover {
@@ -333,7 +339,9 @@
   color: #dc2626;
   cursor: pointer;
   font-weight: 600;
-  transition: color 0.2s ease, text-decoration 0.2s ease;
+  transition:
+    color 0.2s ease,
+    text-decoration 0.2s ease;
 }
 
 .address-change:hover {
@@ -374,15 +382,17 @@
 .button-buy {
   margin-top: 18px;
   width: 100%;
-  padding: 16px 20px;
+  padding: 22px 20px;
   border-radius: 16px;
   font-weight: 700;
-  font-size: 16px;
+  font-size: 18px;
   background: linear-gradient(135deg, #f97316, #ef4444);
   border: none;
   color: #fff;
   box-shadow: 0 16px 30px rgba(239, 68, 68, 0.22);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .button-buy:hover {
@@ -443,8 +453,8 @@
   }
 
   .button-buy {
-    font-size: 15px;
-    padding: 14px;
+    font-size: 18px;
+    padding: 26px;
   }
 }
 

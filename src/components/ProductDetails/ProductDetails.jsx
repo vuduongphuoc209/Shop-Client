@@ -98,6 +98,7 @@ function ProductDetailsComponent({ isProduct }) {
       };
 
       dispatch(addOrderProduct({ orderItem }));
+      navigate("/order");
       message.success("Đã thêm vào giỏ thành công");
     }
   };
