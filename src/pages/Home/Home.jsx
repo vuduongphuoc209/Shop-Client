@@ -22,9 +22,9 @@ const HomePage = () => {
   const searchProduct = useSelector((state) => state?.product?.search);
   const searchDebounce = useDebounce(searchProduct, 500);
   const [limit, setLimit] = useState(() => {
-    // Restore limit from sessionStorage or default to 8
+    // Restore limit from sessionStorage or default to 4
     const savedLimit = sessionStorage.getItem("home-limit");
-    return savedLimit ? parseInt(savedLimit, 10) : 8;
+    return savedLimit ? parseInt(savedLimit, 10) : 4;
   });
   const sectionLimit = 50;
   const [typeProducts, setTypeProducts] = useState([]);
@@ -156,16 +156,26 @@ const HomePage = () => {
             justifyContent: "center",
           }}
         >
-          <ButtonComponent
-            disabled={
-              productsMain?.total === productsMain?.data?.length ||
-              productsMain?.totalPage === 1
-            }
-            textButton="More..."
-            type="outline"
-            className={cx("button")}
-            onClick={() => setLimit((prev) => prev + 8)}
-          />
+          {productsMain?.total === productsMain?.data?.length ||
+          productsMain?.totalPage === 1 ? (
+            // Khi đã hết sản phẩm, hiện nút thu gọn
+            limit > 4 && (
+              <ButtonComponent
+                textButton="Thu gọn"
+                type="outline"
+                className={cx("button")}
+                onClick={() => setLimit((prev) => Math.max(4, prev - limit))}
+              />
+            )
+          ) : (
+            // Khi chưa hết sản phẩm, hiện nút xem thêm
+            <ButtonComponent
+              textButton="Xem thêm"
+              type="outline"
+              className={cx("button")}
+              onClick={() => setLimit((prev) => prev + 4)}
+            />
+          )}
         </div>
 
         <SmallSupport />

@@ -111,9 +111,10 @@
     align-items: center;
     gap: 10px;
     cursor: pointer;
-    padding: 6px 12px;
+    padding: 8px 16px;
     border-radius: 12px;
     transition: all 0.2s ease;
+    min-width: 120px;
 
     &:hover {
       background-color: var(--bg-gray);
@@ -192,32 +193,32 @@
   }
 
   .text-profile:hover {
-    background-color: var(--color-primary-light, rgba(0, 113, 227, 0.1));
-    color: var(--color-primary);
+    background-color: #eff6ff;
+    color: #2563eb;
   }
 
   .text-admin:hover {
-    background-color: rgba(147, 51, 234, 0.1);
+    background-color: #f3e8ff;
     color: #9333ea;
   }
 
   .text-order:hover {
-    background-color: var(--color-success, rgba(52, 199, 89, 0.1));
-    color: var(--color-success, #34c759);
+    background-color: #f0fdf4;
+    color: #16a34a;
   }
 
   .text-support:hover {
-    background-color: var(--color-warning, rgba(255, 149, 0, 0.1));
-    color: var(--color-warning, #ff9500);
+    background-color: #eedec7;
+    color: #d0861e;
   }
 
   .wrapper-content-logout {
-    border-top: 1px solid var(--color-border-light, #d2d2d7);
-    color: var(--color-error, #ff3b30);
+    border-top: 1px solid #f0f0f0;
+    color: #dc2626;
 
     &:hover {
-      background-color: var(--color-error, rgba(255, 59, 48, 0.1));
-      color: var(--color-error, #ff3b30);
+      background-color: #fee2e2;
+      color: #b91c1c;
     }
   }
 }

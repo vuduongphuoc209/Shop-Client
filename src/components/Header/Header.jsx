@@ -139,40 +139,53 @@ const HeaderComponent = ({ isHiddenCart = false, isHiddenSearch = false }) => {
 
             <div className={cx("wrapper-actions")}>
               <Loading isLoading={isPending}>
-                <div className={cx("action-item")}>
-                  {userAvatar ? (
-                    <img
-                      src={userAvatar}
-                      alt="avatar"
-                      className={cx("avatar-img")}
-                    />
-                  ) : (
-                    <div className={cx("icon-circle")}>
-                      <UserOutlined />
-                    </div>
-                  )}
-                  {user?.access_token ? (
-                    <Popover
-                      content={content}
-                      trigger="click"
-                      open={isOpenPopup}
-                      onOpenChange={(v) => setIsOpenPopup(v)}
-                      placement="bottomRight"
-                    >
+                {user?.access_token ? (
+                  <Popover
+                    content={content}
+                    trigger="click"
+                    open={isOpenPopup}
+                    onOpenChange={(v) => setIsOpenPopup(v)}
+                    placement="bottomRight"
+                  >
+                    <div className={cx("action-item")}>
+                      {userAvatar ? (
+                        <img
+                          src={userAvatar}
+                          alt="avatar"
+                          className={cx("avatar-img")}
+                        />
+                      ) : (
+                        <div className={cx("icon-circle")}>
+                          <UserOutlined />
+                        </div>
+                      )}
                       <div className={cx("action-text")}>
                         <span className={cx("text-title")}>Tài khoản</span>
                         <span className={cx("text-sub")}>
                           {user?.name || user?.email}
                         </span>
                       </div>
-                    </Popover>
-                  ) : (
-                    <div onClick={handleLogin} className={cx("action-text")}>
+                    </div>
+                  </Popover>
+                ) : (
+                  <div onClick={handleLogin} className={cx("action-item")}>
+                    {userAvatar ? (
+                      <img
+                        src={userAvatar}
+                        alt="avatar"
+                        className={cx("avatar-img")}
+                      />
+                    ) : (
+                      <div className={cx("icon-circle")}>
+                        <UserOutlined />
+                      </div>
+                    )}
+                    <div className={cx("action-text")}>
                       <span className={cx("text-title")}>Đăng nhập</span>
                       <span className={cx("text-sub")}>Đăng ký</span>
                     </div>
-                  )}
-                </div>
+                  </div>
+                )}
               </Loading>
 
               {!isHiddenCart && (
