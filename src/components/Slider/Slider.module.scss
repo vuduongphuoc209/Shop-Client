@@ -14,41 +14,41 @@ $border-radius-main: 16px; /* Bo góc sâu hơn nhìn sẽ sang hơn */
   background: #ffffff;
 
   /* Rainbow gradient border animation */
-  &::before {
-    content: "";
-    position: absolute;
-    top: -1.5px;
-    left: -1.5px;
-    right: -1.5px;
-    bottom: -1.5px;
-    background: linear-gradient(
-      45deg,
-      #ff0000,
-      #ff7f00,
-      #ffff00,
-      #00ff00,
-      #0000ff,
-      #4b0082,
-      #9400d3,
-      #ff0000
-    );
-    background-size: 400% 400%;
-    border-radius: 18px;
-    z-index: -1;
-    animation: rainbow-border 8s ease infinite;
-  }
+  // &::before {
+  //   content: "";
+  //   position: absolute;
+  //   top: -1.5px;
+  //   left: -1.5px;
+  //   right: -1.5px;
+  //   bottom: -1.5px;
+  //   background: linear-gradient(
+  //     45deg,
+  //     #ff0000,
+  //     #ff7f00,
+  //     #ffff00,
+  //     #00ff00,
+  //     #0000ff,
+  //     #4b0082,
+  //     #9400d3,
+  //     #ff0000
+  //   );
+  //   background-size: 400% 400%;
+  //   border-radius: 18px;
+  //   z-index: -1;
+  //   animation: rainbow-border 8s ease infinite;
+  // }
 
-  @keyframes rainbow-border {
-    0% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
-    100% {
-      background-position: 0% 50%;
-    }
-  }
+  // @keyframes rainbow-border {
+  //   0% {
+  //     background-position: 0% 50%;
+  //   }
+  //   50% {
+  //     background-position: 100% 50%;
+  //   }
+  //   100% {
+  //     background-position: 0% 50%;
+  //   }
+  // }
 
   @media (max-width: 1024px) {
     grid-template-columns: 1fr;
