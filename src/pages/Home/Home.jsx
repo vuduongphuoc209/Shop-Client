@@ -3,7 +3,6 @@ import classNames from "classnames/bind";
 import styles from "./Home.module.scss";
 import TypeProduct from "@/components/TypeProduct";
 import SliderComponent from "@/components/Slider";
-// import CardComponent from "@/components/Card";
 import ProductSection from "@/components/ProductSection";
 
 import ButtonComponent from "@/components/Button";
@@ -28,6 +27,30 @@ const HomePage = () => {
   });
   const sectionLimit = 50;
   const [typeProducts, setTypeProducts] = useState([]);
+
+  // test
+  // const testtypeProducts = [
+  //   "Điện thoại",
+  //   "Laptop Gaming",
+  //   "MacBook Pro 16 inch M4 Max",
+  //   "Tai nghe",
+  //   "Tai nghe Bluetooth chống ồn chủ động cao cấp",
+  //   "Chuột",
+  //   "Bàn phím cơ",
+  //   "Màn hình 4K",
+  //   "Màn hình Gaming 32 inch 240Hz",
+  //   "Ổ cứng SSD",
+  //   "Sạc dự phòng",
+  //   "Phụ kiện Apple",
+  //   "Phụ kiện Samsung",
+  //   "Thiết bị nhà thông minh",
+  //   "Camera an ninh WiFi",
+  //   "Router WiFi 6",
+  //   "Máy chiếu",
+  //   "Loa Bluetooth",
+  //   "Đồng hồ thông minh",
+  //   "Gaming Gear",
+  // ];
 
   const fetchProductAll = async ({ queryKey }) => {
     // const key = queryKey[0];
